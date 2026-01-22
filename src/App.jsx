@@ -1,16 +1,26 @@
 import React from 'react'
 import './App.css'
+import { getPages, createPage } from "./api.js"
+import CreatePageModal from "./CreatePageModal"
 
 function App() {
   const [pages, setPages] = React.useState([])
-  const [pageId, setPageId] = React.useState("")
-  const currentPage = pages.find(page => page.id === pageId)
+  const [pageId, setPageId] = React.useState(null)
+  const [modalIsOpen, setModalIsOpen] = React.useState(false)
 
-  React.useEffect(()=>{
-    fetch("https://css-visual-page-designer-backend.onrender.com/pages")
-      .then(response=>response.json())
-      .then(data=>setPages(data))
-  }, [])
+  //const currentPage = pages.find(page => page.id === pageId)
+
+  async function loadPages() {
+  const data = await getPages();
+  if (!data) {
+    return;
+  }
+  setPages(data);
+}
+
+  React.useEffect(() => {
+    loadPages();
+  }, []);
 
   const pageElements = pages.map(page=>{
     return(
@@ -22,20 +32,48 @@ function App() {
     )
   })
 
+  function closeModal(){
+    setModalIsOpen(false)
+  }
+
+  function openModal(){
+    setModalIsOpen(true)
+  }
+
+  async function createNewPage(name){
+    const result = await createPage(name)
+    if (!result) {
+      return;
+    }
+    setPageId(result.id);
+    closeModal();
+    await loadPages();
+  }
+
   return (
     <main>
+
       <header>
         <h1>CSS Visual Page Designer</h1>
       </header>
+
       <section className='dashboard'>
         <h2>My Pages</h2>
+
+        <CreatePageModal isOpen={modalIsOpen} onClose={closeModal} onCreate={createNewPage} />
+
         <div className="container">
-          <article>
+          <article onClick={openModal}>
             <h3>Create a new page</h3>
           </article>
-          {pageElements}
+          {pages.length === 0
+            ? <p>No pages yet. Create your first page.</p>
+            : pageElements
+          }
         </div>
+
       </section>
+
     </main>
   )
 }
