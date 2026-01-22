@@ -24,12 +24,14 @@ function CreatePageModal({ isOpen, onClose, onCreate }) {
     <Modal
       isOpen={isOpen}
       onRequestClose={handleCancel}
+      className="modal"
+      overlayClassName="modal-overlay"
       contentLabel="Create New Page"
     >
       <h3>Create a new page</h3>
 
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="page-name">Page name</label>
+      <form className="modal-form" onSubmit={handleSubmit}>
+        <label htmlFor="page-name">Page name: </label>
         <input
           id="page-name"
           type="text"
@@ -38,7 +40,7 @@ function CreatePageModal({ isOpen, onClose, onCreate }) {
           placeholder="e.g. Home Page"
         />
 
-        <div>
+        <div className="modal-actions">
           <button type="submit">Create</button>
           <button type="button" onClick={handleCancel}>
             Cancel
