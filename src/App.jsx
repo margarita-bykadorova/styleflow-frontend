@@ -1,6 +1,6 @@
 import React from 'react'
 import './App.css'
-import { getPages, createPage } from "./api.js"
+import { getPages, createPage, deletePage } from "./api.js"
 import CreatePageModal from "./CreatePageModal"
 
 function App() {
@@ -22,12 +22,21 @@ function App() {
     loadPages();
   }, []);
 
+  async function handleDelete(id){
+    const confirmed = window.confirm("Are you sure you want to delete this page?")
+    if (!confirmed) {
+      return;
+    }
+    await deletePage(id);
+    await loadPages();
+  }
+
   const pageElements = pages.map(page=>{
     return(
       <article key={page.id}>
         <h3>{page.name}</h3>
-        <button className='edit-button'>Edit page</button>
-        <button className='delete-button'>Delete page</button>
+        <button className='open-button'>Open</button>
+        <button className='delete-button' onClick={() => handleDelete(page.id)}>Delete</button>
       </article>
     )
   })
