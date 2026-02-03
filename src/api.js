@@ -10,7 +10,6 @@ async function request(url, options = {}) {
       throw new Error(`HTTP error: ${response.status}`);
     }
 
-    // If endpoint returns no body (DELETE)
     if (response.status === 204) {
       return null;
     }
@@ -24,6 +23,10 @@ async function request(url, options = {}) {
 
 export function getPages() {
   return request(PAGES_URL);
+}
+
+export function getPage(id) {
+  return request(`${PAGES_URL}/${id}`);
 }
 
 export function createPage(name) {

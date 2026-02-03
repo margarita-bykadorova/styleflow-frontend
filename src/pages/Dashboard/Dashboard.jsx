@@ -58,7 +58,6 @@ function Dashboard() {
     }
     closeModal();
     navigate(`/pages/${result.id}`);
-    await loadPages();
   }
 
   return (

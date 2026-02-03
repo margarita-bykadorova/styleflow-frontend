@@ -10,7 +10,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />}/>
-          <Route path="/pages/:id" element={<Editor />}/>
+          <Route path="pages/:id" element={<Editor />}/>
         </Route>
       </Routes>
     </BrowserRouter>
