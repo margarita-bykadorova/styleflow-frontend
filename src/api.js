@@ -1,4 +1,6 @@
-const URL = "https://css-visual-page-designer-backend.onrender.com/pages"
+const BASE_URL = import.meta.env.VITE_API_URL;
+const PAGES_URL = `${BASE_URL}/pages`;
+
 
 async function request(url, options = {}) {
   try {
@@ -21,11 +23,11 @@ async function request(url, options = {}) {
 }
 
 export function getPages() {
-  return request(URL);
+  return request(PAGES_URL);
 }
 
 export function createPage(name) {
-  return request(URL, {
+  return request(PAGES_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: name, data: {} }),
@@ -33,7 +35,7 @@ export function createPage(name) {
 }
 
 export function deletePage(id) {
-  return request(`${URL}/${id}`, {
+  return request(`${PAGES_URL}/${id}`, {
     method: "DELETE",
   });
 }
