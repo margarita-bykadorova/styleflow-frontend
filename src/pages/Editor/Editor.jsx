@@ -1,6 +1,9 @@
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getPage } from "../../api";
+import PageStructure from "./PageStructure";
+import Canva from "./Canva";
+import PageProperties from "./PageProperties";
 
 export default function Editor(){
     const {id} = useParams();
@@ -24,9 +27,16 @@ export default function Editor(){
     }
 
     return(
-        <>
-            <h1>{page.name}</h1>
-            <button onClick={() => navigate("/")}>← Back My Pages</button>
-        </>
+        <div className="editor-page">
+            <div className="editor-topbar">
+                <h2>{page.name}</h2>
+            </div>
+
+            <div className="editor-screen">
+                <PageStructure />
+                <Canva />
+                <PageProperties />
+            </div>
+        </div>
     )
 }

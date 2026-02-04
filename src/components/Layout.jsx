@@ -5,7 +5,7 @@ export default function Layout(){
     return(
         <div className="site-wrapper">
             <Header />
-            <main>
+            <main className="app-main">
                 <Outlet />
             </main>
         </div>

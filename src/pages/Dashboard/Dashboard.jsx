@@ -66,8 +66,8 @@ function Dashboard() {
 
         <CreatePageModal isOpen={modalIsOpen} onClose={closeModal} onCreate={createNewPage} />
 
-        <div className="container">
-          <article onClick={openModal}>
+        <div className="dashboard-container">
+          <article className="create-card" onClick={openModal}>
             <h3>Create a new page</h3>
           </article>
           {pages.length === 0
