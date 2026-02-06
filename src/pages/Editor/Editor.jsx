@@ -1,14 +1,14 @@
 import React from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { getPage } from "../../api";
-import PageStructure from "./PageStructure";
-import Canva from "./Canva";
-import PageProperties from "./PageProperties";
+import StructurePanel from "./StructurePanel";
+import CanvasPanel from "./CanvasPanel";
+import PropertiesPanel from "./PropertiesPanel";
 
 export default function Editor(){
     const {id} = useParams();
     const [page, setPage] = React.useState(null);
-    const navigate = useNavigate();
+    const sections = page?.data?.sections ?? []
 
     async function loadPage(id) {
         const data = await getPage(id);
@@ -29,13 +29,13 @@ export default function Editor(){
     return(
         <div className="editor-page">
             <div className="editor-topbar">
-                <h2>{page.name}</h2>
+                <h2>{page ? page.name : "Loading…"}</h2>
             </div>
 
             <div className="editor-screen">
-                <PageStructure />
-                <Canva />
-                <PageProperties />
+                <StructurePanel sections={sections}/>
+                <CanvasPanel sections={sections}/>
+                <PropertiesPanel />
             </div>
         </div>
     )

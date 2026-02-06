@@ -33,7 +33,7 @@ export function createPage(name) {
   return request(PAGES_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: name, data: {} }),
+    body: JSON.stringify({ name, data: { version: 1, sections: [] } }),
   });
 }
 
