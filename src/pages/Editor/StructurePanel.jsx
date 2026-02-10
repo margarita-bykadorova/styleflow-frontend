@@ -1,24 +1,29 @@
 import StructureSection from "./StructureSection"
 
-export default function StructurePanel({sections}){
+export default function StructurePanel({ sections, selected, onSelect, onAddElement }) {
 
-    const sectionEl = (sections ?? []).map(section=>{
-        return(
-            <StructureSection key={section.id} section={section}/>
-    )})
-
-    return(
-        <section className="structure-panel">
-            <h3 className="panel-title">Page structure</h3>
-            <div>
-                {sectionEl.length === 0
-                    ? <p>Add your first section</p>
-                    : sectionEl
-                }
-                <div className="structure-actions">
-                    <button>Add Section</button>
-                </div>
-            </div>
-        </section>
+  const sectionEl = (sections ?? []).map(section => {
+    return (
+      <StructureSection
+        key={section.id}
+        section={section}
+        selected={selected}
+        onSelect={onSelect}
+        onAddElement={onAddElement}
+      />
     )
+  })
+
+  return (
+    <section className="structure-panel">
+      <h3 className="panel-title">Page structure</h3>
+      {sectionEl.length === 0
+        ? <p>Add your first section</p>
+        : sectionEl
+      }
+      <div className="structure-actions">
+        <button>Add Section</button>
+      </div>
+    </section>
+  )
 }

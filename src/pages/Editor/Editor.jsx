@@ -5,38 +5,43 @@ import StructurePanel from "./StructurePanel";
 import CanvasPanel from "./CanvasPanel";
 import PropertiesPanel from "./PropertiesPanel";
 
-export default function Editor(){
-    const {id} = useParams();
-    const [page, setPage] = React.useState(null);
-    const sections = page?.data?.sections ?? []
+export default function Editor() {
+  const { id } = useParams();
+  const [page, setPage] = React.useState(null);
+  const sections = page?.data?.sections ?? [];
+  const [selected, setSelected] = React.useState(null);
 
-    async function loadPage(id) {
-        const data = await getPage(id);
-        if (!data) {
-            return;
-        }
-        setPage(data);
+  async function loadPage(id) {
+    const data = await getPage(id);
+    if (!data) {
+      return;
     }
+    setPage(data);
+  }
 
-    React.useEffect(()=> {
-        loadPage(id);
-    }, [id])
+  React.useEffect(() => {
+    loadPage(id);
+  }, [id])
 
-    if (!page) {
-        return <p>Loading page…</p>
-    }
+  if (!page) {
+    return <p>Loading page…</p>
+  }
 
-    return(
-        <div className="editor-page">
-            <div className="editor-topbar">
-                <h2>{page ? page.name : "Loading…"}</h2>
-            </div>
+  function handleSelect(selection) {
+    setSelected(selection)
+  }
 
-            <div className="editor-screen">
-                <StructurePanel sections={sections}/>
-                <CanvasPanel sections={sections}/>
-                <PropertiesPanel />
-            </div>
-        </div>
-    )
+  return (
+    <div className="editor-page">
+      <div className="editor-topbar">
+        <h2>{page.name}</h2>
+      </div>
+
+      <div className="editor-screen">
+        <StructurePanel sections={sections} selected={selected} onSelect={handleSelect} />
+        <CanvasPanel sections={sections} selected={selected} onSelect={handleSelect} />
+        <PropertiesPanel page={page} selected={selected} />
+      </div>
+    </div>
+  )
 }
