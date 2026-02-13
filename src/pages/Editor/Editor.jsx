@@ -73,6 +73,11 @@ export default function Editor() {
   }
 
   function handleDeleteSection(sectionId) {
+    const confirmed = window.confirm("Are you sure you want to delete this section?")
+    if (!confirmed) {
+      return;
+    }
+
     setPage(prev => ({
       ...prev,
       data: {
@@ -96,6 +101,11 @@ export default function Editor() {
   }
 
   function handleDeleteElement(sectionId, elementId) {
+    const confirmed = window.confirm("Are you sure you want to delete this element?")
+    if (!confirmed) {
+      return;
+    }
+
     setPage(prev => ({
       ...prev,
       data: {
