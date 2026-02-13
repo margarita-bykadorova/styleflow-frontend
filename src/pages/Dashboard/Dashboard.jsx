@@ -9,18 +9,18 @@ function Dashboard() {
   const navigate = useNavigate()
 
   async function loadPages() {
-  const data = await getPages();
-  if (!data) {
-    return;
+    const data = await getPages();
+    if (!data) {
+      return;
+    }
+    setPages(data);
   }
-  setPages(data);
-}
 
   React.useEffect(() => {
     loadPages();
   }, []);
 
-  async function handleDeleteButton(id){
+  async function handleDeleteButton(id) {
     const confirmed = window.confirm("Are you sure you want to delete this page?")
     if (!confirmed) {
       return;
@@ -29,12 +29,12 @@ function Dashboard() {
     await loadPages();
   }
 
-  function handleOpenButton(id){
+  function handleOpenButton(id) {
     navigate(`/pages/${id}`)
   }
 
-  const pageElements = pages.map(page=>{
-    return(
+  const pageElements = pages.map(page => {
+    return (
       <article key={page.id}>
         <h3>{page.name}</h3>
         <button className='open-button' onClick={() => handleOpenButton(page.id)}>Open</button>
@@ -43,15 +43,15 @@ function Dashboard() {
     )
   })
 
-  function closeModal(){
+  function closeModal() {
     setModalIsOpen(false)
   }
 
-  function openModal(){
+  function openModal() {
     setModalIsOpen(true)
   }
 
-  async function createNewPage(name){
+  async function createNewPage(name) {
     const result = await createPage(name)
     if (!result) {
       return;
@@ -61,22 +61,22 @@ function Dashboard() {
   }
 
   return (
-      <section className='dashboard'>
-        <h2>My Pages</h2>
+    <section className='dashboard'>
+      <h2>My Pages</h2>
 
-        <CreatePageModal isOpen={modalIsOpen} onClose={closeModal} onCreate={createNewPage} />
+      <CreatePageModal isOpen={modalIsOpen} onClose={closeModal} onCreate={createNewPage} />
 
-        <div className="dashboard-container">
-          <article className="create-card" onClick={openModal}>
-            <h3>Create a new page</h3>
-          </article>
-          {pages.length === 0
-            ? <p>No pages yet. Create your first page.</p>
-            : pageElements
-          }
-        </div>
+      <div className="dashboard-container">
+        <article className="create-card" onClick={openModal}>
+          <h3>Create a new page</h3>
+        </article>
+        {pages.length === 0
+          ? <p>No pages yet. Create your first page.</p>
+          : pageElements
+        }
+      </div>
 
-      </section>
+    </section>
   )
 }
 

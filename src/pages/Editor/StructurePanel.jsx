@@ -1,6 +1,6 @@
 import StructureSection from "./StructureSection"
 
-export default function StructurePanel({ sections, selected, onSelect, onAddElement }) {
+export default function StructurePanel({ sections, selected, onSelect, onAddElement, onAddSection, onDeleteSection, onDeleteElement }) {
 
   const sectionEl = (sections ?? []).map(section => {
     return (
@@ -10,6 +10,8 @@ export default function StructurePanel({ sections, selected, onSelect, onAddElem
         selected={selected}
         onSelect={onSelect}
         onAddElement={onAddElement}
+        onDeleteSection={onDeleteSection}
+        onDeleteElement={onDeleteElement}
       />
     )
   })
@@ -22,7 +24,7 @@ export default function StructurePanel({ sections, selected, onSelect, onAddElem
         : sectionEl
       }
       <div className="structure-actions">
-        <button>Add Section</button>
+        <button type="button" onClick={onAddSection}>Add Section</button>
       </div>
     </section>
   )

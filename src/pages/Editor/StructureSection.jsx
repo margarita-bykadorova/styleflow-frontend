@@ -1,12 +1,13 @@
 import StructureElement from "./StructureElement"
 
-export default function StructureSection({ section, selected, onSelect, onAddElement }) {
+export default function StructureSection({ section, selected, onSelect, onAddElement, onDeleteSection, onDeleteElement }) {
   const elementEl = (section.elements ?? []).map((element) => (
     <StructureElement
       key={element.id}
       element={element}
       selected={selected}
       onSelectElement={() => onSelect({ type: "element", id: element.id, sectionId: section.id })}
+      onDeleteElement={() => onDeleteElement(section.id, element.id)}
     />
   ));
 
@@ -16,17 +17,21 @@ export default function StructureSection({ section, selected, onSelect, onAddEle
     <div className={`structure-section-card ${isSelected ? "is-selected" : ""}`}>
       <div
         className="structure-section-title"
-        onClick={() => onSelect({ type: "section", id: section.id })}
       >
         {section.className}
+        {isSelected
+          ? <div className="section-actions">
+            <button type="button" className="action-icon">⬆️</button>
+            <button type="button" className="action-icon">⬇️</button>
+            <button type="button" className="action-icon" onClick={() => onDeleteSection(section.id)}>🗑️</button>
+          </div>
+
+          : <button type="button" className="action-icon" onClick={() => onSelect({ type: "section", id: section.id })}>🎯</button>
+        }
       </div>
 
       <div className="structure-elements">
-        {elementEl.length === 0 ? (
-          <div className="structure-empty">Add your first element</div>
-        ) : (
-          elementEl
-        )}
+        {elementEl}
       </div>
 
       <div className="structure-actions">
