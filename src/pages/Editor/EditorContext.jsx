@@ -30,7 +30,7 @@ export default function EditorContextProvider({ children, pageId }) {
   }
 
   function handleAddSection() {
-    let section = {
+    const section = {
       id: nanoid(),
       className: "section",
       layoutType: "block",
@@ -44,6 +44,7 @@ export default function EditorContextProvider({ children, pageId }) {
         sections: [...(prev.data.sections ?? []), section],
       },
     }));
+    setSelected({ type: "section", id: section.id })
   }
 
   function handleAddElement(sectionId) {
@@ -66,6 +67,7 @@ export default function EditorContextProvider({ children, pageId }) {
         ),
       },
     }));
+    setSelected({ type: "element", id: newElement.id, sectionId })
   }
 
   function handleDeleteSection(sectionId) {
