@@ -1,4 +1,8 @@
-export default function StructureElement({ element, sectionId, selected, onSelect, onDeleteElement, onMoveElement }) {
+import React from "react"
+import { EditorContext } from "./EditorContext"
+
+export default function StructureElement({ element, sectionId }) {
+  const { selected, handleMoveElement, handleDeleteElement, handleSelect } = React.useContext(EditorContext)
   const isSelected = selected?.type === "element" && selected?.id === element.id;
 
   return (
@@ -9,11 +13,11 @@ export default function StructureElement({ element, sectionId, selected, onSelec
       <span className="element-type">({element.type})</span>
       {isSelected
         ? <div className="element-actions">
-          <button type="button" onClick={() => onMoveElement(sectionId, element.id, "up")} className="action-icon">⬆️</button>
-          <button type="button" onClick={() => onMoveElement(sectionId, element.id, "down")} className="action-icon">⬇️</button>
-          <button type="button" className="action-icon" onClick={() => onDeleteElement(sectionId, element.id)}>🗑️</button>
+          <button type="button" onClick={() => handleMoveElement(sectionId, element.id, "up")} className="action-icon">⬆️</button>
+          <button type="button" onClick={() => handleMoveElement(sectionId, element.id, "down")} className="action-icon">⬇️</button>
+          <button type="button" className="action-icon" onClick={() => handleDeleteElement(sectionId, element.id)}>🗑️</button>
         </div>
-        : <button type="button" className="action-icon" onClick={() => onSelect({ type: "element", id: element.id, sectionId: sectionId })}>⬅️</button>
+        : <button type="button" className="action-icon" onClick={() => handleSelect({ type: "element", id: element.id, sectionId })}>⬅️</button>
       }
     </div>
   );

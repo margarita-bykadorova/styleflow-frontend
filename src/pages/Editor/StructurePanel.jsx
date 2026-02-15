@@ -1,20 +1,13 @@
+import React from "react"
+import { EditorContext } from "./EditorContext"
 import StructureSection from "./StructureSection"
 
-export default function StructurePanel({ sections, selected, onSelect, onAddElement, onAddSection, onDeleteSection, onDeleteElement, onMoveSection, onMoveElement }) {
+export default function StructurePanel() {
+  const { sections, handleAddSection } = React.useContext(EditorContext)
 
-  const sectionEl = (sections ?? []).map(section => {
+  const sectionEl = sections.map(section => {
     return (
-      <StructureSection
-        key={section.id}
-        section={section}
-        selected={selected}
-        onSelect={onSelect}
-        onAddElement={onAddElement}
-        onDeleteSection={onDeleteSection}
-        onDeleteElement={onDeleteElement}
-        onMoveSection={onMoveSection}
-        onMoveElement={onMoveElement}
-      />
+      <StructureSection key={section.id} section={section} />
     )
   })
 
@@ -26,7 +19,7 @@ export default function StructurePanel({ sections, selected, onSelect, onAddElem
         : sectionEl
       }
       <div className="structure-actions">
-        <button type="button" onClick={onAddSection}>Add Section</button>
+        <button type="button" onClick={handleAddSection}>Add Section</button>
       </div>
     </section>
   )

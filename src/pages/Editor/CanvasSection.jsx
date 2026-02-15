@@ -1,12 +1,15 @@
+import React from "react"
+import { EditorContext } from "./EditorContext"
 import CanvasElement from "./CanvasElement"
 
-export default function CanvasSection({ section, selected, onSelect }) {
-  const elementEl = (section.elements ?? []).map((element) => (
+export default function CanvasSection({ section }) {
+  const { selected, handleSelect } = React.useContext(EditorContext)
+
+  const elementEl = section.elements.map((element) => (
     <CanvasElement
       key={element.id}
       element={element}
-      selected={selected}
-      onSelectElement={() => onSelect({ type: "element", id: element.id, sectionId: section.id })}
+      sectionId={section.id}
     />
   ));
 
@@ -16,7 +19,7 @@ export default function CanvasSection({ section, selected, onSelect }) {
     <div
       className={`canvas-section ${isSelected ? "is-selected" : ""}`}
       style={section.styles}
-      onClick={() => onSelect?.({ type: "section", id: section.id })}
+      onClick={() => handleSelect({ type: "section", id: section.id })}
     >
       <div className="canvas-elements">
         {elementEl}
