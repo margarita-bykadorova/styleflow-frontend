@@ -1,13 +1,15 @@
 import StructureElement from "./StructureElement"
 
-export default function StructureSection({ section, selected, onSelect, onAddElement, onDeleteSection, onDeleteElement }) {
+export default function StructureSection({ section, selected, onSelect, onAddElement, onDeleteSection, onDeleteElement, onMoveSection, onMoveElement }) {
   const elementEl = (section.elements ?? []).map((element) => (
     <StructureElement
       key={element.id}
       element={element}
+      sectionId={section.id}
       selected={selected}
-      onSelectElement={() => onSelect({ type: "element", id: element.id, sectionId: section.id })}
-      onDeleteElement={() => onDeleteElement(section.id, element.id)}
+      onSelect={onSelect}
+      onDeleteElement={onDeleteElement}
+      onMoveElement={onMoveElement}
     />
   ));
 
@@ -21,12 +23,12 @@ export default function StructureSection({ section, selected, onSelect, onAddEle
         {section.className}
         {isSelected
           ? <div className="section-actions">
-            <button type="button" className="action-icon">⬆️</button>
-            <button type="button" className="action-icon">⬇️</button>
+            <button type="button" className="action-icon" onClick={() => onMoveSection(section.id, "up")}>⬆️</button>
+            <button type="button" className="action-icon" onClick={() => onMoveSection(section.id, "down")}>⬇️</button>
             <button type="button" className="action-icon" onClick={() => onDeleteSection(section.id)}>🗑️</button>
           </div>
 
-          : <button type="button" className="action-icon" onClick={() => onSelect({ type: "section", id: section.id })}>🎯</button>
+          : <button type="button" className="action-icon" onClick={() => onSelect({ type: "section", id: section.id })}>⬅️</button>
         }
       </div>
 
