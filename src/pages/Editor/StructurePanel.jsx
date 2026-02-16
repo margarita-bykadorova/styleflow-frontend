@@ -13,13 +13,16 @@ export default function StructurePanel() {
 
   return (
     <section className="structure-panel">
-      <h3 className="panel-title">Page structure</h3>
-      {sectionEl.length === 0
-        ? <p>Add your first section</p>
-        : sectionEl
-      }
-      <div className="structure-actions">
-        <button type="button" onClick={handleAddSection}>Add Section</button>
+      <div className="panel-title-row">
+        <h3 className="panel-title">Page structure</h3>
+      </div>
+
+      <div className="panel-body">
+        {sectionEl.length === 0 ? <p>Add your first section</p> : sectionEl}
+
+        <div className="structure-actions">
+          <button type="button" onClick={handleAddSection}>Add Section</button>
+        </div>
       </div>
     </section>
   )

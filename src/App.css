@@ -60,7 +60,7 @@
 }
 
 .dashboard-container>article:hover {
-  transform: translateY(-3px);
+  transform: translateY(-0.15rem);
   border-color: rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.10);
 }
@@ -115,7 +115,7 @@
   padding: 1.5rem;
   border-radius: 0.5rem;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  width: min(400px, 92vw);
+  width: min(25rem, 92vw);
   box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
@@ -191,7 +191,7 @@
   overflow: auto;
   min-height: 0;
   /* important */
-  padding: 1rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -199,9 +199,31 @@
 }
 
 .panel-title {
+  margin: 0;
+}
+
+.panel-body {
+  padding: 1rem;
+  flex: 1;
+}
+
+.panel-title-row {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #242424;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  margin: 0 0 1rem;
-  padding-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-toggle {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .structure-section-card {
@@ -219,12 +241,16 @@
 
 .structure-section-title {
   font-weight: 600;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .structure-elements {
-  margin-left: 0.75rem;
-  padding-left: 0.75rem;
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
   border-left: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   flex-direction: column;
@@ -233,9 +259,29 @@
 
 .structure-element {
   display: flex;
-  gap: 0.4rem;
+  flex-direction: column;
+  gap: 0.35rem;
   font-size: 0.9rem;
   opacity: 0.85;
+  padding-left: 0.25rem;
+}
+
+.structure-element-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.structure-element-row .action-icon {
+  margin-left: auto;
+}
+
+.element-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
 }
 
 .structure-empty {
@@ -253,39 +299,82 @@
 }
 
 .is-selected {
-  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline: 0.13rem solid rgba(255, 255, 255, 0.35);
 }
 
 .action-icon {
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   padding: 0;
   display: grid;
   place-items: center;
   line-height: 1;
-  font-size: 16px;
-  border-radius: 6px;
-
+  font-size: 1rem;
+  border-radius: 0.4rem;
 }
 
 .section-actions {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: flex-end;
-  gap: 5px;
+  justify-content: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
 }
 
-.structure-section-title {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+/* simulate default webpage */
+.canvas-inner {
+  background: #ffffff;
+  color: #000000;
+  text-align: left;
+  min-height: 100%;
+  padding: 1rem;
 }
 
-.element-actions {
-  display: flex;
-  flex-direction: row;
+
+/* --- Highlight System --- */
+
+.canvas-inner.highlight-on .canvas-element:hover,
+.canvas-inner.highlight-on .canvas-section:hover {
+  outline: 1px dashed rgba(0, 0, 0, 0.15);
+  outline-offset: 2px;
+}
+
+.canvas-inner.highlight-on .canvas-element.is-selected,
+.canvas-inner.highlight-on .canvas-section.is-selected {
+  outline: 2px solid rgba(0, 0, 0, 0.25);
+  outline-offset: 2px;
+}
+
+
+/* --- Toggle Button --- */
+
+.canvas-toggle {
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
+  gap: 0.35rem;
+
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.3rem;
+
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.canvas-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.canvas-toggle-text {
+  opacity: 0.75;
+}
+
+.canvas-toggle-icon {
+  font-size: 0.9rem;
 }

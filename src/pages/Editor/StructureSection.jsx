@@ -23,20 +23,28 @@ export default function StructureSection({ section }) {
 
   return (
     <div className={`structure-section-card ${isSelected ? "is-selected" : ""}`}>
-      <div
-        className="structure-section-title"
-      >
-        {section.className}
-        {isSelected
-          ? <div className="section-actions">
-            <button type="button" className="action-icon" onClick={() => handleMoveSection(section.id, "up")}>⬆️</button>
-            <button type="button" className="action-icon" onClick={() => handleMoveSection(section.id, "down")}>⬇️</button>
-            <button type="button" className="action-icon" onClick={() => handleDeleteSection(section.id)}>🗑️</button>
-          </div>
 
-          : <button type="button" className="action-icon" onClick={() => handleSelect({ type: "section", id: section.id })}>⬅️</button>
-        }
+      <div className="structure-section-title">
+        <span>{section.className}</span>
+
+        {!isSelected && (
+          <button
+            type="button"
+            className="action-icon"
+            onClick={() => handleSelect({ type: "section", id: section.id })}
+          >
+            ⬅️
+          </button>
+        )}
       </div>
+
+      {isSelected && (
+        <div className="section-actions">
+          <button type="button" className="action-icon" onClick={() => handleMoveSection(section.id, "up")}>⬆️</button>
+          <button type="button" className="action-icon" onClick={() => handleMoveSection(section.id, "down")}>⬇️</button>
+          <button type="button" className="action-icon" onClick={() => handleDeleteSection(section.id)}>🗑️</button>
+        </div>
+      )}
 
       <div className="structure-elements">
         {elementEl}

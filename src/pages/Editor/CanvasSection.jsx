@@ -2,7 +2,7 @@ import React from "react"
 import { EditorContext } from "./EditorContext"
 import CanvasElement from "./CanvasElement"
 
-export default function CanvasSection({ section }) {
+export default function CanvasSection({ section, showHighlight }) {
   const { selected, handleSelect } = React.useContext(EditorContext)
 
   const elementEl = section.elements.map((element) => (
@@ -10,6 +10,7 @@ export default function CanvasSection({ section }) {
       key={element.id}
       element={element}
       sectionId={section.id}
+      showHighlight={showHighlight}
     />
   ));
 
