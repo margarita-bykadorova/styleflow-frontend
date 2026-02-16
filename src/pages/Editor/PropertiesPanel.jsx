@@ -1,11 +1,20 @@
+import React from "react"
+import { EditorContext } from "./EditorContext"
+import PropertiesSection from "./PropertiesSection"
+import PropertiesElement from "./PropertiesElement"
+
 export default function PropertiesPanel() {
+  const { selected } = React.useContext(EditorContext)
+
   return (
     <section className="properties">
       <div className="panel-title-row">
         <h3 className="panel-title">Properties and styles</h3>
       </div>
-      <div>
-        <p>Select an element to edit properties</p>
+      <div className="panel-body">
+        {!selected && <p>Select an element to edit properties</p>}
+        {selected?.type === "section" && <PropertiesSection />}
+        {selected?.type === "element" && <PropertiesElement />}
       </div>
     </section>
   )

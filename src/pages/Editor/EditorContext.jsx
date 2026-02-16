@@ -52,7 +52,7 @@ export default function EditorContextProvider({ children, pageId }) {
       id: nanoid(),
       type: "p",
       className: "element",
-      content: "no content yet",
+      content: "",
       styles: {},
     };
 
@@ -189,8 +189,48 @@ export default function EditorContextProvider({ children, pageId }) {
         return section;
       });
 
+      setSelected(prevSelected => {
+        if (prevSelected?.type !== "element") return prevSelected
+        if (prevSelected.id !== elementId) return prevSelected
+        return { ...prevSelected, sectionId: targetSection.id }
+      });
+
       return { ...prev, data: { ...prev.data, sections: updatedSections } };
     });
+  }
+
+  function handleUpdateSection(sectionId, patch) {
+    setPage(prev => ({
+      ...prev,
+      data: {
+        ...prev.data,
+        sections: (prev.data.sections ?? []).map(
+          section => section.id === sectionId
+            ? { ...section, ...patch }
+            : section
+        )
+      }
+    }))
+  }
+
+  function handleUpdateElement(sectionId, elementId, patch) {
+    setPage(prev => ({
+      ...prev,
+      data: {
+        ...prev.data,
+        sections: (prev.data.sections ?? []).map(
+          section => section.id === sectionId
+            ? {
+              ...section,
+              elements: (section.elements ?? []).map(element =>
+                element.id === elementId
+                  ? { ...element, ...patch }
+                  : element)
+            }
+            : section
+        )
+      }
+    }))
   }
 
   return (
@@ -204,7 +244,9 @@ export default function EditorContextProvider({ children, pageId }) {
       handleDeleteSection,
       handleDeleteElement,
       handleMoveSection,
-      handleMoveElement
+      handleMoveElement,
+      handleUpdateSection,
+      handleUpdateElement
     }}
     >
       {children}

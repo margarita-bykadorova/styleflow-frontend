@@ -1,3 +1,7 @@
+/* =========================
+   App layout
+========================= */
+
 #root {
   width: 100%;
   min-height: 100vh;
@@ -27,7 +31,10 @@
   font-weight: 600;
 }
 
-/* dashboard  */
+
+/* =========================
+   Dashboard
+========================= */
 
 .dashboard {
   padding: 1rem 2rem 2rem 2rem;
@@ -108,7 +115,9 @@
 }
 
 
-/* modal */
+/* =========================
+   Modal
+========================= */
 
 .modal {
   background: rgb(145, 143, 143);
@@ -159,7 +168,9 @@
 }
 
 
-/* editor */
+/* =========================
+   Editor layout
+========================= */
 
 .editor-page {
   height: calc(100vh - 4rem);
@@ -198,6 +209,11 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+
+/* =========================
+   Shared panel layout
+========================= */
+
 .panel-title {
   margin: 0;
 }
@@ -219,12 +235,10 @@
   justify-content: center;
 }
 
-.canvas-toggle {
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-}
+
+/* =========================
+   Structure panel
+========================= */
 
 .structure-section-card {
   width: 100%;
@@ -246,6 +260,16 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+}
+
+.section-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
 }
 
 .structure-elements {
@@ -313,15 +337,10 @@
   border-radius: 0.4rem;
 }
 
-.section-actions {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.3rem;
-  margin-top: 0.4rem;
-  margin-bottom: 1rem;
-}
+
+/* =========================
+   Canvas panel
+========================= */
 
 /* simulate default webpage */
 .canvas-inner {
@@ -330,6 +349,10 @@
   text-align: left;
   min-height: 100%;
   padding: 1rem;
+}
+
+.canvas-element {
+  white-space: pre-wrap;
 }
 
 
@@ -351,17 +374,18 @@
 /* --- Toggle Button --- */
 
 .canvas-toggle {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-
   padding: 0.25rem 0.6rem;
   font-size: 0.85rem;
-
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 0.3rem;
-
   cursor: pointer;
   transition: background 150ms ease, border-color 150ms ease, opacity 150ms ease;
 }
@@ -377,4 +401,85 @@
 
 .canvas-toggle-icon {
   font-size: 0.9rem;
+}
+
+
+/* =========================
+   Properties panel
+========================= */
+
+.properties {
+  text-align: left;
+}
+
+.properties .panel-body {
+  padding: 0.5rem 1rem 1rem;
+}
+
+.properties-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.properties h4 {
+  margin-bottom: 0.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.field input,
+.field textarea {
+  padding: 0.5rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+textarea {
+  resize: none;
+  overflow: hidden;
+}
+
+.properties label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.properties .field {
+  display: grid;
+  grid-template-columns: 8fr 12fr;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.properties .field label {
+  margin: 0;
+  opacity: 0.75;
+}
+
+.properties .field input,
+.properties .field select,
+.properties .field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.9rem;
+}
+
+.properties .field--stack {
+  grid-template-columns: 1fr;
+  align-items: stretch;
 }
