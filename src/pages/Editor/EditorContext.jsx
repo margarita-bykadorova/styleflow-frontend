@@ -13,9 +13,8 @@ export default function EditorContextProvider({ children, pageId }) {
   async function loadPage(pageId) {
     if (!pageId) return
     const data = await getPage(pageId);
-    if (!data) {
-      return;
-    }
+    if (!data) return;
+    data.data.styles = data.data.styles ?? {};
     setPage(data);
   }
 
@@ -199,6 +198,16 @@ export default function EditorContextProvider({ children, pageId }) {
     });
   }
 
+  function handleUpdatePage(patch) {
+    setPage(prev => ({
+      ...prev,
+      data: {
+        ...prev.data,
+        ...patch
+      }
+    }))
+  }
+
   function handleUpdateSection(sectionId, patch) {
     setPage(prev => ({
       ...prev,
@@ -245,6 +254,7 @@ export default function EditorContextProvider({ children, pageId }) {
       handleDeleteElement,
       handleMoveSection,
       handleMoveElement,
+      handleUpdatePage,
       handleUpdateSection,
       handleUpdateElement
     }}

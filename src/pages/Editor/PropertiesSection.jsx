@@ -21,6 +21,24 @@ export default function PropertiesSection() {
           }
         />
       </div>
+
+      <div className="field">
+        <label>Background</label>
+        <input
+          type="color"
+          name="backgroundColor"
+          value={section.styles?.backgroundColor ?? "#ffffff"}
+          onChange={(e) =>
+            handleUpdateSection(section.id, {
+              styles: {
+                ...section.styles,
+                backgroundColor: e.target.value
+              }
+            })
+          }
+        />
+      </div>
+
     </div>
   )
 }

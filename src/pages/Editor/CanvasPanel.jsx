@@ -3,7 +3,7 @@ import { EditorContext } from "./EditorContext"
 import CanvasSection from "./CanvasSection"
 
 export default function CanvasPanel() {
-  const { sections } = React.useContext(EditorContext)
+  const { page, sections } = React.useContext(EditorContext)
   const [showHighlight, setShowHighlight] = React.useState(true)
 
   const sectionEl = sections.map(section => {
@@ -33,7 +33,10 @@ export default function CanvasPanel() {
       </div>
 
       <div className="panel-body">
-        <div className={`canvas-inner ${showHighlight ? "highlight-on" : ""}`}>
+        <div
+          className={`canvas-inner ${showHighlight ? "highlight-on" : ""}`}
+          style={page?.data?.styles ?? {}}
+        >
           {sectionEl}
         </div>
       </div>

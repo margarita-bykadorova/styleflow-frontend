@@ -5,7 +5,6 @@ export default function PropertiesElement() {
   const { selected, sections, handleUpdateElement } = React.useContext(EditorContext)
   const section = sections.find(section => section.id === selected?.sectionId)
   const element = section?.elements.find(el => el.id === selected?.id)
-  const [isEditingContent, setIsEditingContent] = React.useState(false)
   if (!element) return null
 
   return (
@@ -53,6 +52,24 @@ export default function PropertiesElement() {
           }}
         />
       </div>
+
+      <div className="field">
+        <label>Background</label>
+        <input
+          type="color"
+          name="backgroundColor"
+          value={element.styles?.backgroundColor ?? "#ffffff"}
+          onChange={(e) =>
+            handleUpdateElement(section.id, element.id, {
+              styles: {
+                ...element.styles,
+                backgroundColor: e.target.value
+              }
+            })
+          }
+        />
+      </div>
+
     </div>
   )
 }

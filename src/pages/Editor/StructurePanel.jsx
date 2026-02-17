@@ -3,7 +3,8 @@ import { EditorContext } from "./EditorContext"
 import StructureSection from "./StructureSection"
 
 export default function StructurePanel() {
-  const { sections, handleAddSection } = React.useContext(EditorContext)
+  const { sections, selected, handleSelect, handleAddSection } = React.useContext(EditorContext)
+  const isPageSelected = selected?.type === "page"
 
   const sectionEl = sections.map(section => {
     return (
@@ -18,10 +19,29 @@ export default function StructurePanel() {
       </div>
 
       <div className="panel-body">
-        {sectionEl.length === 0 ? <p>Add your first section</p> : sectionEl}
+        <div className={`page-card ${isPageSelected ? "is-selected" : ""}`}>
+          <div className="page-title">
+            Page
+            {!isPageSelected && (
+              <button
+                type="button"
+                className="action-icon"
+                onClick={() => handleSelect({ type: "page" })}
+              >
+                ⬅️
+              </button>
+            )}
+          </div>
 
-        <div className="structure-actions">
-          <button type="button" onClick={handleAddSection}>Add Section</button>
+          <div className="page-sections">
+            {sectionEl.length === 0 ? <p>Add your first section</p> : sectionEl}
+          </div>
+
+          <div className="structure-actions">
+            <button type="button" onClick={handleAddSection}>
+              Add Section
+            </button>
+          </div>
         </div>
       </div>
     </section>
