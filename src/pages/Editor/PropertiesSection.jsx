@@ -1,5 +1,6 @@
 import React from "react"
 import { EditorContext } from "./EditorContext"
+import * as Controls from "./controls"
 
 export default function PropertiesSection() {
   const { selected, sections, handleUpdateSection } = React.useContext(EditorContext)
@@ -10,34 +11,58 @@ export default function PropertiesSection() {
     <div className="properties-card">
       <h4>Section</h4>
 
-      <div className="field">
-        <label>Class name</label>
-        <input
-          type="text"
-          name="className"
-          value={section.className}
-          onChange={(e) =>
-            handleUpdateSection(section.id, { className: e.target.value })
-          }
-        />
-      </div>
+      <Controls.ClassNameControl
+        className={section.className}
+        onPatch={(patch) => handleUpdateSection(section.id, patch)}
+      />
 
-      <div className="field">
-        <label>Background</label>
-        <input
-          type="color"
-          name="backgroundColor"
-          value={section.styles?.backgroundColor ?? "#ffffff"}
-          onChange={(e) =>
-            handleUpdateSection(section.id, {
-              styles: {
-                ...section.styles,
-                backgroundColor: e.target.value
-              }
-            })
-          }
-        />
-      </div>
+      <Controls.BackgroundControl
+        custom={section.custom}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
+
+      <Controls.FontFamilyControl
+        tw={section.tw}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
+
+      <Controls.FontSizeControl
+        tw={section.tw}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
+
+      <Controls.FontWeightControl
+        tw={section.tw}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
+
+      <Controls.TextAlignControl
+        tw={section.tw}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
+
+      <Controls.TextColorControl
+        custom={section.custom}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
 
     </div>
   )

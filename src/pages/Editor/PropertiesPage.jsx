@@ -1,5 +1,6 @@
 import React from "react"
 import { EditorContext } from "./EditorContext"
+import * as Controls from "./controls"
 
 export default function PropertiesPage() {
   const { page, handleUpdatePage } = React.useContext(EditorContext)
@@ -7,24 +8,56 @@ export default function PropertiesPage() {
   if (!page) return null
 
   return (
-    <>
+    <div className="properties-card">
       <h4>Page</h4>
 
-      <div className="field">
-        <label>Background</label>
-        <input
-          type="color"
-          value={page.data.styles?.backgroundColor ?? "#ffffff"}
-          onChange={(e) =>
-            handleUpdatePage({
-              styles: {
-                ...page.data.styles,
-                backgroundColor: e.target.value
-              }
-            })
-          }
-        />
-      </div>
-    </>
+      <Controls.BackgroundControl
+        custom={page.data.custom}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+
+      <Controls.FontFamilyControl
+        tw={page.data.tw}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+
+      <Controls.FontSizeControl
+        tw={page.data.tw}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+
+      <Controls.FontWeightControl
+        tw={page.data.tw}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+
+      <Controls.TextAlignControl
+        tw={page.data.tw}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+
+      <Controls.TextColorControl
+        custom={page.data.custom}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+    </div>
   )
 }

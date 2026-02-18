@@ -1,0 +1,8 @@
+export { default as ClassNameControl } from "./ClassNameControl"
+export { default as ContentControl } from "./ContentControl"
+export { default as BackgroundControl } from "./BackgroundControl"
+export { default as TextColorControl } from "./TextColorControl"
+export { default as FontSizeControl } from "./FontSizeControl"
+export { default as FontWeightControl } from "./FontWeightControl"
+export { default as TextAlignControl } from "./TextAlignControl"
+export { default as FontFamilyControl } from "./FontFamilyControl"

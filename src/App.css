@@ -374,6 +374,10 @@
   outline-offset: 2px;
 }
 
+.canvas-inner:not(.highlight-on) .is-selected {
+  outline: none;
+}
+
 
 /* --- Toggle Button --- */
 
@@ -450,7 +454,7 @@
 
 textarea {
   resize: none;
-  overflow: hidden;
+  overflow: hidden ellipsis;
 }
 
 .properties label {

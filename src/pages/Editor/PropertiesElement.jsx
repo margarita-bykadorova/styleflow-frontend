@@ -1,5 +1,6 @@
 import React from "react"
 import { EditorContext } from "./EditorContext"
+import * as Controls from "./controls"
 
 export default function PropertiesElement() {
   const { selected, sections, handleUpdateElement } = React.useContext(EditorContext)
@@ -12,63 +13,63 @@ export default function PropertiesElement() {
     <div className="properties-card">
       <h4>Element</h4>
 
-      <div className="field">
-        <label>Class name</label>
-        <input
-          type="text"
-          value={element.className}
-          onChange={(e) =>
-            handleUpdateElement(section.id, element.id, {
-              className: e.target.value
-            })
-          }
-        />
-      </div>
+      <Controls.ClassNameControl
+        className={element.className}
+        onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
+      />
 
-      <div className="field field--stack">
-        <label>Content</label>
-        <textarea
-          name="content"
-          placeholder="Type here..."
-          rows={1}
-          value={element.content ?? ""}
+      <Controls.ContentControl
+        content={element.content}
+        onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
+      />
 
-          onFocus={(e) => {
-            e.target.style.height = "auto";
-            e.target.style.height = e.target.scrollHeight + "px";
-          }}
+      <Controls.BackgroundControl
+        custom={element.custom}
+        styles={element.styles}
+        onPatch={(patch) =>
+          handleUpdateElement(section.id, element.id, patch)
+        }
+      />
 
-          onChange={(e) => {
-            e.target.style.height = "auto";
-            e.target.style.height = e.target.scrollHeight + "px";
+      <Controls.FontFamilyControl
+        tw={element.tw}
+        styles={element.styles}
+        onPatch={(patch) =>
+          handleUpdateElement(section.id, element.id, patch)
+        }
+      />
 
-            handleUpdateElement(section.id, element.id, {
-              content: e.target.value
-            });
-          }}
+      <Controls.FontSizeControl
+        tw={element.tw}
+        styles={element.styles}
+        onPatch={(patch) =>
+          handleUpdateElement(section.id, element.id, patch)
+        }
+      />
 
-          onBlur={(e) => {
-            e.target.style.height = "auto"
-          }}
-        />
-      </div>
+      <Controls.FontWeightControl
+        tw={element.tw}
+        styles={element.styles}
+        onPatch={(patch) =>
+          handleUpdateElement(section.id, element.id, patch)
+        }
+      />
 
-      <div className="field">
-        <label>Background</label>
-        <input
-          type="color"
-          name="backgroundColor"
-          value={element.styles?.backgroundColor ?? "#ffffff"}
-          onChange={(e) =>
-            handleUpdateElement(section.id, element.id, {
-              styles: {
-                ...element.styles,
-                backgroundColor: e.target.value
-              }
-            })
-          }
-        />
-      </div>
+      <Controls.TextAlignControl
+        tw={element.tw}
+        styles={element.styles}
+        onPatch={(patch) =>
+          handleUpdateElement(section.id, element.id, patch)
+        }
+      />
+
+      <Controls.TextColorControl
+        custom={element.custom}
+        styles={element.styles}
+        onPatch={(patch) =>
+          handleUpdateElement(section.id, element.id, patch)
+        }
+      />
 
     </div>
   )
