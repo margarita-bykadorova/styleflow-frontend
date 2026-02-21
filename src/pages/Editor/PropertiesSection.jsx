@@ -64,6 +64,30 @@ export default function PropertiesSection() {
         }
       />
 
+      <Controls.PaddingControl
+        tw={section.tw}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
+
+      <Controls.MarginControl
+        tw={section.tw}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
+
+      <Controls.GapControl
+        tw={section.tw}
+        styles={section.styles}
+        onPatch={(patch) =>
+          handleUpdateSection(section.id, patch)
+        }
+      />
+
     </div>
   )
 }

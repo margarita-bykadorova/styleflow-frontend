@@ -71,6 +71,23 @@ export default function PropertiesElement() {
         }
       />
 
+      <Controls.PaddingControl
+        tw={element.tw}
+        styles={element.styles}
+        onPatch={(patch) =>
+          handleUpdateElement(section.id, element.id, patch)
+        }
+      />
+
+      <Controls.MarginControl
+        key={selected?.id}
+        tw={element.tw}
+        styles={element.styles}
+        onPatch={(patch) =>
+          handleUpdateElement(section.id, element.id, patch)
+        }
+      />
+
     </div>
   )
 }

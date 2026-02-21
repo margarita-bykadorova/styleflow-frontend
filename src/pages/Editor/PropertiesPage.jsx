@@ -58,6 +58,31 @@ export default function PropertiesPage() {
           handleUpdatePage(patch)
         }
       />
+
+      <Controls.PaddingControl
+        tw={page.data.tw}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+
+      <Controls.MarginControl
+        tw={page.data.tw}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+
+      <Controls.GapControl
+        tw={page.data.tw}
+        styles={page.data.styles}
+        onPatch={(patch) =>
+          handleUpdatePage(patch)
+        }
+      />
+
     </div>
   )
 }
