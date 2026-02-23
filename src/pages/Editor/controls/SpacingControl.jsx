@@ -2,20 +2,24 @@ import React from "react";
 import { SPACING, SPACING_OPTIONS } from "../tailwindMap";
 const SIDES = ["Top", "Right", "Bottom", "Left"]
 
-export default function MarginControl({ tw = {}, styles = {}, onPatch }) {
-  const [marginMode, setMarginMode] = React.useState("")
+export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) {
+  const [spacingMode, setSpacingMode] = React.useState("")
+
+  if (type !== "margin" && type !== "padding") return null
+  const twPrefix = type === "margin" ? "m" : "p"
+  const label = type[0].toUpperCase() + type.slice(1)
 
   function sideKey(side) {
-    return `margin${side}`
+    return `${type}${side}`
   }
 
   function sidePrefix(side) {
-    return `m${side[0].toLowerCase()}-`
+    return `${twPrefix}${side[0].toLowerCase()}-`
   }
 
-  function clearAllMarginsPatch() {
+  function clearSpacingPatch() {
     const stylesPatch = { ...styles }
-    const twPatch = { ...tw, margin: undefined }
+    const twPatch = { ...tw, [type]: undefined }
 
     SIDES.forEach((side) => {
       const key = sideKey(side)
@@ -36,13 +40,16 @@ export default function MarginControl({ tw = {}, styles = {}, onPatch }) {
         const n = e.target.value
 
         if (n === "") {
-          onPatch(clearAllMarginsPatch())
+          onPatch({
+            styles: { ...styles, [styleKey]: undefined },
+            tw: { ...tw, [type]: undefined, [styleKey]: undefined },
+          })
           return
         }
 
         onPatch({
           styles: { ...styles, [styleKey]: SPACING[n] },
-          tw: { ...tw, margin: undefined, [styleKey]: `${prefix}${n}` },
+          tw: { ...tw, [type]: undefined, [styleKey]: `${prefix}${n}` },
         })
       },
     }
@@ -52,12 +59,12 @@ export default function MarginControl({ tw = {}, styles = {}, onPatch }) {
     const stylesPatch = { ...styles }
 
     if (n === "") {
-      onPatch(clearAllMarginsPatch())
+      onPatch(clearSpacingPatch())
       return
     }
 
     const value = SPACING[n]
-    const twPatch = { ...tw, margin: `m-${n}` }
+    const twPatch = { ...tw, [type]: `${twPrefix}-${n}` }
 
     SIDES.forEach((side) => {
       stylesPatch[sideKey(side)] = value
@@ -70,15 +77,15 @@ export default function MarginControl({ tw = {}, styles = {}, onPatch }) {
   return (
     <>
       <div className="field">
-        <label>Margin</label>
+        <label>{label}</label>
         <select
-          value={marginMode}
+          value={spacingMode}
           onChange={(e) => {
             const nextMode = e.target.value
-            setMarginMode(nextMode)
+            setSpacingMode(nextMode)
 
             if (nextMode === "") {
-              onPatch(clearAllMarginsPatch())
+              onPatch(clearSpacingPatch())
             }
           }}
         >
@@ -88,26 +95,26 @@ export default function MarginControl({ tw = {}, styles = {}, onPatch }) {
         </select>
       </div>
 
-      {marginMode === "all" &&
+      {spacingMode === "all" &&
         <div className="field">
-          <label>Margin (all sides)</label>
+          <label>{label} (all sides)</label>
           <select
-            value={tw.margin ? tw.margin.replace("m-", "") : ""}
+            value={tw[type] ? tw[type].replace(`${twPrefix}-`, "") : ""}
             onChange={(e) => setAll(e.target.value)}
           >
             <option value="">default</option>
             {SPACING_OPTIONS.map(n => (
-              <option key={n} value={n}> m-{n} </option>
+              <option key={n} value={n}> {twPrefix}-{n} </option>
             ))}
           </select>
         </div>
       }
 
-      {marginMode === "sides" && (
+      {spacingMode === "sides" && (
         <>
           {SIDES.map((side) => (
             <div className="field" key={side}>
-              <label>Margin {side}</label>
+              <label>{label} {side}</label>
               <select {...getSideProps(side)}>
                 <option value="">default</option>
                 {SPACING_OPTIONS.map((n) => (

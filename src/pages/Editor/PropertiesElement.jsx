@@ -71,7 +71,9 @@ export default function PropertiesElement() {
         }
       />
 
-      <Controls.PaddingControl
+      <Controls.SpacingControl
+        type="padding"
+        key={`${selected?.id}-padding`}
         tw={element.tw}
         styles={element.styles}
         onPatch={(patch) =>
@@ -79,8 +81,9 @@ export default function PropertiesElement() {
         }
       />
 
-      <Controls.MarginControl
-        key={selected?.id}
+      <Controls.SpacingControl
+        type="margin"
+        key={`${selected?.id}-margin`}
         tw={element.tw}
         styles={element.styles}
         onPatch={(patch) =>

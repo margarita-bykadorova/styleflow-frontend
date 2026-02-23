@@ -59,7 +59,9 @@ export default function PropertiesPage() {
         }
       />
 
-      <Controls.PaddingControl
+      <Controls.SpacingControl
+        type="padding"
+        key={`page-padding`}
         tw={page.data.tw}
         styles={page.data.styles}
         onPatch={(patch) =>
@@ -67,7 +69,9 @@ export default function PropertiesPage() {
         }
       />
 
-      <Controls.MarginControl
+      <Controls.SpacingControl
+        type="margin"
+        key={`page-margin`}
         tw={page.data.tw}
         styles={page.data.styles}
         onPatch={(patch) =>

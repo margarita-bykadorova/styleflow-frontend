@@ -64,7 +64,9 @@ export default function PropertiesSection() {
         }
       />
 
-      <Controls.PaddingControl
+      <Controls.SpacingControl
+        type="padding"
+        key={`${selected?.id}-padding`}
         tw={section.tw}
         styles={section.styles}
         onPatch={(patch) =>
@@ -72,7 +74,9 @@ export default function PropertiesSection() {
         }
       />
 
-      <Controls.MarginControl
+      <Controls.SpacingControl
+        type="margin"
+        key={`${selected?.id}-margin`}
         tw={section.tw}
         styles={section.styles}
         onPatch={(patch) =>
