@@ -346,39 +346,6 @@
    Canvas panel
 ========================= */
 
-/* simulate default webpage */
-.canvas-inner {
-  background: #ffffff;
-  color: #000000;
-  text-align: left;
-  min-height: 100%;
-  padding: 1rem;
-}
-
-.canvas-element {
-  white-space: pre-wrap;
-}
-
-
-/* --- Highlight System --- */
-
-.canvas-inner.highlight-on .canvas-element:hover,
-.canvas-inner.highlight-on .canvas-section:hover {
-  outline: 1px dashed rgba(0, 0, 0, 0.15);
-  outline-offset: 2px;
-}
-
-.canvas-inner.highlight-on .canvas-element.is-selected,
-.canvas-inner.highlight-on .canvas-section.is-selected {
-  outline: 2px solid rgba(0, 0, 0, 0.25);
-  outline-offset: 2px;
-}
-
-.canvas-inner:not(.highlight-on) .is-selected {
-  outline: none;
-}
-
-
 /* --- Toggle Button --- */
 
 .canvas-toggle {

@@ -1,6 +1,7 @@
 import React from "react"
 import { EditorContext } from "./EditorContext"
 import CanvasSection from "./CanvasSection"
+import ShadowCanvas from "./ShadowCanvas"
 
 export default function CanvasPanel() {
   const { page, sections } = React.useContext(EditorContext)
@@ -33,12 +34,14 @@ export default function CanvasPanel() {
       </div>
 
       <div className="panel-body">
-        <div
-          className={`canvas-inner ${showHighlight ? "highlight-on" : ""}`}
-          style={page?.data?.styles ?? {}}
-        >
-          {sectionEl}
-        </div>
+        <ShadowCanvas>
+          <div
+            className={`canvas-inner ${showHighlight ? "highlight-on" : ""}`}
+            style={page?.data?.styles ?? {}}
+          >
+            {sectionEl}
+          </div>
+        </ShadowCanvas>
       </div>
     </section>
   );
