@@ -11,86 +11,106 @@ export default function PropertiesSection() {
     <div className="properties-card">
       <h4>Section</h4>
 
-      <Controls.ClassNameControl
-        className={section.className}
-        onPatch={(patch) => handleUpdateSection(section.id, patch)}
-      />
+      <div className="prop-group">
+        <h5>General</h5>
 
-      <Controls.BackgroundControl
-        custom={section.custom}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+        <Controls.ClassNameControl
+          className={section.className}
+          onPatch={(patch) => handleUpdateSection(section.id, patch)}
+        />
+      </div>
 
-      <Controls.FontFamilyControl
-        tw={section.tw}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+      <div className="prop-group">
+        <h5>Typography</h5>
 
-      <Controls.FontSizeControl
-        tw={section.tw}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+        <Controls.FontFamilyControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
 
-      <Controls.FontWeightControl
-        tw={section.tw}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+        <Controls.FontSizeControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
 
-      <Controls.TextAlignControl
-        tw={section.tw}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+        <Controls.FontWeightControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
 
-      <Controls.TextColorControl
-        custom={section.custom}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+        <Controls.TextAlignControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
 
-      <Controls.SpacingControl
-        type="padding"
-        key={`${selected?.id}-padding`}
-        tw={section.tw}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+        <Controls.TextColorControl
+          custom={section.custom}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+      </div>
 
-      <Controls.SpacingControl
-        type="margin"
-        key={`${selected?.id}-margin`}
-        tw={section.tw}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+      <div className="prop-group">
+        <h5>Spacing</h5>
 
-      <Controls.GapControl
-        tw={section.tw}
-        styles={section.styles}
-        onPatch={(patch) =>
-          handleUpdateSection(section.id, patch)
-        }
-      />
+        <Controls.SpacingControl
+          type="padding"
+          key={`${selected?.id}-padding`}
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
+        <Controls.SpacingControl
+          type="margin"
+          key={`${selected?.id}-margin`}
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+      </div>
+
+      <div className="prop-group">
+        <h5>Box styling</h5>
+
+        <Controls.BackgroundControl
+          custom={section.custom}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+      </div>
+
+      <div className="prop-group">
+        <h5>Layout</h5>
+
+        <Controls.GapControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+      </div>
 
     </div>
   )

@@ -96,8 +96,8 @@ export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) 
       </div>
 
       {spacingMode === "all" &&
-        <div className="field">
-          <label>{label} (all sides)</label>
+        <div className="field field--nested">
+          <label>- all sides</label>
           <select
             value={tw[type] ? tw[type].replace(`${twPrefix}-`, "") : ""}
             onChange={(e) => setAll(e.target.value)}
@@ -113,8 +113,8 @@ export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) 
       {spacingMode === "sides" && (
         <>
           {SIDES.map((side) => (
-            <div className="field" key={side}>
-              <label>{label} {side}</label>
+            <div className="field field--nested" key={side}>
+              <label>- {side}</label>
               <select {...getSideProps(side)}>
                 <option value="">default</option>
                 {SPACING_OPTIONS.map((n) => (
