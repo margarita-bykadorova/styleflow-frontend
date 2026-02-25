@@ -45,5 +45,5 @@ export default function CanvasElement({ element, sectionId, showHighlight }) {
     );
   }
 
-  return <Tag {...sharedElementProps}>{element.content}</Tag>;
+  return <Tag {...sharedElementProps} {...attrs}>{element.content}</Tag>;
 }

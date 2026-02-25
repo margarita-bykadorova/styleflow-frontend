@@ -47,9 +47,28 @@ export const GAP = {
   "gap-8": "2rem",
 }
 
+// Box Styling
+
+export const BORDER_RADIUS = {
+  "rounded-none": "0",
+  "rounded-sm": "0.25rem",
+  "rounded-md": "0.375rem",
+  "rounded-lg": "0.5rem",
+  "rounded-full": "9999px"
+}
+
+export const BOX_SHADOW = {
+  "shadow-none": "0 0 #0000",
+  "shadow-sm": "0 1px 3px 0 rgb(0 0 0 / 0.1)",
+  "shadow-md": "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+  "shadow-lg": "0 10px 15px -3px rgb(0 0 0 / 0.1)"
+}
+
 export const FONT_FAMILY_OPTIONS = Object.keys(FONT_FAMILY)
 export const FONT_SIZE_OPTIONS = Object.keys(FONT_SIZE)
 export const FONT_WEIGHT_OPTIONS = Object.keys(FONT_WEIGHT)
 export const TEXT_ALIGN_OPTIONS = Object.keys(TEXT_ALIGN)
 export const SPACING_OPTIONS = Object.keys(SPACING)
 export const GAP_OPTIONS = Object.keys(GAP)
+export const BORDER_RADIUS_OPTIONS = Object.keys(BORDER_RADIUS)
+export const BOX_SHADOW_OPTIONS = Object.keys(BOX_SHADOW)

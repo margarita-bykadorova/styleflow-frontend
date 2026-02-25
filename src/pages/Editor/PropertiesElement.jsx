@@ -105,6 +105,22 @@ export default function PropertiesElement() {
             handleUpdateElement(section.id, element.id, patch)
           }
         />
+
+        <Controls.BorderRadiusControl
+          tw={element.tw}
+          styles={element.styles}
+          onPatch={(patch) =>
+            handleUpdateElement(section.id, element.id, patch)
+          }
+        />
+
+        <Controls.BoxShadowControl
+          tw={element.tw}
+          styles={element.styles}
+          onPatch={(patch) =>
+            handleUpdateElement(section.id, element.id, patch)
+          }
+        />
       </div>
 
     </div>

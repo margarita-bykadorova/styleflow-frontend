@@ -98,6 +98,22 @@ export default function PropertiesSection() {
             handleUpdateSection(section.id, patch)
           }
         />
+
+        <Controls.BorderRadiusControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
+        <Controls.BoxShadowControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
       </div>
 
       <div className="prop-group">
