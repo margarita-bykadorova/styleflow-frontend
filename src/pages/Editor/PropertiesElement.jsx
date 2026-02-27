@@ -106,6 +106,30 @@ export default function PropertiesElement() {
           }
         />
 
+        <Controls.BorderStyleControl
+          tw={element.tw}
+          styles={element.styles}
+          onPatch={(patch) =>
+            handleUpdateElement(section.id, element.id, patch)
+          }
+        />
+
+        <Controls.BorderWidthControl
+          tw={element.tw}
+          styles={element.styles}
+          onPatch={(patch) =>
+            handleUpdateElement(section.id, element.id, patch)
+          }
+        />
+
+        <Controls.BorderColorControl
+          custom={element.custom}
+          styles={element.styles}
+          onPatch={(patch) =>
+            handleUpdateElement(section.id, element.id, patch)
+          }
+        />
+
         <Controls.BorderRadiusControl
           tw={element.tw}
           styles={element.styles}

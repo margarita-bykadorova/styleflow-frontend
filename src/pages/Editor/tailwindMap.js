@@ -54,14 +54,37 @@ export const BORDER_RADIUS = {
   "rounded-sm": "0.25rem",
   "rounded-md": "0.375rem",
   "rounded-lg": "0.5rem",
+  "rounded-xl": "0.75rem",
+  "rounded-2xl": "1rem",
   "rounded-full": "9999px"
 }
 
 export const BOX_SHADOW = {
   "shadow-none": "0 0 #0000",
-  "shadow-sm": "0 1px 3px 0 rgb(0 0 0 / 0.1)",
-  "shadow-md": "0 4px 6px -1px rgb(0 0 0 / 0.1)",
-  "shadow-lg": "0 10px 15px -3px rgb(0 0 0 / 0.1)"
+  "shadow-xs": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+  "shadow-sm": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+  "shadow-md": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+  "shadow-lg": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+  "shadow-xl": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+  "shadow-2xl": "0 25px 50px -12px rgb(0 0 0 / 0.25)"
+}
+
+export const BORDER_STYLE = {
+  "border-solid": "solid",
+  "border-dashed": "dashed",
+  "border-dotted": "dotted",
+  "border-double": "double",
+  "border-none": "none"
+}
+
+export const BORDER_WIDTH = {
+  "border-0": "0",
+  "border-1": "1px",
+  "border-2": "2px",
+  "border-3": "3px",
+  "border-4": "4px",
+  "border-6": "6px",
+  "border-8": "8px"
 }
 
 export const FONT_FAMILY_OPTIONS = Object.keys(FONT_FAMILY)
@@ -72,3 +95,5 @@ export const SPACING_OPTIONS = Object.keys(SPACING)
 export const GAP_OPTIONS = Object.keys(GAP)
 export const BORDER_RADIUS_OPTIONS = Object.keys(BORDER_RADIUS)
 export const BOX_SHADOW_OPTIONS = Object.keys(BOX_SHADOW)
+export const BORDER_STYLE_OPTIONS = Object.keys(BORDER_STYLE)
+export const BORDER_WIDTH_OPTIONS = Object.keys(BORDER_WIDTH)

@@ -3,9 +3,9 @@ import { SPACING, SPACING_OPTIONS } from "../tailwindMap";
 const SIDES = ["Top", "Right", "Bottom", "Left"]
 
 export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) {
+  if (type !== "margin" && type !== "padding") return null
   const [spacingMode, setSpacingMode] = React.useState("")
 
-  if (type !== "margin" && type !== "padding") return null
   const twPrefix = type === "margin" ? "m" : "p"
   const label = type[0].toUpperCase() + type.slice(1)
 
@@ -37,9 +37,9 @@ export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) 
     return {
       value: tw[styleKey] ? tw[styleKey].replace(prefix, "") : "",
       onChange: (e) => {
-        const n = e.target.value
+        const spacingScale = e.target.value
 
-        if (n === "") {
+        if (spacingScale === "") {
           onPatch({
             styles: { ...styles, [styleKey]: undefined },
             tw: { ...tw, [type]: undefined, [styleKey]: undefined },
@@ -48,27 +48,27 @@ export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) 
         }
 
         onPatch({
-          styles: { ...styles, [styleKey]: SPACING[n] },
-          tw: { ...tw, [type]: undefined, [styleKey]: `${prefix}${n}` },
+          styles: { ...styles, [styleKey]: SPACING[spacingScale] },
+          tw: { ...tw, [type]: undefined, [styleKey]: `${prefix}${spacingScale}` },
         })
       },
     }
   }
 
-  function setAll(n) {
+  function setAll(spacingScale) {
     const stylesPatch = { ...styles }
 
-    if (n === "") {
+    if (spacingScale === "") {
       onPatch(clearSpacingPatch())
       return
     }
 
-    const value = SPACING[n]
-    const twPatch = { ...tw, [type]: `${twPrefix}-${n}` }
+    const cssValue = SPACING[spacingScale]
+    const twPatch = { ...tw, [type]: `${twPrefix}-${spacingScale}` }
 
     SIDES.forEach((side) => {
-      stylesPatch[sideKey(side)] = value
-      twPatch[sideKey(side)] = `${sidePrefix(side)}${n}`
+      stylesPatch[sideKey(side)] = cssValue
+      twPatch[sideKey(side)] = `${sidePrefix(side)}${spacingScale}`
     })
 
     onPatch({ styles: stylesPatch, tw: twPatch })
@@ -103,8 +103,8 @@ export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) 
             onChange={(e) => setAll(e.target.value)}
           >
             <option value="">default</option>
-            {SPACING_OPTIONS.map(n => (
-              <option key={n} value={n}> {twPrefix}-{n} </option>
+            {SPACING_OPTIONS.map(spacingScale => (
+              <option key={spacingScale} value={spacingScale}> {twPrefix}-{spacingScale} </option>
             ))}
           </select>
         </div>
@@ -117,9 +117,9 @@ export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) 
               <label>- {side}</label>
               <select {...getSideProps(side)}>
                 <option value="">default</option>
-                {SPACING_OPTIONS.map((n) => (
-                  <option key={n} value={n}>
-                    {`${sidePrefix(side)}${n}`}
+                {SPACING_OPTIONS.map((spacingScale) => (
+                  <option key={spacingScale} value={spacingScale}>
+                    {`${sidePrefix(side)}${spacingScale}`}
                   </option>
                 ))}
               </select>

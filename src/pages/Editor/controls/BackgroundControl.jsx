@@ -5,7 +5,7 @@ export default function BackgroundColorControl({ styles = {}, custom = {}, onPat
       <input
         type="color"
         name="backgroundColor"
-        value={styles?.backgroundColor ?? "#ffffff"}
+        value={styles.backgroundColor ?? "#ffffff"}
         onChange={(e) => {
           const color = e.target.value
           onPatch({

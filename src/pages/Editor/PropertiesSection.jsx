@@ -99,6 +99,30 @@ export default function PropertiesSection() {
           }
         />
 
+        <Controls.BorderStyleControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
+        <Controls.BorderWidthControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
+        <Controls.BorderColorControl
+          custom={section.custom}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
         <Controls.BorderRadiusControl
           tw={section.tw}
           styles={section.styles}
