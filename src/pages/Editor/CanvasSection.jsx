@@ -19,10 +19,9 @@ export default function CanvasSection({ section, showHighlight }) {
   return (
     <div
       className={`canvas-section ${isSelected ? "is-selected" : ""}`}
-      style={section.styles}
       onClick={() => handleSelect({ type: "section", id: section.id })}
     >
-      <div className="canvas-elements">
+      <div className="canvas-elements" style={section.styles}>
         {elementEl}
       </div>
     </div>

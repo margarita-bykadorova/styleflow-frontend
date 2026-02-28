@@ -47,11 +47,6 @@ export const GAP = {
   "gap-8": "2rem",
 }
 
-export const DISPLAY = {
-  flex: "flex",
-  grid: "grid",
-}
-
 export const FLEX_DIRECTION = {
   "flex-row": "row",
   "flex-col": "column",
@@ -74,10 +69,17 @@ export const ALIGN_ITEMS = {
   "items-stretch": "stretch",
 }
 
-export const GRID_COLS = {
+export const GRID_COLUMNS = {
   "grid-cols-1": "repeat(1, minmax(0, 1fr))",
   "grid-cols-2": "repeat(2, minmax(0, 1fr))",
   "grid-cols-3": "repeat(3, minmax(0, 1fr))",
+}
+
+export const JUSTIFY_ITEMS = {
+  "justify-items-start": "start",
+  "justify-items-end": "end",
+  "justify-items-center": "center",
+  "justify-items-stretch": "stretch",
 }
 
 // Box Styling
@@ -126,6 +128,11 @@ export const FONT_WEIGHT_OPTIONS = Object.keys(FONT_WEIGHT)
 export const TEXT_ALIGN_OPTIONS = Object.keys(TEXT_ALIGN)
 export const SPACING_OPTIONS = Object.keys(SPACING)
 export const GAP_OPTIONS = Object.keys(GAP)
+export const FLEX_DIRECTION_OPTIONS = Object.keys(FLEX_DIRECTION)
+export const JUSTIFY_CONTENT_OPTIONS = Object.keys(JUSTIFY_CONTENT)
+export const ALIGN_ITEMS_OPTIONS = Object.keys(ALIGN_ITEMS)
+export const GRID_COLUMNS_OPTIONS = Object.keys(GRID_COLUMNS)
+export const JUSTIFY_ITEMS_OPTIONS = Object.keys(JUSTIFY_ITEMS)
 export const BORDER_RADIUS_OPTIONS = Object.keys(BORDER_RADIUS)
 export const BOX_SHADOW_OPTIONS = Object.keys(BOX_SHADOW)
 export const BORDER_STYLE_OPTIONS = Object.keys(BORDER_STYLE)

@@ -143,6 +143,14 @@ export default function PropertiesSection() {
       <div className="prop-group">
         <h5>Layout</h5>
 
+        <Controls.LayoutControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
         <Controls.GapControl
           tw={section.tw}
           styles={section.styles}
@@ -151,7 +159,6 @@ export default function PropertiesSection() {
           }
         />
       </div>
-
     </div>
   )
 }

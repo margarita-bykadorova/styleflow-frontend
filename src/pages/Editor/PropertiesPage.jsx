@@ -94,6 +94,14 @@ export default function PropertiesPage() {
       <div className="prop-group">
         <h5>Layout</h5>
 
+        <Controls.LayoutControl
+          tw={page.data.tw}
+          styles={page.data.styles}
+          onPatch={(patch) =>
+            handleUpdatePage(patch)
+          }
+        />
+
         <Controls.GapControl
           tw={page.data.tw}
           styles={page.data.styles}
