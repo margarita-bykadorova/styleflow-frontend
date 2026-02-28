@@ -1,32 +1,16 @@
 import { FONT_WEIGHT, FONT_WEIGHT_OPTIONS } from "../tailwindMap";
-import { applyToken } from "./utils";
+import TokenSelectControl from "./TokenSelectControl";
 
 export default function FontWeightControl({ tw = {}, styles = {}, onPatch }) {
   return (
-    <div className="field">
-      <label>Font weight</label>
-      <select
-        value={tw.fontWeight ?? ""}
-        onChange={(e) =>
-          applyToken({
-            token: e.target.value,
-            prop: "fontWeight",
-            map: FONT_WEIGHT,
-            styles,
-            tw,
-            onPatch
-          })
-        }
-      >
-        <option value="">default</option>
-
-        {FONT_WEIGHT_OPTIONS.map(token => (
-          <option key={token} value={token}>
-            {token}
-          </option>
-        ))}
-
-      </select>
-    </div>
+    <TokenSelectControl
+      label="Font weight"
+      prop="fontWeight"
+      map={FONT_WEIGHT}
+      options={FONT_WEIGHT_OPTIONS}
+      styles={styles}
+      tw={tw}
+      onPatch={onPatch}
+    />
   )
 }

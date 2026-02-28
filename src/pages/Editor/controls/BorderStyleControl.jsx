@@ -1,32 +1,16 @@
 import { BORDER_STYLE, BORDER_STYLE_OPTIONS } from "../tailwindMap";
-import { applyToken } from "./utils";
+import TokenSelectControl from "./TokenSelectControl";
 
 export default function BorderStyleControl({ styles = {}, tw = {}, onPatch }) {
   return (
-    <div className="field">
-      <label>Border style</label>
-      <select
-        value={tw.borderStyle ?? ""}
-        onChange={(e) =>
-          applyToken({
-            token: e.target.value,
-            prop: "borderStyle",
-            map: BORDER_STYLE,
-            styles,
-            tw,
-            onPatch
-          })
-        }
-      >
-        <option value="">default</option>
-
-        {BORDER_STYLE_OPTIONS.map(token => (
-          <option key={token} value={token}>
-            {token}
-          </option>
-        ))}
-
-      </select>
-    </div>
+    <TokenSelectControl
+      label="Border style"
+      prop="borderStyle"
+      map={BORDER_STYLE}
+      options={BORDER_STYLE_OPTIONS}
+      styles={styles}
+      tw={tw}
+      onPatch={onPatch}
+    />
   )
 }
