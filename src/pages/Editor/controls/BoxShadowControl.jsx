@@ -1,4 +1,5 @@
 import { BOX_SHADOW, BOX_SHADOW_OPTIONS } from "../tailwindMap";
+import { applyToken } from "./utils";
 
 export default function BoxShadowControl({ styles = {}, tw = {}, onPatch }) {
   return (
@@ -6,22 +7,16 @@ export default function BoxShadowControl({ styles = {}, tw = {}, onPatch }) {
       <label>Shadow</label>
       <select
         value={tw.boxShadow ?? ""}
-        onChange={(e) => {
-          const token = e.target.value
-
-          if (token === "") {
-            onPatch({
-              styles: { ...styles, boxShadow: undefined },
-              tw: { ...tw, boxShadow: undefined }
-            })
-            return
-          }
-
-          onPatch({
-            styles: { ...styles, boxShadow: BOX_SHADOW[token] },
-            tw: { ...tw, boxShadow: token }
+        onChange={(e) =>
+          applyToken({
+            token: e.target.value,
+            prop: "boxShadow",
+            map: BOX_SHADOW,
+            styles,
+            tw,
+            onPatch
           })
-        }}
+        }
       >
         <option value="">default</option>
 

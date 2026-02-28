@@ -1,4 +1,5 @@
 import { FONT_SIZE, FONT_SIZE_OPTIONS } from "../tailwindMap"
+import { applyToken } from "./utils"
 
 export default function FontSizeControl({ tw = {}, styles = {}, onPatch }) {
   return (
@@ -6,22 +7,16 @@ export default function FontSizeControl({ tw = {}, styles = {}, onPatch }) {
       <label>Font size</label>
       <select
         value={tw?.fontSize ?? ""}
-        onChange={(e) => {
-          const token = e.target.value
-
-          if (token === "") {
-            onPatch({
-              styles: { ...styles, fontSize: undefined },
-              tw: { ...tw, fontSize: undefined }
-            })
-            return
-          }
-
-          onPatch({
-            styles: { ...styles, fontSize: FONT_SIZE[token] },
-            tw: { ...tw, fontSize: token }
+        onChange={(e) =>
+          applyToken({
+            token: e.target.value,
+            prop: "fontSize",
+            map: FONT_SIZE,
+            styles,
+            tw,
+            onPatch
           })
-        }}
+        }
       >
         <option value="">default</option>
 

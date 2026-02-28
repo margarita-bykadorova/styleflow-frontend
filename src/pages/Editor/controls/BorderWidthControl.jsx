@@ -1,4 +1,5 @@
 import { BORDER_WIDTH, BORDER_WIDTH_OPTIONS } from "../tailwindMap";
+import { applyToken } from "./utils";
 
 export default function BorderWidthControl({ styles = {}, tw = {}, onPatch }) {
   return (
@@ -6,22 +7,16 @@ export default function BorderWidthControl({ styles = {}, tw = {}, onPatch }) {
       <label>Border width</label>
       <select
         value={tw.borderWidth ?? ""}
-        onChange={(e) => {
-          const token = e.target.value
-
-          if (token === "") {
-            onPatch({
-              styles: { ...styles, borderWidth: undefined },
-              tw: { ...tw, borderWidth: undefined }
-            })
-            return
-          }
-
-          onPatch({
-            styles: { ...styles, borderWidth: BORDER_WIDTH[token] },
-            tw: { ...tw, borderWidth: token }
+        onChange={(e) =>
+          applyToken({
+            token: e.target.value,
+            prop: "borderWidth",
+            map: BORDER_WIDTH,
+            styles,
+            tw,
+            onPatch
           })
-        }}
+        }
       >
         <option value="">default</option>
 

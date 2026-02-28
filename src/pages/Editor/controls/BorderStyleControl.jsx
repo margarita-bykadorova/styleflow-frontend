@@ -1,4 +1,5 @@
 import { BORDER_STYLE, BORDER_STYLE_OPTIONS } from "../tailwindMap";
+import { applyToken } from "./utils";
 
 export default function BorderStyleControl({ styles = {}, tw = {}, onPatch }) {
   return (
@@ -6,22 +7,16 @@ export default function BorderStyleControl({ styles = {}, tw = {}, onPatch }) {
       <label>Border style</label>
       <select
         value={tw.borderStyle ?? ""}
-        onChange={(e) => {
-          const token = e.target.value
-
-          if (token === "") {
-            onPatch({
-              styles: { ...styles, borderStyle: undefined },
-              tw: { ...tw, borderStyle: undefined }
-            })
-            return
-          }
-
-          onPatch({
-            styles: { ...styles, borderStyle: BORDER_STYLE[token] },
-            tw: { ...tw, borderStyle: token }
+        onChange={(e) =>
+          applyToken({
+            token: e.target.value,
+            prop: "borderStyle",
+            map: BORDER_STYLE,
+            styles,
+            tw,
+            onPatch
           })
-        }}
+        }
       >
         <option value="">default</option>
 

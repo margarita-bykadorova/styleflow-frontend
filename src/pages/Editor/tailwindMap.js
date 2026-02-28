@@ -47,6 +47,39 @@ export const GAP = {
   "gap-8": "2rem",
 }
 
+export const DISPLAY = {
+  flex: "flex",
+  grid: "grid",
+}
+
+export const FLEX_DIRECTION = {
+  "flex-row": "row",
+  "flex-col": "column",
+}
+
+export const JUSTIFY_CONTENT = {
+  "justify-start": "flex-start",
+  "justify-end": "flex-end",
+  "justify-center": "center",
+  "justify-between": "space-between",
+  "justify-around": "space-around",
+  "justify-evenly": "space-evenly",
+}
+
+export const ALIGN_ITEMS = {
+  "items-start": "flex-start",
+  "items-end": "flex-end",
+  "items-center": "center",
+  "items-baseline": "baseline",
+  "items-stretch": "stretch",
+}
+
+export const GRID_COLS = {
+  "grid-cols-1": "repeat(1, minmax(0, 1fr))",
+  "grid-cols-2": "repeat(2, minmax(0, 1fr))",
+  "grid-cols-3": "repeat(3, minmax(0, 1fr))",
+}
+
 // Box Styling
 
 export const BORDER_RADIUS = {

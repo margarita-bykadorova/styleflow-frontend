@@ -1,4 +1,5 @@
 import { GAP, GAP_OPTIONS } from "../tailwindMap";
+import { applyToken } from "./utils";
 
 export default function GapControl({ tw = {}, styles = {}, onPatch }) {
   return (
@@ -6,22 +7,16 @@ export default function GapControl({ tw = {}, styles = {}, onPatch }) {
       <label>Gap</label>
       <select
         value={tw.gap ?? ""}
-        onChange={(e) => {
-          const token = e.target.value
-
-          if (token === "") {
-            onPatch({
-              styles: { ...styles, gap: undefined },
-              tw: { ...tw, gap: undefined },
-            })
-            return
-          }
-
-          onPatch({
-            styles: { ...styles, gap: GAP[token] },
-            tw: { ...tw, gap: token },
+        onChange={(e) =>
+          applyToken({
+            token: e.target.value,
+            prop: "gap",
+            map: GAP,
+            styles,
+            tw,
+            onPatch
           })
-        }}
+        }
       >
         <option value="">default</option>
         {GAP_OPTIONS.map((token) => (

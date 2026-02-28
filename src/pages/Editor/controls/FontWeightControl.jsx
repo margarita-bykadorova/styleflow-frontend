@@ -1,4 +1,5 @@
 import { FONT_WEIGHT, FONT_WEIGHT_OPTIONS } from "../tailwindMap";
+import { applyToken } from "./utils";
 
 export default function FontWeightControl({ tw = {}, styles = {}, onPatch }) {
   return (
@@ -6,22 +7,16 @@ export default function FontWeightControl({ tw = {}, styles = {}, onPatch }) {
       <label>Font weight</label>
       <select
         value={tw.fontWeight ?? ""}
-        onChange={(e) => {
-          const token = e.target.value
-
-          if (token === "") {
-            onPatch({
-              styles: { ...styles, fontWeight: undefined },
-              tw: { ...tw, fontWeight: undefined }
-            })
-            return
-          }
-
-          onPatch({
-            styles: { ...styles, fontWeight: FONT_WEIGHT[token] },
-            tw: { ...tw, fontWeight: token }
+        onChange={(e) =>
+          applyToken({
+            token: e.target.value,
+            prop: "fontWeight",
+            map: FONT_WEIGHT,
+            styles,
+            tw,
+            onPatch
           })
-        }}
+        }
       >
         <option value="">default</option>
 

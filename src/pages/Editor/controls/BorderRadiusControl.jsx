@@ -1,4 +1,5 @@
 import { BORDER_RADIUS, BORDER_RADIUS_OPTIONS } from "../tailwindMap";
+import { applyToken } from "./utils";
 
 export default function BorderRadiusControl({ styles = {}, tw = {}, onPatch }) {
   return (
@@ -6,22 +7,16 @@ export default function BorderRadiusControl({ styles = {}, tw = {}, onPatch }) {
       <label>Border radius</label>
       <select
         value={tw.borderRadius ?? ""}
-        onChange={(e) => {
-          const token = e.target.value
-
-          if (token === "") {
-            onPatch({
-              styles: { ...styles, borderRadius: undefined },
-              tw: { ...tw, borderRadius: undefined }
-            })
-            return
-          }
-
-          onPatch({
-            styles: { ...styles, borderRadius: BORDER_RADIUS[token] },
-            tw: { ...tw, borderRadius: token }
+        onChange={(e) =>
+          applyToken({
+            token: e.target.value,
+            prop: "borderRadius",
+            map: BORDER_RADIUS,
+            styles,
+            tw,
+            onPatch
           })
-        }}
+        }
       >
         <option value="">default</option>
 

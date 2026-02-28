@@ -1,4 +1,5 @@
 import { TEXT_ALIGN, TEXT_ALIGN_OPTIONS } from "../tailwindMap";
+import { applyToken } from "./utils";
 
 export default function TextAlignControl({ tw = {}, styles = {}, onPatch }) {
   return (
@@ -6,22 +7,16 @@ export default function TextAlignControl({ tw = {}, styles = {}, onPatch }) {
       <label>Text align</label>
       <select
         value={tw.textAlign ?? ""}
-        onChange={(e) => {
-          const token = e.target.value
-
-          if (token === "") {
-            onPatch({
-              styles: { ...styles, textAlign: undefined },
-              tw: { ...tw, textAlign: undefined }
-            })
-            return
-          }
-
-          onPatch({
-            styles: { ...styles, textAlign: TEXT_ALIGN[token] },
-            tw: { ...tw, textAlign: token }
+        onChange={(e) =>
+          applyToken({
+            token: e.target.value,
+            prop: "textAlign",
+            map: TEXT_ALIGN,
+            styles,
+            tw,
+            onPatch
           })
-        }}
+        }
       >
         <option value="">default</option>
 
