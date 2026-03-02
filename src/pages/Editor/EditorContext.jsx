@@ -46,13 +46,21 @@ export default function EditorContextProvider({ children, pageId }) {
     setSelected({ type: "section", id: section.id })
   }
 
-  function handleAddElement(sectionId) {
+  function getDefaultAttrs(type) {
+    if (type === "a") return { href: "" }
+    if (type === "img") return { src: "", alt: "" }
+    if (type === "input") return { type: "text", placeholder: "" }
+    return {}
+  }
+
+  function handleAddElement(sectionId, type) {
     const newElement = {
       id: nanoid(),
-      type: "p",
+      type,
       className: "element",
       content: "",
       styles: {},
+      attrs: getDefaultAttrs(type)
     };
 
     setPage((prev) => ({

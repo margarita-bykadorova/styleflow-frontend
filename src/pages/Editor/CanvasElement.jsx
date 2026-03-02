@@ -37,6 +37,7 @@ export default function CanvasElement({ element, sectionId, showHighlight }) {
   if (Tag === "input") {
     return (
       <input
+        key={`${element.id}-${attrs.type || "text"}`}
         {...sharedElementProps}
         type={attrs.type || "text"}
         placeholder={attrs.placeholder || ""}

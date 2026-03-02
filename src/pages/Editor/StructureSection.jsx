@@ -1,8 +1,11 @@
 import React from "react"
 import { EditorContext } from "./EditorContext"
 import StructureElement from "./StructureElement"
+const ELEMENT_TAGS = ["h1", "h2", "h3", "h4", "p", "span", "a", "img", "button", "input"];
 
 export default function StructureSection({ section }) {
+  const [showPicker, setShowPicker] = React.useState(false)
+
   const {
     selected,
     handleSelect,
@@ -50,10 +53,39 @@ export default function StructureSection({ section }) {
         {elementEl}
       </div>
 
-      <div className="structure-actions">
-        <button type="button" onClick={() => handleAddElement(section.id)}>
+      <div className="structure-actions structure-actions--picker">
+        <button
+          type="button"
+          onClick={() => setShowPicker(prev => !prev)}
+        >
           Add Element
         </button>
+
+        {showPicker && (
+          <>
+            <button
+              type="button"
+              className="structure-backdrop"
+              aria-label="Close element picker"
+              onClick={() => setShowPicker(false)}
+            />
+            <div className="structure-menu">
+              {ELEMENT_TAGS.map(tag => (
+                <button
+                  key={tag}
+                  type="button"
+                  className="structure-menu-item"
+                  onClick={() => {
+                    handleAddElement(section.id, tag)
+                    setShowPicker(false)
+                  }}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

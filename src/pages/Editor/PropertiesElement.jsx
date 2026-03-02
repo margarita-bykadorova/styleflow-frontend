@@ -6,6 +6,9 @@ export default function PropertiesElement() {
   const { selected, sections, handleUpdateElement } = React.useContext(EditorContext)
   const section = sections.find(section => section.id === selected?.sectionId)
   const element = section?.elements.find(el => el.id === selected?.id)
+  const attrs = element.attrs || {}
+  const attrEntries = Object.entries(attrs)
+  const hasContent = !["img", "input"].includes((element.type || "").toLowerCase())
   if (!element) return null
 
   return (
@@ -21,10 +24,27 @@ export default function PropertiesElement() {
           onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
         />
 
-        <Controls.ContentControl
-          content={element.content}
-          onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
-        />
+        {attrEntries.map(([key, value]) => (
+          <div className="field" key={key}>
+            <label>{key}</label>
+            <input
+              type="text"
+              value={value ?? ""}
+              onChange={(e) => {
+                handleUpdateElement(section.id, element.id, {
+                  attrs: { ...attrs, [key]: e.target.value }
+                })
+              }}
+            />
+          </div>
+        ))}
+
+        {hasContent &&
+          <Controls.ContentControl
+            content={element.content}
+            onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
+          />
+        }
       </div>
 
       <div className="prop-group">
