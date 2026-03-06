@@ -1,18 +1,17 @@
 import React from "react"
 import { EditorContext } from "./EditorContext"
 import * as Controls from "./controls"
+import PropGroup from "./PropGroup"
 
 export default function PropertiesPage() {
   const { page, handleUpdatePage } = React.useContext(EditorContext)
-
   if (!page) return null
 
   return (
     <div className="properties-card">
       <h4>Page</h4>
 
-      <div className="prop-group">
-        <h5>Typography</h5>
+      <PropGroup nodeId={page.id} groupName="typography" title="Typography">
 
         <Controls.FontFamilyControl
           tw={page.data.tw}
@@ -53,10 +52,9 @@ export default function PropertiesPage() {
             handleUpdatePage(patch)
           }
         />
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Spacing</h5>
+      <PropGroup nodeId={page.id} groupName="spacing" title="Spacing">
 
         <Controls.SpacingControl
           type="padding"
@@ -77,10 +75,9 @@ export default function PropertiesPage() {
             handleUpdatePage(patch)
           }
         />
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Box styling</h5>
+      <PropGroup nodeId={page.id} groupName="box" title="Box styling">
 
         <Controls.BackgroundControl
           custom={page.data.custom}
@@ -89,11 +86,9 @@ export default function PropertiesPage() {
             handleUpdatePage(patch)
           }
         />
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Layout</h5>
-
+      <PropGroup nodeId={page.id} groupName="layout" title="Layout">
         <Controls.LayoutControl
           tw={page.data.tw}
           styles={page.data.styles}
@@ -109,8 +104,7 @@ export default function PropertiesPage() {
             handleUpdatePage(patch)
           }
         />
-      </div>
-
+      </PropGroup>
     </div>
   )
 }

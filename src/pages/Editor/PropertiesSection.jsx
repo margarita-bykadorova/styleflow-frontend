@@ -1,6 +1,7 @@
 import React from "react"
 import { EditorContext } from "./EditorContext"
 import * as Controls from "./controls"
+import PropGroup from "./PropGroup"
 
 export default function PropertiesSection() {
   const { selected, sections, handleUpdateSection } = React.useContext(EditorContext)
@@ -11,18 +12,14 @@ export default function PropertiesSection() {
     <div className="properties-card">
       <h4>Section</h4>
 
-      <div className="prop-group">
-        <h5>General</h5>
-
+      <PropGroup nodeId={section.id} groupName="general" title="General" defaultOpen={true}>
         <Controls.ClassNameControl
           className={section.className}
           onPatch={(patch) => handleUpdateSection(section.id, patch)}
         />
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Typography</h5>
-
+      <PropGroup nodeId={section.id} groupName="typography" title="Typography">
         <Controls.FontFamilyControl
           tw={section.tw}
           styles={section.styles}
@@ -62,11 +59,9 @@ export default function PropertiesSection() {
             handleUpdateSection(section.id, patch)
           }
         />
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Spacing</h5>
-
+      <PropGroup nodeId={section.id} groupName="spacing" title="Spacing">
         <Controls.SpacingControl
           type="padding"
           key={`${selected?.id}-padding`}
@@ -86,11 +81,9 @@ export default function PropertiesSection() {
             handleUpdateSection(section.id, patch)
           }
         />
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Box styling</h5>
-
+      <PropGroup nodeId={section.id} groupName="box" title="Box styling">
         <Controls.BackgroundControl
           custom={section.custom}
           styles={section.styles}
@@ -138,11 +131,9 @@ export default function PropertiesSection() {
             handleUpdateSection(section.id, patch)
           }
         />
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Layout</h5>
-
+      <PropGroup nodeId={section.id} groupName="layout" title="Layout">
         <Controls.LayoutControl
           tw={section.tw}
           styles={section.styles}
@@ -158,7 +149,7 @@ export default function PropertiesSection() {
             handleUpdateSection(section.id, patch)
           }
         />
-      </div>
+      </PropGroup>
     </div>
   )
 }

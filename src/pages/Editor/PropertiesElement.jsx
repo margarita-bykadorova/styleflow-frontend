@@ -1,6 +1,7 @@
 import React from "react"
 import { EditorContext } from "./EditorContext"
 import * as Controls from "./controls"
+import PropGroup from "./PropGroup"
 
 export default function PropertiesElement() {
   const { selected, sections, handleUpdateElement } = React.useContext(EditorContext)
@@ -16,8 +17,7 @@ export default function PropertiesElement() {
     <div className="properties-card">
       <h4>Element</h4>
 
-      <div className="prop-group">
-        <h5>General</h5>
+      <PropGroup nodeId={element.id} groupName="general" title="General" defaultOpen={true}>
 
         <Controls.ClassNameControl
           className={element.className}
@@ -45,54 +45,54 @@ export default function PropertiesElement() {
             onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
           />
         }
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Typography</h5>
+      {element.type !== "img" &&
+        <PropGroup nodeId={element.id} groupName="typography" title="Typography">
 
-        <Controls.FontFamilyControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
-        />
+          <Controls.FontFamilyControl
+            tw={element.tw}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
 
-        <Controls.FontSizeControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
-        />
+          <Controls.FontSizeControl
+            tw={element.tw}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
 
-        <Controls.FontWeightControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
-        />
+          <Controls.FontWeightControl
+            tw={element.tw}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
 
-        <Controls.TextAlignControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
-        />
+          <Controls.TextAlignControl
+            tw={element.tw}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
 
-        <Controls.TextColorControl
-          custom={element.custom}
-          styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
-        />
-      </div>
+          <Controls.TextColorControl
+            custom={element.custom}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
+        </PropGroup>
+      }
 
-      <div className="prop-group">
-        <h5>Spacing</h5>
+      <PropGroup nodeId={element.id} groupName="spacing" title="Spacing">
 
         <Controls.SpacingControl
           type="padding"
@@ -113,10 +113,9 @@ export default function PropertiesElement() {
             handleUpdateElement(section.id, element.id, patch)
           }
         />
-      </div>
+      </PropGroup>
 
-      <div className="prop-group">
-        <h5>Box styling</h5>
+      <PropGroup nodeId={element.id} groupName="box" title="Box styling">
 
         <Controls.BackgroundControl
           custom={element.custom}
@@ -165,7 +164,7 @@ export default function PropertiesElement() {
             handleUpdateElement(section.id, element.id, patch)
           }
         />
-      </div>
+      </PropGroup>
 
     </div>
   )
