@@ -28,10 +28,52 @@ export default function EditorContextProvider({ children, pageId }) {
     setSelected(selection)
   }
 
+  function getNextSectionClassName(sections) {
+    let max = 0
+
+    sections.forEach(section => {
+      const name = section.className || ""
+
+      if (name.startsWith("section-")) {
+        const numberPart = name.replace("section-", "")
+        const number = Number(numberPart)
+
+        if (!isNaN(number) && number > max) {
+          max = number
+        }
+      }
+    })
+
+    return `section-${max + 1}`
+  }
+
+  function getNextElementClassName(sections) {
+    let max = 0
+
+    sections.forEach(section => {
+      const elements = section.elements || []
+
+      elements.forEach(element => {
+        const name = element.className || ""
+
+        if (name.startsWith("element-")) {
+          const numberPart = name.replace("element-", "")
+          const number = Number(numberPart)
+
+          if (!isNaN(number) && number > max) {
+            max = number
+          }
+        }
+      })
+    })
+
+    return `element-${max + 1}`
+  }
+
   function handleAddSection() {
     const section = {
       id: nanoid(),
-      className: "section",
+      className: getNextSectionClassName(sections),
       layoutType: "block",
       styles: {},
       elements: []
@@ -57,7 +99,7 @@ export default function EditorContextProvider({ children, pageId }) {
     const newElement = {
       id: nanoid(),
       type,
-      className: "element",
+      className: getNextElementClassName(sections),
       content: "",
       styles: {},
       attrs: getDefaultAttrs(type)
