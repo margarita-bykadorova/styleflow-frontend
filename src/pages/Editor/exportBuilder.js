@@ -1,3 +1,5 @@
+const SELF_CLOSING_TAGS = ["img", "input", "br", "hr"]
+
 function normalizeSpacing(obj, base) {
   const sides = ["Top", "Right", "Bottom", "Left"]
   const sideValues = sides.map(side => obj[base + side])
@@ -62,4 +64,32 @@ export function buildCss(page) {
   })
 
   return blocks.join("\n\n") + "\n"
+}
+
+export function buildHtml(page) {
+  const pageData = page?.data ?? {}
+  const sections = pageData?.sections ?? []
+
+  const sectionHtml = sections.map(section => {
+    const elements = section.elements ?? []
+
+    const elementHtml = elements.map(element => {
+      const tag = element.type
+      const content = element.content ?? ""
+
+      const attrs = Object.entries(element.attrs ?? {})
+        .map(([key, value]) => `${key}="${value}"`)
+        .join(" ")
+
+      if (SELF_CLOSING_TAGS.includes(tag)) {
+        return `    <${tag} class="${element.className}" ${attrs}/>`
+      }
+
+      return `    <${tag} class="${element.className}" ${attrs}>${content}</${tag}>`
+    }).join("\n")
+
+    return `  <section class="${section.className}">\n${elementHtml}\n  </section>`
+  }).join("\n\n")
+
+  return `<div class="page-${page.id}">\n${sectionHtml}\n</div>`
 }
