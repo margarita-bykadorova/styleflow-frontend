@@ -1,5 +1,5 @@
 import React from "react"
-import { EditorContext } from "./EditorContext"
+import { EditorContext } from "../EditorContext"
 import StructureSection from "./StructureSection"
 
 export default function StructurePanel() {

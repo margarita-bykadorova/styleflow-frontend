@@ -1,12 +1,11 @@
 import React from "react"
-import { EditorContext } from "./EditorContext"
-
-const ALLOWED_TAGS = ["h1", "h2", "h3", "p", "div", "span", "button", "input", "a", "img"];
+import { EditorContext } from "../EditorContext"
+import { ELEMENT_TAGS } from "../editorConstants";
 
 export default function CanvasElement({ element, sectionId, showHighlight }) {
   const { selected, handleSelect } = React.useContext(EditorContext)
   const type = (element.type || "").toLowerCase().trim();
-  const Tag = ALLOWED_TAGS.includes(type) ? type : "div";
+  const Tag = ELEMENT_TAGS.includes(type) ? type : "div";
   const isSelected = showHighlight && selected?.type === "element" && selected?.id === element.id;
 
   const handleClick = (e) => {

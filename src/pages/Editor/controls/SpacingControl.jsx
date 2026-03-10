@@ -1,6 +1,6 @@
 import React from "react";
 import { SPACING, SPACING_OPTIONS } from "../tailwindMap";
-const SIDES = ["Top", "Right", "Bottom", "Left"]
+import { SIDES } from "../editorConstants";
 
 export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) {
   if (type !== "margin" && type !== "padding") return null

@@ -1,8 +1,7 @@
-const SELF_CLOSING_TAGS = ["img", "input", "br", "hr"]
+import { SIDES, SELF_CLOSING_TAGS } from "./editorConstants"
 
 function normalizeSpacing(obj, base) {
-  const sides = ["Top", "Right", "Bottom", "Left"]
-  const sideValues = sides.map(side => obj[base + side])
+  const sideValues = SIDES.map(side => obj[base + side])
   const firstValue = sideValues[0]
 
   if (
@@ -10,7 +9,7 @@ function normalizeSpacing(obj, base) {
     sideValues.every(value => value === firstValue)
   ) {
     obj[base] = firstValue
-    sides.forEach(side => delete obj[base + side])
+    SIDES.forEach(side => delete obj[base + side])
   }
 }
 

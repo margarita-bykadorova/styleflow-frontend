@@ -1,5 +1,5 @@
 import React from "react"
-import { EditorContext } from "./EditorContext"
+import { EditorContext } from "../EditorContext"
 import CanvasElement from "./CanvasElement"
 
 export default function CanvasSection({ section, showHighlight }) {

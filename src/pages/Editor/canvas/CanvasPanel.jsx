@@ -1,5 +1,5 @@
 import React from "react"
-import { EditorContext } from "./EditorContext"
+import { EditorContext } from "../EditorContext"
 import CanvasSection from "./CanvasSection"
 import ShadowCanvas from "./ShadowCanvas"
 

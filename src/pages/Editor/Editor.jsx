@@ -1,8 +1,8 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import StructurePanel from "./StructurePanel";
-import CanvasPanel from "./CanvasPanel";
-import PropertiesPanel from "./PropertiesPanel";
+import StructurePanel from "./structure/StructurePanel";
+import CanvasPanel from "./canvas/CanvasPanel";
+import PropertiesPanel from "./properties/PropertiesPanel";
 import EditorContextProvider, { EditorContext } from "./EditorContext";
 
 export default function Editor() {

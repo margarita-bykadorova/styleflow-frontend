@@ -1,5 +1,5 @@
 import React from "react"
-import { EditorContext } from "./EditorContext"
+import { EditorContext } from "../EditorContext"
 
 export default function StructureElement({ element, sectionId }) {
   const { selected, handleMoveElement, handleDeleteElement, handleSelect } = React.useContext(EditorContext)

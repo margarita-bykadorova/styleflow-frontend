@@ -1,6 +1,6 @@
 import React from "react"
 import { createPortal } from "react-dom"
-import { EditorContext } from "./EditorContext"
+import { EditorContext } from "../EditorContext"
 const SHADOW_STYLES = `
   .canvas-inner {                       
     background: #ffffff;

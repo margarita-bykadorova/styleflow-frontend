@@ -1,6 +1,6 @@
 import React from "react"
-import { EditorContext } from "./EditorContext"
-import * as Controls from "./controls"
+import { EditorContext } from "../EditorContext"
+import * as Controls from "../controls"
 import PropGroup from "./PropGroup"
 
 export default function PropertiesPage() {

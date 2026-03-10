@@ -1,5 +1,5 @@
 import React from "react"
-import { EditorContext } from "./EditorContext"
+import { EditorContext } from "../EditorContext"
 import { PropertiesUIProvider } from "./PropertiesUIContext"
 import PropertiesSection from "./PropertiesSection"
 import PropertiesElement from "./PropertiesElement"

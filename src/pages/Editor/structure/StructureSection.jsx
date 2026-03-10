@@ -1,7 +1,7 @@
 import React from "react"
-import { EditorContext } from "./EditorContext"
+import { EditorContext } from "../EditorContext"
 import StructureElement from "./StructureElement"
-const ELEMENT_TAGS = ["h1", "h2", "h3", "h4", "p", "span", "a", "img", "button", "input"];
+import { ELEMENT_TAGS } from "../editorConstants"
 
 export default function StructureSection({ section }) {
   const [showPicker, setShowPicker] = React.useState(false)
