@@ -1,4 +1,4 @@
-import { SIDES, SELF_CLOSING_TAGS } from "./editorConstants"
+import { SIDES, SELF_CLOSING_TAGS } from "../Editor/editorConstants"
 
 function normalizeSpacing(obj, base) {
   const sideValues = SIDES.map(side => obj[base + side])
