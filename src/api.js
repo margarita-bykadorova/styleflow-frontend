@@ -14,7 +14,9 @@ async function request(url, options = {}) {
       return null;
     }
 
-    return response.json();
+    const text = await response.text();
+    return text ? JSON.parse(text) : null;
+
   } catch (err) {
     console.error(err);
     return undefined;
@@ -40,5 +42,16 @@ export function createPage(name) {
 export function deletePage(id) {
   return request(`${PAGES_URL}/${id}`, {
     method: "DELETE",
+  });
+}
+
+export function updatePage(id, page) {
+  return request(`${PAGES_URL}/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: page.name,
+      data: page.data,
+    }),
   });
 }

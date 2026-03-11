@@ -1,5 +1,5 @@
 import React from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import StructurePanel from "./structure/StructurePanel";
 import CanvasPanel from "./canvas/CanvasPanel";
 import PropertiesPanel from "./properties/PropertiesPanel";
@@ -16,14 +16,49 @@ export default function Editor() {
 }
 
 function EditorContent() {
-  const { page } = React.useContext(EditorContext);
+  const { page, handleSavePage } = React.useContext(EditorContext);
+  const navigate = useNavigate();
+  const [status, setStatus] = React.useState("idle");
 
   if (!page) return <p>Loading page…</p>;
+
+  async function handleSave() {
+    setStatus("saving");
+
+    const ok = await handleSavePage();
+
+    if (ok) {
+      setStatus("saved");
+      setTimeout(() => setStatus("idle"), 2000);
+    } else {
+      setStatus("error");
+    }
+  }
+
+  async function handleExport() {
+    const ok = await handleSavePage();
+    if (ok) {
+      navigate(`/pages/${page.id}/export`);
+    }
+  }
 
   return (
     <div className="editor-page">
       <div className="editor-topbar">
         <h2>{page.name}</h2>
+
+        <div className="editor-actions">
+          <button onClick={handleSave}>
+            {status === "idle" && "Save page"}
+            {status === "saving" && "Saving…"}
+            {status === "saved" && "Saved ✓"}
+            {status === "error" && "Failed"}
+          </button>
+
+          <button onClick={handleExport}>
+            Export code
+          </button>
+        </div>
       </div>
       <div className="editor-screen">
         <StructurePanel />

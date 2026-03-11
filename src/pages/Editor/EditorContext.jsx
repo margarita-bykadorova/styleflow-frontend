@@ -1,5 +1,5 @@
 import React from "react"
-import { getPage } from "../../api"
+import { getPage, updatePage } from "../../api"
 import { nanoid } from "nanoid"
 
 const EditorContext = React.createContext()
@@ -292,6 +292,13 @@ export default function EditorContextProvider({ children, pageId }) {
     }))
   }
 
+  async function handleSavePage() {
+    if (!page?.id) return false
+
+    const result = await updatePage(page.id, page)
+    return result !== undefined
+  }
+
   return (
     <EditorContext.Provider value={{
       page,
@@ -306,7 +313,8 @@ export default function EditorContextProvider({ children, pageId }) {
       handleMoveElement,
       handleUpdatePage,
       handleUpdateSection,
-      handleUpdateElement
+      handleUpdateElement,
+      handleSavePage
     }}
     >
       {children}
