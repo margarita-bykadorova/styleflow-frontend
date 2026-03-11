@@ -1,12 +1,14 @@
 import React from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { getPage } from "../../api";
 import { buildCss, buildHtml } from "./exportBuilder";
+const MODES = ["CSS", "HTML", "TW"];
 
 export default function ExportPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [page, setPage] = React.useState(null);
-  const [mode, setMode] = React.useState("css");
+  const [mode, setMode] = React.useState("CSS");
   const [copied, setCopied] = React.useState(false)
 
   React.useEffect(() => {
@@ -20,9 +22,12 @@ export default function ExportPage() {
 
   if (!page) return null;
 
-  const code = mode === "css"
-    ? buildCss(page)
-    : buildHtml(page);
+  const builders = {
+    CSS: buildCss,
+    HTML: buildHtml
+  };
+
+  const code = builders[mode]?.(page) ?? "";
 
   async function handleCopy() {
     await navigator.clipboard.writeText(code)
@@ -34,16 +39,35 @@ export default function ExportPage() {
   return (
     <div className="export-page">
       <div className="export-topbar">
+        <button
+          className="back-button"
+          onClick={() => navigate(`/pages/${id}`)}
+        >
+          ← Back to editing
+        </button>
         <h2>{page.name}</h2>
-
-        <div className="export-tabs">
-          <button onClick={() => setMode("css")}>CSS</button>
-          <button onClick={() => setMode("html")}>HTML</button>
-          <button onClick={handleCopy}>{copied ? "Copied!" : "Copy"}</button>
-        </div>
       </div>
 
-      <pre className="code-field">{code}</pre>
+      <div className="export-panel">
+        <div className="export-tabs">
+          {MODES.map(modeName => (
+            <button
+              key={modeName}
+              className={mode === modeName ? "active" : ""}
+              onClick={() => setMode(modeName)}
+            >
+              {modeName}
+            </button>
+          ))}
+        </div>
+
+        <pre className="code-field">{code}</pre>
+
+        <div className="export-actions">
+          <button onClick={handleCopy}>{copied ? "Copied!" : "Copy"}</button>
+          <button>Download</button>
+        </div>
+      </div>
     </div>
   );
 }
