@@ -2,6 +2,11 @@ import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getPage } from "../../api";
 import { buildCss, buildHtml } from "./exportBuilder";
+import Prism from "prismjs";
+import "prismjs/components/prism-css";
+import "prismjs/components/prism-markup";
+import "prismjs/themes/prism-tomorrow.css";
+
 const MODES = ["CSS", "HTML", "TW"];
 
 export default function ExportPage() {
@@ -20,14 +25,18 @@ export default function ExportPage() {
     loadPage();
   }, [id]);
 
-  if (!page) return null;
-
   const builders = {
     CSS: buildCss,
     HTML: buildHtml
   };
 
-  const code = builders[mode]?.(page) ?? "";
+  const code = page ? builders[mode]?.(page) ?? "" : "";
+
+  React.useEffect(() => {
+    Prism.highlightAll();
+  }, [code]);
+
+  if (!page) return null;
 
   async function handleCopy() {
     await navigator.clipboard.writeText(code)
@@ -61,7 +70,11 @@ export default function ExportPage() {
           ))}
         </div>
 
-        <pre className="code-field">{code}</pre>
+        <pre className={`code-field language-${mode === "HTML" ? "markup" : "css"}`}>
+          <code className={`language-${mode === "HTML" ? "markup" : "css"}`}>
+            {code}
+          </code>
+        </pre>
 
         <div className="export-actions">
           <button onClick={handleCopy}>{copied ? "Copied!" : "Copy"}</button>

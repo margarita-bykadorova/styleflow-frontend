@@ -695,11 +695,82 @@ textarea {
   min-height: 0;
   text-align: left;
   white-space: pre;
+  tab-size: 2;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   background: #171717;
-  tab-size: 2;
+}
+
+/* override Prism defaults */
+pre.code-field[class*="language-"] {
+  background: #171717 !important;
+  margin: 0 !important;
+  padding: 2rem 2.5rem !important;
+  overflow: auto !important;
+}
+
+/* override Prism code styling */
+.code-field code[class*="language-"] {
+  background: transparent !important;
+  color: #d4d4d4 !important;
+
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+
+  text-shadow: none !important;
+  white-space: pre !important;
+}
+
+.code-field .token.selector {
+  color: #d7ba7d !important;
+}
+
+.code-field .token.property {
+  color: #9cdcfe !important;
+}
+
+.code-field .token.number,
+.code-field .token.unit,
+.code-field .token.hexcode {
+  color: #b5cea8 !important;
+}
+
+.code-field .token.string {
+  color: #ce9178 !important;
+}
+
+.code-field .token.punctuation {
+  color: #d4d4d4 !important;
+}
+
+.code-field .token.function {
+  color: #dcdcaa !important;
+}
+
+.code-field .token.tag {
+  color: #569cd6;
+}
+
+.code-field .token.attr-name {
+  color: #d19a66;
+}
+
+.code-field .token.attr-value {
+  color: #98c379;
+}
+
+.code-field .token.punctuation {
+  color: #d4d4d4;
+}
+
+.code-field .token.string {
+  color: #98c379;
+}
+
+.code-field .token.plain-text {
+  color: #d4d4d4;
 }
 
 .export-actions {
