@@ -5,6 +5,8 @@ import { buildCss, buildHtml } from "./exportBuilder";
 import Prism from "prismjs";
 import "prismjs/components/prism-css";
 import "prismjs/components/prism-markup";
+import "prismjs/plugins/line-numbers/prism-line-numbers";
+import "prismjs/plugins/line-numbers/prism-line-numbers.css";
 import "prismjs/themes/prism-tomorrow.css";
 
 const MODES = ["CSS", "HTML", "TW"];
@@ -70,7 +72,7 @@ export default function ExportPage() {
           ))}
         </div>
 
-        <pre className={`code-field language-${mode === "HTML" ? "markup" : "css"}`}>
+        <pre className={`code-field line-numbers language-${mode === "HTML" ? "markup" : "css"}`}>
           <code className={`language-${mode === "HTML" ? "markup" : "css"}`}>
             {code}
           </code>

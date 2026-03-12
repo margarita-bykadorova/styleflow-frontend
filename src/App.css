@@ -649,9 +649,13 @@ textarea {
   left: 0;
 }
 
+
+/* =========================
+   Export panel
+========================= */
+
 .export-panel {
   min-height: 0;
-  margin-top: 0;
   border: 1px solid rgba(255, 255, 255, 0.2);
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -688,6 +692,11 @@ textarea {
   border-bottom-color: #1b1b1b;
 }
 
+
+/* =========================
+   Code field
+========================= */
+
 .code-field {
   margin: 0;
   padding: 2rem 2.5rem;
@@ -696,21 +705,27 @@ textarea {
   text-align: left;
   white-space: pre;
   tab-size: 2;
+
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.9rem;
   line-height: 1.5;
+
   background: #171717;
 }
 
-/* override Prism defaults */
+
+/* Prism container override */
+
 pre.code-field[class*="language-"] {
   background: #171717 !important;
   margin: 0 !important;
-  padding: 2rem 2.5rem !important;
+  padding: 2rem 2.5rem 2rem 4.3em !important;
   overflow: auto !important;
 }
 
-/* override Prism code styling */
+
+/* Prism code block */
+
 .code-field code[class*="language-"] {
   background: transparent !important;
   color: #d4d4d4 !important;
@@ -721,33 +736,40 @@ pre.code-field[class*="language-"] {
 
   text-shadow: none !important;
   white-space: pre !important;
+  display: block;
 }
 
+
+/* =========================
+   Syntax colors (CSS)
+========================= */
+
 .code-field .token.selector {
-  color: #d7ba7d !important;
+  color: #d7ba7d;
 }
 
 .code-field .token.property {
-  color: #9cdcfe !important;
+  color: #9cdcfe;
 }
 
 .code-field .token.number,
 .code-field .token.unit,
 .code-field .token.hexcode {
-  color: #b5cea8 !important;
-}
-
-.code-field .token.string {
-  color: #ce9178 !important;
-}
-
-.code-field .token.punctuation {
-  color: #d4d4d4 !important;
+  color: #b5cea8;
 }
 
 .code-field .token.function {
-  color: #dcdcaa !important;
+  color: #dcdcaa;
 }
+
+.code-field .token.punctuation {
+  color: #d4d4d4;
+}
+
+
+/* =========================
+   Syntax colors (HTML)
+========================= */
 
 .code-field .token.tag {
   color: #569cd6;
@@ -757,21 +779,35 @@ pre.code-field[class*="language-"] {
   color: #d19a66;
 }
 
-.code-field .token.attr-value {
-  color: #98c379;
-}
-
-.code-field .token.punctuation {
-  color: #d4d4d4;
-}
-
+.code-field .token.attr-value,
 .code-field .token.string {
   color: #98c379;
 }
 
-.code-field .token.plain-text {
-  color: #d4d4d4;
+
+/* =========================
+   Line numbers
+========================= */
+
+.code-field.line-numbers .line-numbers-rows {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+.code-field.line-numbers .line-numbers-rows>span,
+.code-field.line-numbers .line-numbers-rows>span:before {
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.code-field.line-numbers .line-numbers-rows>span:before {
+  color: rgba(255, 255, 255, 0.35);
+  padding-right: 0.75em;
+}
+
+
+/* =========================
+   Export actions
+========================= */
 
 .export-actions {
   display: flex;
