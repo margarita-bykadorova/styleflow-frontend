@@ -9,6 +9,7 @@ import "prismjs/plugins/line-numbers/prism-line-numbers";
 import "prismjs/plugins/line-numbers/prism-line-numbers.css";
 import "prismjs/themes/prism-tomorrow.css";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
 const MODES = ["CSS", "HTML", "TW"];
 
 export default function ExportPage() {
@@ -17,6 +18,7 @@ export default function ExportPage() {
   const [page, setPage] = React.useState(null);
   const [mode, setMode] = React.useState("CSS");
   const [copied, setCopied] = React.useState(false)
+  const [downloading, setDownloading] = React.useState(false)
 
   React.useEffect(() => {
     async function loadPage() {
@@ -45,6 +47,15 @@ export default function ExportPage() {
     setCopied(true)
 
     setTimeout(() => setCopied(false), 1500)
+  }
+
+  function handleDownload() {
+    const exportMode = mode.toLowerCase()
+
+    window.location.href = `${BASE_URL}/pages/${id}/export/${exportMode}`
+
+    setDownloading(true)
+    setTimeout(() => setDownloading(false), 1500)
   }
 
   return (
@@ -79,8 +90,12 @@ export default function ExportPage() {
         </pre>
 
         <div className="export-actions">
-          <button onClick={handleCopy}>{copied ? "Copied!" : "Copy"}</button>
-          <button>Download</button>
+          <button onClick={handleCopy} disabled={copied}>
+            {copied ? "Copied!" : "Copy"}
+          </button>
+          <button onClick={handleDownload} disabled={downloading}>
+            {downloading ? "Downloading..." : "Download"}
+          </button>
         </div>
       </div>
     </div>
