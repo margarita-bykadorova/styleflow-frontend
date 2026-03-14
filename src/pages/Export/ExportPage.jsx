@@ -49,13 +49,30 @@ export default function ExportPage() {
     setTimeout(() => setCopied(false), 1500)
   }
 
-  function handleDownload() {
+  async function handleDownload() {
     const exportMode = mode.toLowerCase()
+    const url = `${BASE_URL}/pages/${id}/export/${exportMode}`
 
-    window.location.href = `${BASE_URL}/pages/${id}/export/${exportMode}`
+    try {
+      setDownloading(true)
 
-    setDownloading(true)
-    setTimeout(() => setDownloading(false), 1500)
+      const response = await fetch(url)
+      const blob = await response.blob()
+      const fileName = response.headers
+        .get("Content-Disposition")
+        .match(/filename="(.+)"/)[1]
+
+      const link = document.createElement("a")
+      link.href = URL.createObjectURL(blob)
+      link.download = fileName
+      link.click()
+
+      URL.revokeObjectURL(link.href)
+    } catch (err) {
+      console.error("Download failed:", err)
+    } finally {
+      setDownloading(false)
+    }
   }
 
   return (
