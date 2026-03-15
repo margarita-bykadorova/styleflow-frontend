@@ -53,7 +53,7 @@ export default function PropertiesSection() {
         />
 
         <Controls.TextColorControl
-          custom={section.custom}
+          tw={section.tw}
           styles={section.styles}
           onPatch={(patch) =>
             handleUpdateSection(section.id, patch)
@@ -85,7 +85,7 @@ export default function PropertiesSection() {
 
       <PropGroup nodeId={section.id} groupName="box" title="Box styling">
         <Controls.BackgroundControl
-          custom={section.custom}
+          tw={section.tw}
           styles={section.styles}
           onPatch={(patch) =>
             handleUpdateSection(section.id, patch)
@@ -109,7 +109,7 @@ export default function PropertiesSection() {
         />
 
         <Controls.BorderColorControl
-          custom={section.custom}
+          tw={section.tw}
           styles={section.styles}
           onPatch={(patch) =>
             handleUpdateSection(section.id, patch)

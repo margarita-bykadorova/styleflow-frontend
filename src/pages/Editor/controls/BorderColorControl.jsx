@@ -1,21 +1,18 @@
-import { applyColor } from "./utils"
-
-export default function BorderColorControl({ custom = {}, styles = {}, onPatch }) {
+export default function BorderColorControl({ styles = {}, tw = {}, onPatch }) {
   return (
     <div className="field">
       <label>Border color</label>
       <input
         type="color"
         value={styles.borderColor ?? "#000000"}
-        onChange={(e) =>
-          applyColor({
-            color: e.target.value,
-            prop: "borderColor",
-            styles,
-            custom,
-            onPatch
+        onChange={(e) => {
+          const color = e.target.value
+
+          onPatch({
+            styles: { ...styles, borderColor: color },
+            tw: { ...tw, borderColor: `border-[${color}]` }
           })
-        }
+        }}
       />
     </div>
   )

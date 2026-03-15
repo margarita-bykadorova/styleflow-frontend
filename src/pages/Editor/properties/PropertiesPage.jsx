@@ -46,7 +46,7 @@ export default function PropertiesPage() {
         />
 
         <Controls.TextColorControl
-          custom={page.data.custom}
+          tw={page.data.tw}
           styles={page.data.styles}
           onPatch={(patch) =>
             handleUpdatePage(patch)
@@ -80,7 +80,7 @@ export default function PropertiesPage() {
       <PropGroup nodeId={page.id} groupName="box" title="Box styling">
 
         <Controls.BackgroundControl
-          custom={page.data.custom}
+          tw={page.data.tw}
           styles={page.data.styles}
           onPatch={(patch) =>
             handleUpdatePage(patch)

@@ -83,7 +83,7 @@ export default function PropertiesElement() {
           />
 
           <Controls.TextColorControl
-            custom={element.custom}
+            tw={element.tw}
             styles={element.styles}
             onPatch={(patch) =>
               handleUpdateElement(section.id, element.id, patch)
@@ -118,7 +118,7 @@ export default function PropertiesElement() {
       <PropGroup nodeId={element.id} groupName="box" title="Box styling">
 
         <Controls.BackgroundControl
-          custom={element.custom}
+          tw={element.tw}
           styles={element.styles}
           onPatch={(patch) =>
             handleUpdateElement(section.id, element.id, patch)
@@ -142,7 +142,7 @@ export default function PropertiesElement() {
         />
 
         <Controls.BorderColorControl
-          custom={element.custom}
+          tw={element.tw}
           styles={element.styles}
           onPatch={(patch) =>
             handleUpdateElement(section.id, element.id, patch)

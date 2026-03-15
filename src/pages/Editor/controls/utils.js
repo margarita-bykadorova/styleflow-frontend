@@ -1,10 +1,3 @@
-export function applyColor({ color, prop, styles, custom, onPatch }) {
-  onPatch({
-    styles: { ...styles, [prop]: color },
-    custom: { ...custom, [prop]: color }
-  })
-}
-
 export function applyToken({ token, prop, map, styles, tw, onPatch }) {
   if (token === "") {
     onPatch({

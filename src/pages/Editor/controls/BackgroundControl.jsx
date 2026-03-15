@@ -1,6 +1,4 @@
-import { applyColor } from "./utils"
-
-export default function BackgroundColorControl({ styles = {}, custom = {}, onPatch }) {
+export default function BackgroundColorControl({ styles = {}, tw = {}, onPatch }) {
   return (
     <div className="field">
       <label>Background</label>
@@ -8,15 +6,14 @@ export default function BackgroundColorControl({ styles = {}, custom = {}, onPat
         type="color"
         name="backgroundColor"
         value={styles.backgroundColor ?? "#ffffff"}
-        onChange={(e) =>
-          applyColor({
-            color: e.target.value,
-            prop: "backgroundColor",
-            styles,
-            custom,
-            onPatch
+        onChange={(e) => {
+          const color = e.target.value
+
+          onPatch({
+            styles: { ...styles, backgroundColor: color },
+            tw: { ...tw, backgroundColor: `bg-[${color}]` }
           })
-        }
+        }}
       />
     </div>
   )
