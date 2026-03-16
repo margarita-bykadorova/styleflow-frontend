@@ -31,6 +31,25 @@ export function getPage(id) {
   return request(`${PAGES_URL}/${id}`);
 }
 
+export function getPreview(id) {
+  return request(`${PAGES_URL}/${id}/preview`)
+}
+
+export async function downloadExport(id, mode) {
+  const response = await fetch(`${PAGES_URL}/${id}/export/${mode}`)
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`)
+  }
+
+  const blob = await response.blob()
+  const fileName = response.headers
+    .get("Content-Disposition")
+    .match(/filename="(.+)"/)[1]
+
+  return { blob, fileName }
+}
+
 export function createPage(name) {
   return request(PAGES_URL, {
     method: "POST",
