@@ -2,6 +2,7 @@ import React from "react"
 import { EditorContext } from "../EditorContext"
 import StructureElement from "./StructureElement"
 import { ELEMENT_TAGS } from "../editorConstants"
+import { Trash2, ArrowUp, ArrowDown, MousePointer } from "lucide-react";
 
 export default function StructureSection({ section }) {
   const [showPicker, setShowPicker] = React.useState(false)
@@ -33,19 +34,41 @@ export default function StructureSection({ section }) {
         {!isSelected && (
           <button
             type="button"
+            title="Select section"
             className="action-icon"
             onClick={() => handleSelect({ type: "section", id: section.id })}
           >
-            ⬅️
+            <MousePointer size={14} strokeWidth={2} />
           </button>
         )}
       </div>
 
       {isSelected && (
         <div className="section-actions">
-          <button type="button" className="action-icon" onClick={() => handleMoveSection(section.id, "up")}>⬆️</button>
-          <button type="button" className="action-icon" onClick={() => handleMoveSection(section.id, "down")}>⬇️</button>
-          <button type="button" className="action-icon" onClick={() => handleDeleteSection(section.id)}>🗑️</button>
+          <button
+            type="button"
+            title="Move up"
+            className="action-icon"
+            onClick={() => handleMoveSection(section.id, "up")}
+          >
+            <ArrowUp size={15} strokeWidth={2.5} />
+          </button>
+          <button
+            type="button"
+            title="Move down"
+            className="action-icon"
+            onClick={() => handleMoveSection(section.id, "down")}
+          >
+            <ArrowDown size={15} strokeWidth={2.5} />
+          </button>
+          <button
+            type="button"
+            title="Delete section"
+            className="action-icon"
+            onClick={() => handleDeleteSection(section.id)}
+          >
+            <Trash2 size={15} strokeWidth={2} />
+          </button>
         </div>
       )}
 

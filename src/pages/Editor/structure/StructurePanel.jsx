@@ -1,6 +1,7 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
 import StructureSection from "./StructureSection"
+import { MousePointer } from "lucide-react";
 
 export default function StructurePanel() {
   const { sections, selected, handleSelect, handleAddSection } = React.useContext(EditorContext)
@@ -25,10 +26,11 @@ export default function StructurePanel() {
             {!isPageSelected && (
               <button
                 type="button"
+                title="Select"
                 className="action-icon"
                 onClick={() => handleSelect({ type: "page" })}
               >
-                ⬅️
+                <MousePointer size={14} strokeWidth={2} />
               </button>
             )}
           </div>
