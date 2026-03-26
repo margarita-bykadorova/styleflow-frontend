@@ -92,6 +92,35 @@ export default function PropertiesElement() {
         </PropGroup>
       }
 
+      {element.type === "img" &&
+        <PropGroup nodeId={element.id} groupName="sizing" title="Sizing">
+
+          <Controls.AspectRatioControl
+            tw={element.tw}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
+
+          <Controls.ObjectFitControl
+            tw={element.tw}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
+
+          <Controls.ObjectPositionControl
+            tw={element.tw}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
+        </PropGroup>
+      }
+
       <PropGroup nodeId={element.id} groupName="spacing" title="Spacing">
 
         <Controls.SpacingControl
@@ -115,9 +144,29 @@ export default function PropertiesElement() {
         />
       </PropGroup>
 
+      {(section?.styles?.display === "flex") && (
+        <PropGroup nodeId={element.id} groupName="layout" title="Layout">
+          <Controls.FlexControl
+            tw={element.tw}
+            styles={element.styles}
+            onPatch={(patch) =>
+              handleUpdateElement(section.id, element.id, patch)
+            }
+          />
+        </PropGroup>
+      )}
+
       <PropGroup nodeId={element.id} groupName="box" title="Box styling">
 
         <Controls.BackgroundControl
+          tw={element.tw}
+          styles={element.styles}
+          onPatch={(patch) =>
+            handleUpdateElement(section.id, element.id, patch)
+          }
+        />
+
+        <Controls.OpacityControl
           tw={element.tw}
           styles={element.styles}
           onPatch={(patch) =>

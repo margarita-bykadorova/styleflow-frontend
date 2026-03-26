@@ -4,7 +4,7 @@ import * as Controls from "../controls"
 import PropGroup from "./PropGroup"
 
 export default function PropertiesSection() {
-  const { selected, sections, handleUpdateSection } = React.useContext(EditorContext)
+  const { page, selected, sections, handleUpdateSection } = React.useContext(EditorContext)
   const section = sections.find(section => section.id === selected?.id)
   if (!section) return null
 
@@ -92,6 +92,14 @@ export default function PropertiesSection() {
           }
         />
 
+        <Controls.OpacityControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
         <Controls.BorderStyleControl
           tw={section.tw}
           styles={section.styles}
@@ -149,6 +157,16 @@ export default function PropertiesSection() {
             handleUpdateSection(section.id, patch)
           }
         />
+
+        {page?.data?.styles?.display === "flex" && (
+          <Controls.FlexControl
+            tw={section.tw}
+            styles={section.styles}
+            onPatch={(patch) =>
+              handleUpdateSection(section.id, patch)
+            }
+          />
+        )}
       </PropGroup>
     </div>
   )

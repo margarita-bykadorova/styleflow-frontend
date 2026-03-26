@@ -82,6 +82,13 @@ export const JUSTIFY_ITEMS = {
   "justify-items-stretch": "stretch",
 }
 
+export const FLEX = {
+  "flex-1": "1 1 0%",
+  "flex-auto": "auto",
+  "flex-initial": "0 auto",
+  "flex-none": "none",
+}
+
 // Box Styling
 
 export const BORDER_RADIUS = {
@@ -122,6 +129,44 @@ export const BORDER_WIDTH = {
   "border-8": "8px"
 }
 
+export const OPACITY = {
+  "opacity-0": "0",
+  "opacity-25": "0.25",
+  "opacity-50": "0.5",
+  "opacity-75": "0.75",
+  "opacity-100": "1",
+}
+
+// Sizing
+
+export const ASPECT_RATIO = {
+  "aspect-auto": "auto",
+  "aspect-square": "1 / 1",
+  "aspect-video": "16 / 9",
+  "aspect-[3/4]": "3 / 4",
+  "aspect-[4/3]": "4 / 3",
+}
+
+export const OBJECT_FIT = {
+  "object-contain": "contain",
+  "object-cover": "cover",
+  "object-fill": "fill",
+  "object-none": "none",
+  "object-scale-down": "scale-down"
+}
+
+export const OBJECT_POSITION = {
+  "object-center": "center",
+  "object-top": "top",
+  "object-bottom": "bottom",
+  "object-left": "left",
+  "object-right": "right",
+  "object-left-top": "left top",
+  "object-right-top": "right top",
+  "object-left-bottom": "left bottom",
+  "object-right-bottom": "right bottom",
+}
+
 export const FONT_FAMILY_OPTIONS = Object.keys(FONT_FAMILY)
 export const FONT_SIZE_OPTIONS = Object.keys(FONT_SIZE)
 export const FONT_WEIGHT_OPTIONS = Object.keys(FONT_WEIGHT)
@@ -133,7 +178,12 @@ export const JUSTIFY_CONTENT_OPTIONS = Object.keys(JUSTIFY_CONTENT)
 export const ALIGN_ITEMS_OPTIONS = Object.keys(ALIGN_ITEMS)
 export const GRID_COLUMNS_OPTIONS = Object.keys(GRID_COLUMNS)
 export const JUSTIFY_ITEMS_OPTIONS = Object.keys(JUSTIFY_ITEMS)
+export const FLEX_OPTIONS = Object.keys(FLEX)
 export const BORDER_RADIUS_OPTIONS = Object.keys(BORDER_RADIUS)
 export const BOX_SHADOW_OPTIONS = Object.keys(BOX_SHADOW)
 export const BORDER_STYLE_OPTIONS = Object.keys(BORDER_STYLE)
 export const BORDER_WIDTH_OPTIONS = Object.keys(BORDER_WIDTH)
+export const OPACITY_OPTIONS = Object.keys(OPACITY)
+export const ASPECT_RATIO_OPTIONS = Object.keys(ASPECT_RATIO)
+export const OBJECT_FIT_OPTIONS = Object.keys(OBJECT_FIT)
+export const OBJECT_POSITION_OPTIONS = Object.keys(OBJECT_POSITION)
