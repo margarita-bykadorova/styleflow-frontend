@@ -92,26 +92,9 @@ export default function PropertiesElement() {
         </PropGroup>
       }
 
-      {element.type === "img" &&
-        <PropGroup nodeId={element.id} groupName="sizing" title="Sizing">
-
-          <Controls.AspectRatioControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
-          />
-
-          <Controls.ObjectFitControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
-          />
-
-          <Controls.ObjectPositionControl
+      {(section?.styles?.display === "flex") && (
+        <PropGroup nodeId={element.id} groupName="layout" title="Layout">
+          <Controls.FlexControl
             tw={element.tw}
             styles={element.styles}
             onPatch={(patch) =>
@@ -119,7 +102,55 @@ export default function PropertiesElement() {
             }
           />
         </PropGroup>
-      }
+      )}
+
+      <PropGroup nodeId={element.id} groupName="sizing" title="Sizing">
+
+        <Controls.WidthControl
+          tw={element.tw}
+          styles={element.styles}
+          onPatch={(patch) =>
+            handleUpdateElement(section.id, element.id, patch)
+          }
+        />
+
+        <Controls.HeightControl
+          tw={element.tw}
+          styles={element.styles}
+          onPatch={(patch) =>
+            handleUpdateElement(section.id, element.id, patch)
+          }
+        />
+
+        {element.type === "img" &&
+          <>
+            <Controls.AspectRatioControl
+              tw={element.tw}
+              styles={element.styles}
+              onPatch={(patch) =>
+                handleUpdateElement(section.id, element.id, patch)
+              }
+            />
+
+            <Controls.ObjectFitControl
+              tw={element.tw}
+              styles={element.styles}
+              onPatch={(patch) =>
+                handleUpdateElement(section.id, element.id, patch)
+              }
+            />
+
+            <Controls.ObjectPositionControl
+              tw={element.tw}
+              styles={element.styles}
+              onPatch={(patch) =>
+                handleUpdateElement(section.id, element.id, patch)
+              }
+            />
+          </>
+        }
+      </PropGroup>
+
 
       <PropGroup nodeId={element.id} groupName="spacing" title="Spacing">
 
@@ -143,18 +174,6 @@ export default function PropertiesElement() {
           }
         />
       </PropGroup>
-
-      {(section?.styles?.display === "flex") && (
-        <PropGroup nodeId={element.id} groupName="layout" title="Layout">
-          <Controls.FlexControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
-          />
-        </PropGroup>
-      )}
 
       <PropGroup nodeId={element.id} groupName="box" title="Box styling">
 

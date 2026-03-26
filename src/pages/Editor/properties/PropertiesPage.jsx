@@ -54,6 +54,24 @@ export default function PropertiesPage() {
         />
       </PropGroup>
 
+      <PropGroup nodeId={page.id} groupName="layout" title="Layout">
+        <Controls.LayoutControl
+          tw={page.data.tw}
+          styles={page.data.styles}
+          onPatch={(patch) =>
+            handleUpdatePage(patch)
+          }
+        />
+
+        <Controls.GapControl
+          tw={page.data.tw}
+          styles={page.data.styles}
+          onPatch={(patch) =>
+            handleUpdatePage(patch)
+          }
+        />
+      </PropGroup>
+
       <PropGroup nodeId={page.id} groupName="spacing" title="Spacing">
 
         <Controls.SpacingControl
@@ -80,24 +98,6 @@ export default function PropertiesPage() {
       <PropGroup nodeId={page.id} groupName="box" title="Box styling">
 
         <Controls.BackgroundControl
-          tw={page.data.tw}
-          styles={page.data.styles}
-          onPatch={(patch) =>
-            handleUpdatePage(patch)
-          }
-        />
-      </PropGroup>
-
-      <PropGroup nodeId={page.id} groupName="layout" title="Layout">
-        <Controls.LayoutControl
-          tw={page.data.tw}
-          styles={page.data.styles}
-          onPatch={(patch) =>
-            handleUpdatePage(patch)
-          }
-        />
-
-        <Controls.GapControl
           tw={page.data.tw}
           styles={page.data.styles}
           onPatch={(patch) =>

@@ -61,6 +61,52 @@ export default function PropertiesSection() {
         />
       </PropGroup>
 
+      <PropGroup nodeId={section.id} groupName="layout" title="Layout">
+        <Controls.LayoutControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
+        <Controls.GapControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
+        {page?.data?.styles?.display === "flex" && (
+          <Controls.FlexControl
+            tw={section.tw}
+            styles={section.styles}
+            onPatch={(patch) =>
+              handleUpdateSection(section.id, patch)
+            }
+          />
+        )}
+      </PropGroup>
+
+      <PropGroup nodeId={section.id} groupName="sizing" title="Sizing">
+        <Controls.WidthControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+
+        <Controls.HeightControl
+          tw={section.tw}
+          styles={section.styles}
+          onPatch={(patch) =>
+            handleUpdateSection(section.id, patch)
+          }
+        />
+      </PropGroup>
+
       <PropGroup nodeId={section.id} groupName="spacing" title="Spacing">
         <Controls.SpacingControl
           type="padding"
@@ -139,34 +185,6 @@ export default function PropertiesSection() {
             handleUpdateSection(section.id, patch)
           }
         />
-      </PropGroup>
-
-      <PropGroup nodeId={section.id} groupName="layout" title="Layout">
-        <Controls.LayoutControl
-          tw={section.tw}
-          styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
-        />
-
-        <Controls.GapControl
-          tw={section.tw}
-          styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
-        />
-
-        {page?.data?.styles?.display === "flex" && (
-          <Controls.FlexControl
-            tw={section.tw}
-            styles={section.styles}
-            onPatch={(patch) =>
-              handleUpdateSection(section.id, patch)
-            }
-          />
-        )}
       </PropGroup>
     </div>
   )

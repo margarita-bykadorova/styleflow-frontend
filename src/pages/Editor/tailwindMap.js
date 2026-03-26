@@ -145,6 +145,7 @@ export const ASPECT_RATIO = {
   "aspect-video": "16 / 9",
   "aspect-[3/4]": "3 / 4",
   "aspect-[4/3]": "4 / 3",
+  "aspect-[9/16]": "9 / 16"
 }
 
 export const OBJECT_FIT = {
@@ -167,6 +168,46 @@ export const OBJECT_POSITION = {
   "object-right-bottom": "right bottom",
 }
 
+export const WIDTH_BASIC = {
+  "w-auto": "auto",
+  "w-fit": "fit-content",
+  "w-full": "100%",
+}
+
+export const WIDTH_FRACTIONS = {
+  "w-1/2": "50%",
+  "w-1/3": "33.3333%",
+  "w-2/3": "66.6667%",
+  "w-1/4": "25%",
+  "w-3/4": "75%",
+}
+
+export const WIDTH_FIXED = {
+  "w-24": "6rem",
+  "w-32": "8rem",
+  "w-40": "10rem",
+  "w-64": "16rem",
+  "w-80": "20rem",
+}
+
+export const WIDTH = {
+  ...WIDTH_BASIC,
+  ...WIDTH_FRACTIONS,
+  ...WIDTH_FIXED,
+}
+
+export const HEIGHT = {
+  "h-auto": "auto",
+  "h-full": "100%",
+  "h-fit": "fit-content",
+  "h-24": "6rem",
+  "h-32": "8rem",
+  "h-40": "10rem",
+  "h-64": "16rem",
+  "h-80": "20rem",
+}
+
+
 export const FONT_FAMILY_OPTIONS = Object.keys(FONT_FAMILY)
 export const FONT_SIZE_OPTIONS = Object.keys(FONT_SIZE)
 export const FONT_WEIGHT_OPTIONS = Object.keys(FONT_WEIGHT)
@@ -187,3 +228,8 @@ export const OPACITY_OPTIONS = Object.keys(OPACITY)
 export const ASPECT_RATIO_OPTIONS = Object.keys(ASPECT_RATIO)
 export const OBJECT_FIT_OPTIONS = Object.keys(OBJECT_FIT)
 export const OBJECT_POSITION_OPTIONS = Object.keys(OBJECT_POSITION)
+export const WIDTH_BASIC_OPTIONS = Object.keys(WIDTH_BASIC)
+export const WIDTH_FRACTIONS_OPTIONS = Object.keys(WIDTH_FRACTIONS)
+export const WIDTH_FIXED_OPTIONS = Object.keys(WIDTH_FIXED)
+export const WIDTH_OPTIONS = Object.keys(WIDTH)
+export const HEIGHT_OPTIONS = Object.keys(HEIGHT)
