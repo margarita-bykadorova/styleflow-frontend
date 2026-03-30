@@ -24,6 +24,13 @@ export default function PropertiesElement() {
           onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
         />
 
+        {element.type === "img" &&
+          <Controls.ImageUploadControl
+            attrs={attrs}
+            onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
+          />
+        }
+
         {attrEntries.map(([key, value]) => (
           <div className="field" key={key}>
             <label>{key}</label>

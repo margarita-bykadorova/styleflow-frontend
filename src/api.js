@@ -74,3 +74,19 @@ export function updatePage(id, page) {
     }),
   });
 }
+
+export async function uploadImage(file) {
+  const formData = new FormData()
+  formData.append("image", file)
+
+  const res = await fetch(`${BASE_URL}/upload/image`, {
+    method: "POST",
+    body: formData,
+  })
+
+  if (!res.ok) {
+    throw new Error("Upload failed")
+  }
+
+  return res.json()
+}
