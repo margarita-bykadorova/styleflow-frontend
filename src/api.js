@@ -1,10 +1,22 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
 const PAGES_URL = `${BASE_URL}/pages`;
 
+function getAuthHeaders() {
+  const token = localStorage.getItem("token");
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
 
 async function request(url, options = {}) {
   try {
-    const response = await fetch(url, options);
+    const headers = {
+      ...getAuthHeaders(),
+      ...(options.headers || {}),
+    };
+
+    const response = await fetch(url, {
+      ...options,
+      headers,
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP error: ${response.status}`);
@@ -36,7 +48,9 @@ export function getPreview(id) {
 }
 
 export async function downloadExport(id, mode) {
-  const response = await fetch(`${PAGES_URL}/${id}/export/${mode}`)
+  const response = await fetch(`${PAGES_URL}/${id}/export/${mode}`, {
+    headers: getAuthHeaders()
+  });
 
   if (!response.ok) {
     throw new Error(`HTTP error: ${response.status}`)
@@ -82,6 +96,7 @@ export async function uploadImage(file) {
   const res = await fetch(`${BASE_URL}/upload/image`, {
     method: "POST",
     body: formData,
+    headers: getAuthHeaders()
   })
 
   if (!res.ok) {
@@ -89,4 +104,12 @@ export async function uploadImage(file) {
   }
 
   return res.json()
+}
+
+export function auth(mode, email, password) {
+  return request(`${BASE_URL}/auth/${mode}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
 }

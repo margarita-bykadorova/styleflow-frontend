@@ -4,6 +4,8 @@ import Layout from './components/Layout'
 import Dashboard from './pages/Dashboard/Dashboard'
 import Editor from './pages/Editor/Editor'
 import ExportPage from "./pages/Export/ExportPage"
+import Login from "./pages/Authentication/Login"
+import Signup from "./pages/Authentication/Signup"
 
 function App() {
   return (
@@ -11,6 +13,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />
+          <Route path="login" element={<Login />} />
+          <Route path="signup" element={<Signup />} />
           <Route path="pages/:id" element={<Editor />} />
           <Route path="pages/:id/export" element={<ExportPage />} />
         </Route>

@@ -31,6 +31,12 @@
   font-weight: 600;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 
 /* =========================
    Dashboard
