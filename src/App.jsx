@@ -6,17 +6,27 @@ import Editor from './pages/Editor/Editor'
 import ExportPage from "./pages/Export/ExportPage"
 import Login from "./pages/Authentication/Login"
 import Signup from "./pages/Authentication/Signup"
+import HomePage from "./pages/Home/HomePage"
+import ProtectedRoute from "./routes/ProtectedRoute"
+import PublicRoute from "./routes/PublicRoute"
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="login" element={<Login />} />
-          <Route path="signup" element={<Signup />} />
-          <Route path="pages/:id" element={<Editor />} />
-          <Route path="pages/:id/export" element={<ExportPage />} />
+          <Route index element={<HomePage />} />
+
+          <Route element={<PublicRoute />}>
+            <Route path="login" element={<Login />} />
+            <Route path="signup" element={<Signup />} />
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="pages" element={<Dashboard />} />
+            <Route path="pages/:id" element={<Editor />} />
+            <Route path="pages/:id/export" element={<ExportPage />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

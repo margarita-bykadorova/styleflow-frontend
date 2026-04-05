@@ -22,12 +22,11 @@ export default function Signup() {
     const data = await auth("signup", form.email, form.password);
 
     if (!data || !data.accessToken) {
-      console.warn("Sign up failed");
       return;
     }
 
     localStorage.setItem("token", data.accessToken);
-    navigate("/");
+    navigate("/pages");
   }
 
   return (

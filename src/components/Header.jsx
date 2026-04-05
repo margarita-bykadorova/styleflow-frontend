@@ -6,18 +6,20 @@ export default function Header() {
 
   function handleLogout() {
     localStorage.removeItem("token");
-    navigate("/login");
+    navigate("/");
   }
 
   return (
     <header className="app-header">
       <nav className="app-nav">
-        <span className="logo">CSS Visual Page Designer</span>
+        <span className="logo" onClick={() => navigate("/")}>
+          CSS Visual Page Designer
+        </span>
 
         <div className="nav-actions">
           {isLoggedIn ? (
             <>
-              <Link to="/">My Pages</Link>
+              <Link to="/pages">My Pages</Link>
               <button type="button" onClick={handleLogout}>
                 Logout
               </button>

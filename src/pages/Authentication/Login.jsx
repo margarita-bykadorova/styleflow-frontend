@@ -1,5 +1,5 @@
 import React from "react"
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { auth } from "../../api";
 
 export default function Login() {
@@ -8,7 +8,10 @@ export default function Login() {
     password: "",
   });
 
+  const location = useLocation();
   const navigate = useNavigate();
+  const message = location.state?.message;
+  const from = location.state?.from?.pathname || "/pages";
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -25,16 +28,18 @@ export default function Login() {
     const data = await auth("login", form.email, form.password);
 
     if (!data || !data.accessToken) {
-      console.warn("Login failed");
       return;
     }
 
     localStorage.setItem("token", data.accessToken);
-    navigate("/");
+    navigate(from, { replace: true });
   }
 
   return (
     <>
+      <div className="login-message">
+        {message && <h3>{message}</h3>}
+      </div>
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
 
