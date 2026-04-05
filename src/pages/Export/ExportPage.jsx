@@ -8,19 +8,27 @@ export default function ExportPage() {
   const navigate = useNavigate();
   const [preview, setPreview] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState(null);
 
   React.useEffect(() => {
+    setLoading(true);
+    setError(null);
+    setPreview(null);
+
     async function loadPreview() {
-      try {
-        const data = await getPreview(id);
-        if (!data) return;
-        setPreview(data);
-      } catch (err) {
-        console.error("Failed to load preview:", err)
-      } finally {
+      const result = await getPreview(id);
+
+      if (result.error || !result.data) {
+        setError("failed");
         setLoading(false);
+        return;
       }
+
+      setPreview(result.data);
+      setError(null);
+      setLoading(false);
     }
+
     loadPreview();
   }, [id]);
 
@@ -37,10 +45,9 @@ export default function ExportPage() {
         {preview && <h2>{preview.name}</h2>}
       </div>
 
-      {loading
-        ? (<p>Loading preview...</p>)
-        : (<ExportPanel pageId={id} preview={preview} />)
-      }
+      {loading && <p>Loading preview...</p>}
+      {error && <p>Something went wrong. Please try again.</p>}
+      {preview && <ExportPanel pageId={id} preview={preview} />}
     </div>
   );
 }

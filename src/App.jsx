@@ -9,6 +9,7 @@ import Signup from "./pages/Authentication/Signup"
 import HomePage from "./pages/Home/HomePage"
 import ProtectedRoute from "./routes/ProtectedRoute"
 import PublicRoute from "./routes/PublicRoute"
+import NotFound from "./pages/NotFound/NotFound"
 
 function App() {
   return (
@@ -27,6 +28,8 @@ function App() {
             <Route path="pages/:id" element={<Editor />} />
             <Route path="pages/:id/export" element={<ExportPage />} />
           </Route>
+
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -4,6 +4,7 @@ import StructurePanel from "./structure/StructurePanel";
 import CanvasPanel from "./canvas/CanvasPanel";
 import PropertiesPanel from "./properties/PropertiesPanel";
 import EditorContextProvider, { EditorContext } from "./EditorContext";
+import NotFound from "../NotFound/NotFound";
 
 export default function Editor() {
   const { id } = useParams();
@@ -16,11 +17,14 @@ export default function Editor() {
 }
 
 function EditorContent() {
-  const { page, handleSavePage } = React.useContext(EditorContext);
+  const { page, loading, error, handleSavePage } = React.useContext(EditorContext);
   const navigate = useNavigate();
   const [status, setStatus] = React.useState("idle");
 
-  if (!page) return <p>Loading page…</p>;
+  if (loading) return <p>Loading page…</p>;
+  if (error === "not_found") return <NotFound />;
+  if (error) return <p>Error: {error}</p>;
+  if (!page) return <NotFound />;
 
   async function handleSave() {
     setStatus("saving");

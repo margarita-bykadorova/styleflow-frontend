@@ -9,20 +9,46 @@ export default function EditorContextProvider({ children, pageId }) {
   const [page, setPage] = React.useState(null);
   const sections = page?.data?.sections ?? [];
   const [selected, setSelected] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState(null);
 
   async function loadPage(pageId) {
-    if (!pageId) return
-    const data = await getPage(pageId);
-    if (!data) return;
+    if (!pageId) return;
+
+    setLoading(true);
+    setError(null);
+
+    const result = await getPage(pageId);
+
+    if (result.error?.status === 404) {
+      setPage(null);
+      setError("not_found");
+      setLoading(false);
+      return;
+    }
+
+    if (result.error) {
+      setPage(null);
+      setError("failed");
+      setLoading(false);
+      return;
+    }
+
+    const data = result.data;
+    data.data = data.data ?? {};
     data.data.styles = data.data.styles ?? {};
+
     setPage(data);
+    setLoading(false);
   }
 
   React.useEffect(() => {
-    setPage(null)
-    loadPage(pageId)
-    setSelected(null)
-  }, [pageId])
+    setPage(null);
+    setSelected(null);
+    setError(null)
+    setLoading(true);
+    loadPage(pageId);
+  }, [pageId]);
 
   function handleSelect(selection) {
     setSelected(selection)
@@ -302,6 +328,8 @@ export default function EditorContextProvider({ children, pageId }) {
   return (
     <EditorContext.Provider value={{
       page,
+      loading,
+      error,
       sections,
       selected,
       handleSelect,

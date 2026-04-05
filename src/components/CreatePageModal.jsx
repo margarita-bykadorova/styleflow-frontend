@@ -1,22 +1,24 @@
 import React from "react";
 import Modal from "react-modal";
 
-function CreatePageModal({ isOpen, onClose, onCreate }) {
+function CreatePageModal({ isOpen, onClose, onCreate, error, isLoading }) {
   const [name, setName] = React.useState("");
+
+  React.useEffect(() => {
+    if (isOpen) {
+      setName("");
+    }
+  }, [isOpen]);
 
   function handleSubmit(event) {
     event.preventDefault();
-
     if (!name.trim()) {
       return;
     }
-
-    onCreate(name); // use the current value
-    setName("");    // then clear local state
+    onCreate(name);
   }
 
   function handleCancel() {
-    setName("");
     onClose();
   }
 
@@ -30,6 +32,8 @@ function CreatePageModal({ isOpen, onClose, onCreate }) {
     >
       <h3>Create a new page</h3>
 
+      {error && <p className="modal-error">{error}</p>}
+
       <form className="modal-form" onSubmit={handleSubmit}>
         <label htmlFor="page-name">Page name: </label>
         <input
@@ -41,7 +45,9 @@ function CreatePageModal({ isOpen, onClose, onCreate }) {
         />
 
         <div className="modal-actions">
-          <button type="submit">Create</button>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Creating..." : "Create"}
+          </button>
           <button type="button" onClick={handleCancel}>
             Cancel
           </button>

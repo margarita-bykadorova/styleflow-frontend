@@ -18,20 +18,35 @@ async function request(url, options = {}) {
       headers,
     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
-    }
-
     if (response.status === 204) {
-      return null;
+      return { data: null, error: null };
     }
 
     const text = await response.text();
-    return text ? JSON.parse(text) : null;
+    const parsed = text ? JSON.parse(text) : null;
+
+    if (!response.ok) {
+      return {
+        data: null,
+        error: {
+          status: response.status,
+          message: parsed?.error || `HTTP ${response.status}`,
+        },
+      };
+    }
+
+    return { data: parsed, error: null };
 
   } catch (err) {
     console.error(err);
-    return undefined;
+
+    return {
+      data: null,
+      error: {
+        status: 0,
+        message: "Network error",
+      },
+    };
   }
 }
 

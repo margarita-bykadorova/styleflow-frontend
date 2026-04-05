@@ -4,7 +4,7 @@ import { auth } from "../../api";
 
 export default function Signup() {
   const [form, setForm] = React.useState({ email: "", password: "" });
-
+  const [error, setError] = React.useState("");
   const navigate = useNavigate();
 
   function handleChange(e) {
@@ -14,23 +14,27 @@ export default function Signup() {
       ...prev,
       [name]: value,
     }));
+    setError("");
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
 
-    const data = await auth("signup", form.email, form.password);
+    const result = await auth("signup", form.email, form.password);
 
-    if (!data || !data.accessToken) {
+    if (result.error || !result.data?.accessToken) {
+      setError(result.error?.message || "Sign up failed.");
       return;
     }
 
-    localStorage.setItem("token", data.accessToken);
+    localStorage.setItem("token", result.data.accessToken);
     navigate("/pages");
   }
 
   return (
     <>
+      {error && <p className="auth-error">{error}</p>}
       <h2>Sign Up</h2>
       <form onSubmit={handleSubmit}>
 

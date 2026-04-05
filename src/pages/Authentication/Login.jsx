@@ -3,11 +3,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { auth } from "../../api";
 
 export default function Login() {
-  const [form, setForm] = React.useState({
-    email: "",
-    password: "",
-  });
-
+  const [form, setForm] = React.useState({ email: "", password: "" });
+  const [error, setError] = React.useState("");
   const location = useLocation();
   const navigate = useNavigate();
   const message = location.state?.message;
@@ -20,18 +17,21 @@ export default function Login() {
       ...prev,
       [name]: value,
     }));
+    setError("");
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
 
-    const data = await auth("login", form.email, form.password);
+    const result = await auth("login", form.email, form.password);
 
-    if (!data || !data.accessToken) {
-      return;
+    if (result.error || !result.data?.accessToken) {
+      setError(result.error?.message || "Login failed.")
+      return
     }
 
-    localStorage.setItem("token", data.accessToken);
+    localStorage.setItem("token", result.data.accessToken);
     navigate(from, { replace: true });
   }
 
@@ -39,8 +39,11 @@ export default function Login() {
     <>
       <div className="login-message">
         {message && <h3>{message}</h3>}
+        {error && <p className="auth-error">{error}</p>}
       </div>
+
       <h2>Login</h2>
+
       <form onSubmit={handleSubmit}>
 
         <label htmlFor="email">Email:</label>

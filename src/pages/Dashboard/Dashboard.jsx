@@ -6,14 +6,25 @@ import CreatePageModal from "../../components/CreatePageModal.jsx"
 function Dashboard() {
   const [pages, setPages] = React.useState([])
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
+  const [error, setError] = React.useState("")
+  const [loadingPages, setLoadingPages] = React.useState(true);
+  const [creatingPage, setCreatingPage] = React.useState(false);
   const navigate = useNavigate()
 
   async function loadPages() {
-    const data = await getPages();
-    if (!data) {
+    setLoadingPages(true)
+
+    const result = await getPages();
+
+    if (result.error) {
+      setError(result.error.message || "Failed to load pages.");
+      setLoadingPages(false);
       return;
     }
-    setPages(data);
+
+    setError("");
+    setPages(result.data ?? []);
+    setLoadingPages(false);
   }
 
   React.useEffect(() => {
@@ -22,10 +33,16 @@ function Dashboard() {
 
   async function handleDeleteButton(id) {
     const confirmed = window.confirm("Are you sure you want to delete this page?")
-    if (!confirmed) {
+    if (!confirmed) return;
+
+    const result = await deletePage(id);
+
+    if (result.error) {
+      setError(result.error.message || "Failed to delete page.");
       return;
     }
-    await deletePage(id);
+
+    setError("");
     await loadPages();
   }
 
@@ -44,36 +61,56 @@ function Dashboard() {
   })
 
   function closeModal() {
+    setError("")
     setModalIsOpen(false)
   }
 
   function openModal() {
+    setError("")
     setModalIsOpen(true)
   }
 
   async function createNewPage(name) {
+    setCreatingPage(true);
+
     const result = await createPage(name)
-    if (!result) {
+
+    if (result.error || !result.data) {
+      setError(result.error?.message || "Failed to create page.");
+      setCreatingPage(false);
       return;
     }
+
+    setCreatingPage(false);
     closeModal();
-    navigate(`/pages/${result.id}`);
+    navigate(`/pages/${result.data.id}`);
   }
 
   return (
     <section className='dashboard'>
       <h2>My Pages</h2>
+      {!modalIsOpen && error && <p className="dashboard-error">{error}</p>}
 
-      <CreatePageModal isOpen={modalIsOpen} onClose={closeModal} onCreate={createNewPage} />
+      <CreatePageModal
+        isOpen={modalIsOpen}
+        onClose={closeModal}
+        onCreate={createNewPage}
+        error={error}
+        isLoading={creatingPage}
+      />
 
       <div className="dashboard-container">
         <article className="create-card" onClick={openModal}>
           <h3>Create a new page</h3>
         </article>
-        {pages.length === 0
-          ? <p>No pages yet. Create your first page.</p>
-          : pageElements
-        }
+
+        {loadingPages ? (
+          <p>Loading pages...</p>
+        ) : pages.length === 0 ? (
+          <p>No pages yet. Create your first page.</p>
+        ) : (
+          pageElements
+        )}
       </div>
 
     </section>
