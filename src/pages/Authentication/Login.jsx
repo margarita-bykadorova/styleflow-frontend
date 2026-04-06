@@ -1,5 +1,5 @@
 import React from "react"
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { auth } from "../../api";
 
 export default function Login() {
@@ -36,46 +36,52 @@ export default function Login() {
   }
 
   return (
-    <>
-      <div className="login-message">
+    <div className="auth-page">
+      <div className="auth-card">
+
         {message && <h3>{message}</h3>}
-        {error && <p className="auth-error">{error}</p>}
+
+        <h2>Login</h2>
+
+        <form className="auth-form" onSubmit={handleSubmit}>
+
+          <div className="auth-field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={handleChange}
+              required
+              placeholder="Enter your email"
+            />
+          </div>
+
+          <div className="auth-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              value={form.password}
+              onChange={handleChange}
+              required
+              placeholder="Enter your password"
+            />
+          </div>
+
+          {error && <p className="auth-error">{error}</p>}
+
+          <button type="submit">Login</button>
+
+        </form>
+
+        <div className="auth-footer">
+          <p> Don't have an account? <Link to="/signup"> Sign up </Link></p>
+        </div>
+
       </div>
-
-      <h2>Login</h2>
-
-      <form onSubmit={handleSubmit}>
-
-        <label htmlFor="email">Email:</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-          required
-          placeholder="Enter your email"
-        />
-
-        <label htmlFor="password">Password:</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          value={form.password}
-          onChange={handleChange}
-          required
-          placeholder="Enter your password"
-        />
-
-        <button type="submit">Login</button>
-
-      </form>
-
-      <p>Don't have an account yet?</p>
-      <button type="button" onClick={() => navigate("/signup")}>
-        Sign up
-      </button>
-    </>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import React from "react"
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { auth } from "../../api";
 
 export default function Signup() {
@@ -33,41 +33,50 @@ export default function Signup() {
   }
 
   return (
-    <>
-      {error && <p className="auth-error">{error}</p>}
-      <h2>Sign Up</h2>
-      <form onSubmit={handleSubmit}>
+    <div className="auth-page">
+      <div className="auth-card">
 
-        <label htmlFor="email">Email:</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-          required
-          placeholder="Enter your email"
-        />
+        <h2>Sign Up</h2>
 
-        <label htmlFor="password">Password:</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          value={form.password}
-          onChange={handleChange}
-          required
-          placeholder="Enter your password"
-        />
+        <form className="auth-form" onSubmit={handleSubmit}>
 
-        <button type="submit">Sign up</button>
+          <div className="auth-field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={handleChange}
+              required
+              placeholder="Enter your email"
+            />
+          </div>
 
-      </form>
+          <div className="auth-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              value={form.password}
+              onChange={handleChange}
+              required
+              placeholder="Enter your password"
+            />
+          </div>
 
-      <p>Already have an account?</p>
-      <button type="button" onClick={() => navigate("/login")}>
-        Login
-      </button>
-    </>
+          {error && <p className="auth-error">{error}</p>}
+
+          <button type="submit">Sign up</button>
+
+        </form>
+
+        <div className="auth-footer">
+          <p> Already have an account? <Link to="/login"> Login </Link></p>
+        </div>
+
+      </div>
+    </div>
   )
 }
