@@ -1,10 +1,12 @@
 import { Link, useNavigate } from "react-router-dom";
+import { logout } from "../api";
 
 export default function Header() {
   const navigate = useNavigate();
   const isLoggedIn = Boolean(localStorage.getItem("token"));
 
-  function handleLogout() {
+  async function handleLogout() {
+    await logout();
     localStorage.removeItem("token");
     navigate("/");
   }

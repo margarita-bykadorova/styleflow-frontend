@@ -7,19 +7,21 @@ export default function ImageUploadControl({ attrs, onPatch }) {
   const [uploading, setUploading] = React.useState(false)
 
   async function handleChange(e) {
-    setUploading(true)
+    const file = e.target.files?.[0];
+    if (!file) return;
 
-    const file = e.target.files?.[0]
-    if (!file) return
+    setUploading(true);
 
-    setFileName(file.name)
-    const { url } = await uploadImage(file)
+    try {
+      setFileName(file.name);
+      const { url } = await uploadImage(file);
 
-    onPatch({
-      attrs: { ...attrs, src: url }
-    })
-
-    setUploading(false)
+      onPatch({
+        attrs: { ...attrs, src: url }
+      });
+    } finally {
+      setUploading(false);
+    }
   }
 
   return (
