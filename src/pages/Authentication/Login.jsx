@@ -1,3 +1,4 @@
+import "./Auth.css";
 import React from "react"
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";

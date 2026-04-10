@@ -1,3 +1,4 @@
+import "./Editor.css";
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import StructurePanel from "./structure/StructurePanel";

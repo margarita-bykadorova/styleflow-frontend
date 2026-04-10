@@ -1,0 +1,82 @@
+/* =========================
+   Dashboard
+========================= */
+
+.dashboard {
+  padding: 1rem 2rem 2rem 2rem;
+}
+
+.dashboard h2 {
+  font-size: 1.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.dashboard-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 15rem);
+  gap: 2.5rem;
+  justify-content: center;
+  align-content: start;
+  width: 100%;
+  margin: 0;
+}
+
+.dashboard-container>article {
+  width: 100%;
+  height: 15rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.25rem;
+  position: relative;
+  padding-bottom: 1rem;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.dashboard-container>article:hover {
+  transform: translateY(-0.15rem);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.dashboard-container article h3 {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.open-button {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1rem;
+  width: 5.6rem;
+  text-align: center;
+}
+
+.delete-button {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  width: 5.6rem;
+  text-align: center;
+}
+
+.open-button,
+.delete-button {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.open-button:hover,
+.delete-button:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.create-card {
+  cursor: pointer;
+}
+
+.create-card h3 {
+  font-weight: 600;
+}

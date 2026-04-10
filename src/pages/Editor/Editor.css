@@ -1,0 +1,463 @@
+/* =========================
+   Editor layout
+========================= */
+
+.editor-page {
+  height: calc(100vh - 4rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+  padding: 0 2rem 2rem 2rem;
+}
+
+.editor-topbar {
+  height: 64px;
+  margin: 0;
+  padding: 0 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.editor-actions {
+  position: absolute;
+  right: 0;
+  display: flex;
+  gap: 1rem;
+}
+
+.editor-topbar h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.editor-screen {
+  display: grid;
+  grid-template-columns: 16rem 1fr 16rem;
+  min-height: 0;
+}
+
+.editor-screen section {
+  overflow: auto;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================
+   Shared panel layout
+========================= */
+
+.panel-title {
+  margin: 0;
+}
+
+.panel-body {
+  padding: 1rem;
+  flex: 1;
+}
+
+.panel-title-row {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #242424;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================
+   Structure panel
+========================= */
+
+.page-card {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.page-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  padding-left: 0.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.page-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.structure-section-card {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.structure-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.structure-section-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  padding-left: 0.2rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.section-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.structure-elements {
+  margin-left: 0.2rem;
+  padding-left: 0.3rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.structure-element {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  padding-left: 0.25rem;
+}
+
+.structure-element-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.structure-element-row .action-icon {
+  margin-left: auto;
+}
+
+.element-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.structure-empty {
+  margin: 0;
+  opacity: 0.7;
+  font-size: 0.95rem;
+}
+
+.element-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.element-type {
+  opacity: 0.7;
+}
+
+.is-selected {
+  outline: 0.13rem solid rgba(255, 255, 255, 0.35);
+}
+
+.action-icon {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font-size: 1rem;
+  border-radius: 0.4rem;
+}
+
+.structure-actions--picker {
+  position: relative;
+}
+
+.structure-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  z-index: 10;
+}
+
+.structure-backdrop:hover {
+  background: transparent;
+  border: 0;
+}
+
+.structure-backdrop:focus,
+.structure-backdrop:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.structure-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0.25rem;
+  background: #242424;
+  box-shadow: 0 8px 24px rgba(12, 12, 12, 0.35);
+  z-index: 11;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+}
+
+.structure-menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0.25rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.structure-menu-item:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+/* =========================
+   Canvas panel
+========================= */
+
+/* --- Toggle Button --- */
+
+.canvas-toggle {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.canvas-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.canvas-toggle-text {
+  opacity: 0.75;
+}
+
+.canvas-toggle-icon {
+  font-size: 0.9rem;
+}
+
+
+/* =========================
+   Properties panel
+========================= */
+
+.properties {
+  text-align: left;
+}
+
+.properties .panel-body {
+  padding: 0.5rem 1rem 2rem;
+}
+
+.properties-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Titles */
+.properties h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.5rem 0 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.properties h5 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* Field layout */
+.properties .field {
+  display: grid;
+  grid-template-columns: 0.85fr 1.05fr;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.25rem;
+  margin: 0.4rem 0;
+}
+
+.properties .field label {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.properties .field--nested label {
+  padding-left: 0.5rem;
+  opacity: 0.65;
+}
+
+.properties .field--stack {
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+/* Inputs base */
+.properties input,
+.properties select {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.4rem;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.25rem;
+  outline: none;
+  box-shadow: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.properties input:focus,
+.properties select:focus,
+.properties textarea:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+/* Textarea specifics */
+.properties textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.4rem;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.25rem;
+  outline: none;
+  box-shadow: none;
+
+  min-height: 2.6rem;
+  line-height: 1.3;
+  padding: 0.3rem 0.4rem;
+  resize: none;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  transition: height 0.08s ease;
+}
+
+/* Color input specifics */
+.properties input[type="color"] {
+  padding: 0;
+  height: 1.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  cursor: pointer;
+}
+
+.properties input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.properties input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 0.2rem;
+}
+
+/* Groups */
+.prop-group {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prop-group:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.prop-group h5 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  padding: 0.15rem 0;
+}
+
+.prop-chevron {
+  display: inline-block;
+  transition: transform 0.15s ease;
+  opacity: 0.7;
+  width: 0.8rem;
+  text-align: center;
+}
+
+.prop-chevron.open {
+  transform: rotate(90deg);
+}
