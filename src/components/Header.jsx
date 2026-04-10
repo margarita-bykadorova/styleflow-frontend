@@ -1,14 +1,14 @@
+import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { logout } from "../api";
+import { AuthContext } from "../context/AuthContext";
 
 export default function Header() {
   const navigate = useNavigate();
-  const isLoggedIn = Boolean(localStorage.getItem("token"));
+  const { isLoggedIn, logout } = React.useContext(AuthContext)
 
   async function handleLogout() {
-    await logout();
-    localStorage.removeItem("token");
-    navigate("/");
+    const result = await logout();
+    if (!result.error) navigate("/");
   }
 
   return (

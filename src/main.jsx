@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client'
 import Modal from "react-modal";
 import './index.css'
 import App from './App.jsx'
+import AuthContextProvider from './context/AuthContext.jsx';
 
 Modal.setAppElement("#root");
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <AuthContextProvider>
+      <App />
+    </AuthContextProvider>
+  </StrictMode>
 )

@@ -1,10 +1,12 @@
+import React from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
 
 export default function ProtectedRoute() {
-  const token = localStorage.getItem("token");
+  const { isLoggedIn } = React.useContext(AuthContext)
   const location = useLocation();
 
-  if (!token) {
+  if (!isLoggedIn) {
     return (
       <Navigate
         to="/login"

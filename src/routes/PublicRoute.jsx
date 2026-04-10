@@ -1,9 +1,11 @@
+import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
 
 export default function PublicRoute() {
-  const token = localStorage.getItem("token");
+  const { isLoggedIn } = React.useContext(AuthContext)
 
-  if (token) {
+  if (isLoggedIn) {
     return <Navigate to="/pages" replace />;
   }
 

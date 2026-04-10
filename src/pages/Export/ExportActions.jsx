@@ -1,9 +1,12 @@
 import React from "react";
+import { AuthContext } from "../../context/AuthContext";
 import { downloadExport } from "../../api";
 
 export default function ExportActions({ pageId, mode, code }) {
   const [copied, setCopied] = React.useState(false)
   const [downloading, setDownloading] = React.useState(false)
+  const [error, setError] = React.useState("")
+  const { authRequest } = React.useContext(AuthContext)
 
   React.useEffect(() => {
     setCopied(false)
@@ -19,15 +22,24 @@ export default function ExportActions({ pageId, mode, code }) {
   async function handleDownload() {
     try {
       setDownloading(true)
-      const { blob, fileName } = await downloadExport(pageId, mode)
+      setError("")
+
+      const result = await authRequest((token) => downloadExport(pageId, mode, token));
+
+      if (result.error || !result.data) {
+        setError(result.error?.message || "Download failed");
+        return;
+      }
+
+      const { blob, fileName } = result.data;
+
       const link = document.createElement("a")
       link.href = URL.createObjectURL(blob)
       link.download = fileName
       link.click()
 
       URL.revokeObjectURL(link.href)
-    } catch (err) {
-      console.error("Download failed:", err)
+
     } finally {
       setDownloading(false)
     }
@@ -38,9 +50,12 @@ export default function ExportActions({ pageId, mode, code }) {
       <button onClick={handleCopy} disabled={copied}>
         {copied ? "Copied!" : "Copy"}
       </button>
+
       <button onClick={handleDownload} disabled={downloading}>
         {downloading ? "Downloading..." : "Download"}
       </button>
+
+      {error && <p className="field-error">{error}</p>}
     </div>
   )
 }

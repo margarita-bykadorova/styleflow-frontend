@@ -1,10 +1,12 @@
 import React from "react"
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import { auth } from "../../api";
+import { AuthContext } from "../../context/AuthContext";
 
 export default function Login() {
   const [form, setForm] = React.useState({ email: "", password: "" });
   const [error, setError] = React.useState("");
+  const [isLoading, setIsLoading] = React.useState(false)
+  const { login } = React.useContext(AuthContext)
   const location = useLocation();
   const navigate = useNavigate();
   const message = location.state?.message;
@@ -23,16 +25,20 @@ export default function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    setIsLoading(true)
 
-    const result = await auth("login", form.email, form.password);
+    try {
+      const result = await login(form.email, form.password);
 
-    if (result.error || !result.data?.accessToken) {
-      setError(result.error?.message || "Login failed.")
-      return
+      if (result.error || !result.data?.accessToken) {
+        setError(result.error?.message || "Login failed.")
+        return
+      }
+      navigate(from, { replace: true });
+
+    } finally {
+      setIsLoading(false)
     }
-
-    localStorage.setItem("token", result.data.accessToken);
-    navigate(from, { replace: true });
   }
 
   return (
@@ -73,7 +79,9 @@ export default function Login() {
 
           {error && <p className="auth-error">{error}</p>}
 
-          <button type="submit">Login</button>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Logging in..." : "Login"}
+          </button>
 
         </form>
 

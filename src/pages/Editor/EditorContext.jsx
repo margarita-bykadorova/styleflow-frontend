@@ -1,4 +1,5 @@
 import React from "react"
+import { AuthContext } from "../../context/AuthContext"
 import { getPage, updatePage } from "../../api"
 import { nanoid } from "nanoid"
 
@@ -6,6 +7,7 @@ const EditorContext = React.createContext()
 export { EditorContext }
 
 export default function EditorContextProvider({ children, pageId }) {
+  const { authRequest } = React.useContext(AuthContext)
   const [page, setPage] = React.useState(null);
   const sections = page?.data?.sections ?? [];
   const [selected, setSelected] = React.useState(null);
@@ -18,7 +20,7 @@ export default function EditorContextProvider({ children, pageId }) {
     setLoading(true);
     setError(null);
 
-    const result = await getPage(pageId);
+    const result = await authRequest((token) => getPage(pageId, token));
 
     if (result.error?.status === 404) {
       setPage(null);
@@ -48,7 +50,7 @@ export default function EditorContextProvider({ children, pageId }) {
     setError(null)
     setLoading(true);
     loadPage(pageId);
-  }, [pageId]);
+  }, [pageId, authRequest]);
 
   function handleSelect(selection) {
     setSelected(selection)
@@ -321,8 +323,8 @@ export default function EditorContextProvider({ children, pageId }) {
   async function handleSavePage() {
     if (!page?.id) return false
 
-    const result = await updatePage(page.id, page)
-    return result !== undefined
+    const result = await authRequest((token) => updatePage(page.id, page, token));
+    return !result.error
   }
 
   return (

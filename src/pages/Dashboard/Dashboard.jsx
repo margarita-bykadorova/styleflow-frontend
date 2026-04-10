@@ -1,5 +1,6 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import { AuthContext } from '../../context/AuthContext.jsx'
 import { getPages, createPage, deletePage } from "../../api.js"
 import CreatePageModal from "../../components/CreatePageModal.jsx"
 
@@ -10,11 +11,12 @@ function Dashboard() {
   const [loadingPages, setLoadingPages] = React.useState(true);
   const [creatingPage, setCreatingPage] = React.useState(false);
   const navigate = useNavigate()
+  const { authRequest } = React.useContext(AuthContext)
 
   async function loadPages() {
     setLoadingPages(true)
 
-    const result = await getPages();
+    const result = await authRequest((token) => getPages(token));
 
     if (result.error) {
       setError(result.error.message || "Failed to load pages.");
@@ -35,7 +37,7 @@ function Dashboard() {
     const confirmed = window.confirm("Are you sure you want to delete this page?")
     if (!confirmed) return;
 
-    const result = await deletePage(id);
+    const result = await authRequest((token) => deletePage(id, token));
 
     if (result.error) {
       setError(result.error.message || "Failed to delete page.");
@@ -73,17 +75,20 @@ function Dashboard() {
   async function createNewPage(name) {
     setCreatingPage(true);
 
-    const result = await createPage(name)
+    try {
+      const result = await authRequest((token) => createPage(name, token));
 
-    if (result.error || !result.data) {
-      setError(result.error?.message || "Failed to create page.");
+      if (result.error || !result.data) {
+        setError(result.error?.message || "Failed to create page.");
+        return;
+      }
+
+      closeModal();
+      navigate(`/pages/${result.data.id}`);
+
+    } finally {
       setCreatingPage(false);
-      return;
     }
-
-    setCreatingPage(false);
-    closeModal();
-    navigate(`/pages/${result.data.id}`);
   }
 
   return (

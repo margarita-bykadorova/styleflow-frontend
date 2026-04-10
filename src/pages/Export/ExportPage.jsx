@@ -1,9 +1,11 @@
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext";
 import { getPreview } from "../../api";
 import ExportPanel from "./ExportPanel";
 
 export default function ExportPage() {
+  const { authRequest } = React.useContext(AuthContext)
   const { id } = useParams();
   const navigate = useNavigate();
   const [preview, setPreview] = React.useState(null);
@@ -16,7 +18,7 @@ export default function ExportPage() {
     setPreview(null);
 
     async function loadPreview() {
-      const result = await getPreview(id);
+      const result = await authRequest((token) => getPreview(id, token));
 
       if (result.error || !result.data) {
         setError("failed");
@@ -30,7 +32,7 @@ export default function ExportPage() {
     }
 
     loadPreview();
-  }, [id]);
+  }, [id, authRequest]);
 
   return (
     <div className="export-page">
