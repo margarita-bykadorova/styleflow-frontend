@@ -259,6 +259,7 @@
   background: rgba(255, 255, 255, 0.10);
 }
 
+
 /* =========================
    Canvas panel
 ========================= */
@@ -293,6 +294,68 @@
 
 .canvas-toggle-icon {
   font-size: 0.9rem;
+}
+
+/* --- Preview mode selector --- */
+
+.preview-control {
+  position: absolute;
+  left: 1.3rem;
+  top: 52%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.preview-select {
+  font-size: 0.85rem;
+  padding: 0.2rem 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.3rem;
+  opacity: 0.8;
+}
+
+.preview-select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+/* --- Canvas viewport --- */
+
+.canvas-viewport {
+  overflow: auto;
+  text-align: center;
+}
+
+.canvas-preview {
+  display: inline-block;
+  vertical-align: top;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  transition: width 160ms ease, height 160ms ease;
+}
+
+/* --- Preview modes --- */
+
+.preview-desktop {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+}
+
+.preview-tablet {
+  width: 48rem;
+  height: 64rem;
+}
+
+.preview-mobile {
+  width: 22.5rem;
+  height: 50rem;
 }
 
 
