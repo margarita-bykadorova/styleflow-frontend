@@ -7,8 +7,8 @@ export default function Header() {
   const { isLoggedIn, logout } = React.useContext(AuthContext)
 
   async function handleLogout() {
-    const result = await logout();
-    if (!result.error) navigate("/");
+    navigate("/", { replace: true });
+    await logout();
   }
 
   return (
