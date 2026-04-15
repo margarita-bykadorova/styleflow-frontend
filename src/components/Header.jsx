@@ -15,7 +15,7 @@ export default function Header() {
     <header className="app-header">
       <nav className="app-nav">
         <span className="logo" onClick={() => navigate("/")}>
-          CSS Visual Page Designer
+          Style<span>Flow</span>
         </span>
 
         <div className="nav-actions">

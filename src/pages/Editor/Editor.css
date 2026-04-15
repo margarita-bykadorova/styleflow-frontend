@@ -37,6 +37,7 @@
   display: grid;
   grid-template-columns: 16rem 1fr 16rem;
   min-height: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .editor-screen section {

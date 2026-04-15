@@ -41,6 +41,7 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .export-tabs {
