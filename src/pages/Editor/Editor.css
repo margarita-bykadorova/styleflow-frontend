@@ -50,6 +50,25 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+/* --- Resize handle --- */
+
+.resize-handle {
+  cursor: col-resize;
+  position: relative;
+}
+
+.resize-handle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  transition: background 120ms ease;
+}
+
+.resize-handle:hover::before {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 
 /* =========================
    Shared panel layout

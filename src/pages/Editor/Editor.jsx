@@ -6,6 +6,7 @@ import CanvasPanel from "./canvas/CanvasPanel";
 import PropertiesPanel from "./properties/PropertiesPanel";
 import EditorContextProvider, { EditorContext } from "./EditorContext";
 import NotFound from "../NotFound/NotFound";
+import useResizablePanels from "./hooks/useResizablePanels";
 
 export default function Editor() {
   const { id } = useParams();
@@ -21,6 +22,7 @@ function EditorContent() {
   const { page, loading, error, handleSavePage } = React.useContext(EditorContext);
   const navigate = useNavigate();
   const [status, setStatus] = React.useState("idle");
+  const { leftWidth, rightWidth, startResize } = useResizablePanels();
 
   if (loading) return <p>Loading page…</p>;
   if (error === "not_found") return <NotFound />;
@@ -53,7 +55,7 @@ function EditorContent() {
         <h2>{page.name}</h2>
 
         <div className="editor-actions">
-          <button onClick={handleSave}>
+          <button onClick={handleSave} disabled={status === "saving"}>
             {status === "idle" && "Save page"}
             {status === "saving" && "Saving…"}
             {status === "saved" && "Saved ✓"}
@@ -65,9 +67,27 @@ function EditorContent() {
           </button>
         </div>
       </div>
-      <div className="editor-screen">
+
+      <div
+        className="editor-screen"
+        style={{ gridTemplateColumns: `${leftWidth}px 0.25rem 1fr 0.25rem ${rightWidth}px` }}
+      >
         <StructurePanel />
+
+        <div
+          className="resize-handle"
+          onMouseDown={(event) => startResize(event, "left")}
+          aria-hidden="true"
+        />
+
         <CanvasPanel />
+
+        <div
+          className="resize-handle"
+          onMouseDown={(event) => startResize(event, "right")}
+          aria-hidden="true"
+        />
+
         <PropertiesPanel />
       </div>
     </div>
