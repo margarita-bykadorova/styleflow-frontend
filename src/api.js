@@ -22,7 +22,13 @@ async function request(url, options = {}, token = null) {
     }
 
     const text = await response.text();
-    const parsed = text ? JSON.parse(text) : null;
+    let parsed = null;
+
+    try {
+      parsed = text ? JSON.parse(text) : null;
+    } catch {
+      parsed = null;
+    }
 
     if (!response.ok) {
       return {
