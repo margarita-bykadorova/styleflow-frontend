@@ -1,7 +1,7 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
 import StructureElement from "./StructureElement"
-import { ELEMENT_TAGS } from "../editorConstants"
+import { CREATABLE_ELEMENT_TAGS } from "../editorConstants"
 import { Trash2, ArrowUp, ArrowDown, MousePointer } from "lucide-react";
 
 export default function StructureSection({ section }) {
@@ -93,7 +93,7 @@ export default function StructureSection({ section }) {
               onClick={() => setShowPicker(false)}
             />
             <div className="structure-menu">
-              {ELEMENT_TAGS.map(tag => (
+              {CREATABLE_ELEMENT_TAGS.map(tag => (
                 <button
                   key={tag}
                   type="button"
