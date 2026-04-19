@@ -7,9 +7,43 @@ function ImportHtmlModal({ isOpen, onClose }) {
   const [isLoading, setIsLoading] = React.useState(false);
   const [mode, setMode] = React.useState(null);
   const [html, setHtml] = React.useState("");
+  const fileInputRef = React.useRef(null);
 
   function handleCancel() {
+    setError("");
+    setIsLoading(false);
+    setMode(null);
+    setHtml("");
     onClose();
+  }
+
+  function handleBack() {
+    setMode(null);
+  }
+
+  function handlePaste() {
+    setHtml("")
+    setMode("paste")
+  }
+
+  function handleFileChange(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      setHtml(typeof reader.result === "string" ? reader.result : "");
+      setMode("upload");
+    };
+
+    reader.onerror = () => {
+      setError("Failed to read file");
+    };
+
+    reader.readAsText(file);
+
+    event.target.value = "";
   }
 
   return (
@@ -27,12 +61,22 @@ function ImportHtmlModal({ isOpen, onClose }) {
           {error && <p className="modal-error">{error}</p>}
 
           <div className="modal-actions">
-            <button type="button" disabled={isLoading} onClick={() => setMode("paste")}>
+            <button type="button" disabled={isLoading} onClick={handlePaste}>
               {isLoading ? "Opening..." : "Paste"}
             </button>
-            <button type="button" disabled={isLoading} onClick={() => setMode("upload")}>
+
+            <button type="button" disabled={isLoading} onClick={() => fileInputRef.current?.click()}>
               {isLoading ? "Uploading..." : "Upload"}
             </button>
+
+            <input
+              type="file"
+              accept=".html,.htm"
+              ref={fileInputRef}
+              style={{ display: "none" }}
+              onChange={handleFileChange}
+            />
+
             <button type="button" onClick={handleCancel}>
               Cancel
             </button>
@@ -56,10 +100,19 @@ function ImportHtmlModal({ isOpen, onClose }) {
             />
           </div>
 
+          <div className="import-html-warnings">
+            <p>No scan results yet.</p>
+          </div>
+
           <div className="modal-actions">
-            <button type="button" onClick={() => setMode(null)}>
+            <button type="button" onClick={handleBack}>
               Back
             </button>
+
+            <button type="button">
+              Scan
+            </button>
+
             <button type="button" onClick={handleCancel}>
               Cancel
             </button>
