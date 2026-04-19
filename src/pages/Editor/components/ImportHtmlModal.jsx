@@ -1,12 +1,14 @@
 import React from "react";
 import Modal from "react-modal";
 import Editor from "@monaco-editor/react";
+import { scanHtml } from "../utils/htmlImport";
 
 function ImportHtmlModal({ isOpen, onClose }) {
   const [error, setError] = React.useState("");
   const [isLoading, setIsLoading] = React.useState(false);
   const [mode, setMode] = React.useState(null);
   const [html, setHtml] = React.useState("");
+  const [scanResult, setScanResult] = React.useState(null);
   const fileInputRef = React.useRef(null);
 
   function handleCancel() {
@@ -19,6 +21,7 @@ function ImportHtmlModal({ isOpen, onClose }) {
 
   function handleBack() {
     setMode(null);
+    setScanResult(null);
   }
 
   function handlePaste() {
@@ -44,6 +47,17 @@ function ImportHtmlModal({ isOpen, onClose }) {
     reader.readAsText(file);
 
     event.target.value = "";
+  }
+
+  function handleScan() {
+    if (!html.trim()) {
+      setError("Nothing to scan");
+      return;
+    }
+
+    const result = scanHtml(html);
+    setScanResult(result);
+    console.log(result);
   }
 
   return (
@@ -101,7 +115,10 @@ function ImportHtmlModal({ isOpen, onClose }) {
           </div>
 
           <div className="import-html-warnings">
-            <p>No scan results yet.</p>
+            {scanResult
+              ? (<pre>{JSON.stringify(scanResult, null, 2)}</pre>)
+              : (<p>No scan results yet.</p>)
+            }
           </div>
 
           <div className="modal-actions">
@@ -109,7 +126,7 @@ function ImportHtmlModal({ isOpen, onClose }) {
               Back
             </button>
 
-            <button type="button">
+            <button type="button" onClick={handleScan}>
               Scan
             </button>
 
