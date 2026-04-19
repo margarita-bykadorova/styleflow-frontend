@@ -6,6 +6,7 @@ const AuthContext = React.createContext()
 export { AuthContext }
 
 export default function AuthContextProvider({ children }) {
+  const refreshPromiseRef = React.useRef(null);
   const [token, setToken, removeToken] = useLocalStorage("token", "");
   const isLoggedIn = Boolean(token);
 
@@ -40,15 +41,27 @@ export default function AuthContextProvider({ children }) {
   }
 
   async function refresh() {
-    const result = await refreshRequest();
-
-    if (!result.error && result.data?.accessToken) {
-      setToken(result.data.accessToken);
-      return result.data.accessToken;
+    if (refreshPromiseRef.current) {
+      return refreshPromiseRef.current;
     }
 
-    removeToken();
-    return null;
+    refreshPromiseRef.current = (async () => {
+      const result = await refreshRequest();
+
+      if (!result.error && result.data?.accessToken) {
+        setToken(result.data.accessToken);
+        return result.data.accessToken;
+      }
+
+      removeToken();
+      return null;
+    })();
+
+    try {
+      return refreshPromiseRef.current;
+    } finally {
+      refreshPromiseRef.current = null;
+    }
   }
 
   async function authRequest(requestFn) {
