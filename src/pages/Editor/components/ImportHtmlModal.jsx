@@ -115,10 +115,50 @@ function ImportHtmlModal({ isOpen, onClose }) {
           </div>
 
           <div className="import-html-warnings">
-            {scanResult
-              ? (<pre>{JSON.stringify(scanResult, null, 2)}</pre>)
-              : (<p>No scan results yet.</p>)
-            }
+            {!scanResult ? (
+              <p>No scan results yet.</p>
+            ) : (
+              <>
+                {scanResult.unsupported.length > 0 && (
+                  <div>
+                    <p className="warnings-title">Unsupported tags</p>
+                    <ul>
+                      {scanResult.unsupported.map(tag => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {scanResult.ignored.length > 0 && (
+                  <div>
+                    <p className="warnings-title">Inline tags (will be flattened)</p>
+                    <ul>
+                      {scanResult.ignored.map(tag => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {scanResult.structureWarnings.length > 0 && (
+                  <div>
+                    <p className="warnings-title">Structure issues</p>
+                    <ul>
+                      {scanResult.structureWarnings.map((msg, index) => (
+                        <li key={index}>{msg}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {scanResult.unsupported.length === 0 &&
+                  scanResult.ignored.length === 0 &&
+                  scanResult.structureWarnings.length === 0 && (
+                    <p>No issues found.</p>
+                  )}
+              </>
+            )}
           </div>
 
           <div className="modal-actions">
