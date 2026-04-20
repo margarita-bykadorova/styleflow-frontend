@@ -9,11 +9,10 @@ import { isAllowedChild, isAllowedParent } from "./nodeHelpers";
 
 function collectTagNodes(node, nodes) {
   if (node.tagName) {
-    const line = node.sourceCodeLocation?.startLine;
-
     nodes.push({
       tag: node.tagName,
-      line,
+      line: node.sourceCodeLocation?.startLine,
+      sourceCodeLocation: node.sourceCodeLocation,
     });
   }
 
@@ -22,16 +21,34 @@ function collectTagNodes(node, nodes) {
   }
 }
 
-function categorizeTags(nodes) {
+function createMarker(node, message, severity) {
+  const location = node.sourceCodeLocation;
+
+  return {
+    startLineNumber: location?.startLine || 1,
+    startColumn: location?.startCol || 1,
+    endLineNumber: location?.endLine || location?.startLine || 1,
+    endColumn: location?.endCol || location?.startCol || 1,
+    message,
+    severity,
+  };
+}
+
+function categorizeTags(tagNodes) {
   const supported = [];
   const unsupported = [];
   const ignored = [];
+  const markers = [];
 
-  nodes.forEach(({ tag, line }) => {
+  tagNodes.forEach((tagNode) => {
+    const { tag, line } = tagNode;
     const lineInfo = line ? ` (line ${line})` : "";
 
     if (INLINE_IGNORE_TAGS.includes(tag)) {
       ignored.push(`${tag}${lineInfo}`);
+      markers.push(
+        createMarker(tagNode, `${tag} will be flattened to text`, "warning")
+      );
     } else if (
       SUPPORTED_SECTION_TAGS.includes(tag) ||
       SUPPORTED_ELEMENT_TAGS.includes(tag)
@@ -39,45 +56,67 @@ function categorizeTags(nodes) {
       supported.push(`${tag}${lineInfo}`);
     } else {
       unsupported.push(`${tag}${lineInfo}`);
+      markers.push(
+        createMarker(tagNode, `${tag} is not supported and will be removed`, "error")
+      );
     }
   });
 
-  return { supported, unsupported, ignored };
+  return { supported, unsupported, ignored, markers };
 }
 
-function checkStructure(node, parentTag, warnings) {
+function checkStructure(node, parentTag, warnings, markers) {
   const tag = node.tagName;
   const line = node.sourceCodeLocation?.startLine;
   const lineInfo = line ? ` (line ${line})` : "";
 
   if (tag) {
+    const tagNode = { tag, sourceCodeLocation: node.sourceCodeLocation };
+
     if (!isAllowedChild(parentTag, tag)) {
       warnings.push(`${parentTag} cannot contain ${tag}${lineInfo}`);
+      markers.push(
+        createMarker(tagNode, `${parentTag} cannot contain ${tag}`, "error")
+      );
     }
 
     if (!isAllowedParent(tag, parentTag)) {
-      warnings.push(`${tag} must be inside ${PARENT_ONLY[tag].join(" or ")}${lineInfo}`);
+      warnings.push(
+        `${tag} must be inside ${PARENT_ONLY[tag].join(" or ")}${lineInfo}`
+      );
+      markers.push(
+        createMarker(
+          tagNode,
+          `${tag} must be inside ${PARENT_ONLY[tag].join(" or ")}`,
+          "error"
+        )
+      );
     }
   }
 
   if (node.childNodes) {
-    node.childNodes.forEach(child => checkStructure(child, tag ?? parentTag, warnings));
+    node.childNodes.forEach((child) =>
+      checkStructure(child, tag ?? parentTag, warnings, markers)
+    );
   }
 }
 
 export function scanHtml(html) {
   const fragment = parse5.parseFragment(html, { sourceCodeLocationInfo: true });
 
-  const nodes = [];
-  collectTagNodes(fragment, nodes);
+  const tagNodes = [];
+  collectTagNodes(fragment, tagNodes);
 
-  const categorized = categorizeTags(nodes);
+  const categorized = categorizeTags(tagNodes);
 
   const structureWarnings = [];
-  checkStructure(fragment, null, structureWarnings);
+  checkStructure(fragment, null, structureWarnings, categorized.markers);
 
   return {
-    ...categorized,
+    supported: categorized.supported,
+    unsupported: categorized.unsupported,
+    ignored: categorized.ignored,
     structureWarnings,
+    markers: categorized.markers,
   };
 }

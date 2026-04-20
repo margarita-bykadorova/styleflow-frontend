@@ -10,16 +10,36 @@ function ImportHtmlModal({ isOpen, onClose }) {
   const [html, setHtml] = React.useState("");
   const [scanResult, setScanResult] = React.useState(null);
   const fileInputRef = React.useRef(null);
+  const editorRef = React.useRef(null);
+  const monacoRef = React.useRef(null);
+
+  function handleEditorMount(editor, monaco) {
+    editorRef.current = editor;
+    monacoRef.current = monaco;
+  }
+
+  function clearMarkers() {
+    const editor = editorRef.current;
+    const monaco = monacoRef.current;
+    const model = editor?.getModel();
+
+    if (!editor || !monaco || !model) return;
+
+    monaco.editor.setModelMarkers(model, "html-scan", []);
+  }
 
   function handleCancel() {
+    clearMarkers();
     setError("");
     setIsLoading(false);
     setMode(null);
     setHtml("");
+    setScanResult(null);
     onClose();
   }
 
   function handleBack() {
+    clearMarkers();
     setMode(null);
     setScanResult(null);
   }
@@ -57,7 +77,23 @@ function ImportHtmlModal({ isOpen, onClose }) {
 
     const result = scanHtml(html);
     setScanResult(result);
-    console.log(result);
+    setError("");
+
+    const editor = editorRef.current;
+    const monaco = monacoRef.current;
+    const model = editor?.getModel();
+
+    if (!editor || !monaco || !model) return;
+
+    const markers = result.markers.map((marker) => ({
+      ...marker,
+      severity:
+        marker.severity === "error"
+          ? monaco.MarkerSeverity.Error
+          : monaco.MarkerSeverity.Warning,
+    }));
+
+    monaco.editor.setModelMarkers(model, "html-scan", markers);
   }
 
   return (
@@ -104,6 +140,7 @@ function ImportHtmlModal({ isOpen, onClose }) {
             <Editor
               defaultLanguage="html"
               value={html}
+              onMount={handleEditorMount}
               onChange={(value) => setHtml(value ?? "")}
               options={{
                 minimap: { enabled: false },
