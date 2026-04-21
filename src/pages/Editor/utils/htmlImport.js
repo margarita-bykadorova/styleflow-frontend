@@ -5,7 +5,9 @@ import {
   INLINE_IGNORE_TAGS,
   PARENT_ONLY
 } from "../editorConstants";
-import { isAllowedChild, isAllowedParent } from "./nodeHelpers";
+import { isAllowedChild, isAllowedParent, isSupportedTag } from "./nodeHelpers";
+
+// --- Scan HTML ---
 
 function collectTagNodes(node, nodes) {
   if (node.tagName) {
@@ -45,19 +47,19 @@ function categorizeTags(tagNodes) {
     const lineInfo = line ? ` (line ${line})` : "";
 
     if (INLINE_IGNORE_TAGS.includes(tag)) {
-      ignored.push(`${tag}${lineInfo}`);
+      ignored.push(`<${tag}>${lineInfo}`);
       markers.push(
-        createMarker(tagNode, `${tag} will be flattened to text`, "warning")
+        createMarker(tagNode, `<${tag}> will be flattened to text`, "warning")
       );
     } else if (
       SUPPORTED_SECTION_TAGS.includes(tag) ||
       SUPPORTED_ELEMENT_TAGS.includes(tag)
     ) {
-      supported.push(`${tag}${lineInfo}`);
+      supported.push(`<${tag}>${lineInfo}`);
     } else {
-      unsupported.push(`${tag}${lineInfo}`);
+      unsupported.push(`<${tag}>${lineInfo}`);
       markers.push(
-        createMarker(tagNode, `${tag} is not supported and will be removed`, "error")
+        createMarker(tagNode, `<${tag}> is not supported and will be removed`, "error")
       );
     }
   });
@@ -74,20 +76,30 @@ function checkStructure(node, parentTag, warnings, markers) {
     const tagNode = { tag, sourceCodeLocation: node.sourceCodeLocation };
 
     if (!isAllowedChild(parentTag, tag)) {
-      warnings.push(`${parentTag} cannot contain ${tag}${lineInfo}`);
+      warnings.push(
+        `<${parentTag}> cannot contain <${tag}>${lineInfo}`
+      );
       markers.push(
-        createMarker(tagNode, `${parentTag} cannot contain ${tag}`, "error")
+        createMarker(
+          tagNode,
+          `<${parentTag}> cannot contain <${tag}> (<${tag}> will be removed)`,
+          "error"
+        )
       );
     }
 
     if (!isAllowedParent(tag, parentTag)) {
       warnings.push(
-        `${tag} must be inside ${PARENT_ONLY[tag].join(" or ")}${lineInfo}`
+        `<${tag}> must be inside ${PARENT_ONLY[tag]
+          .map(t => `<${t}>`)
+          .join(" or ")}${lineInfo}`
       );
       markers.push(
         createMarker(
           tagNode,
-          `${tag} must be inside ${PARENT_ONLY[tag].join(" or ")}`,
+          `<${tag}> must be inside ${PARENT_ONLY[tag]
+            .map(t => `<${t}>`)
+            .join(" or ")} (<${tag}> will be removed)`,
           "error"
         )
       );
@@ -119,4 +131,80 @@ export function scanHtml(html) {
     structureWarnings,
     markers: categorized.markers,
   };
+}
+
+// --- Clean HTML ---
+
+function cleanChildren(nodes = [], parentTag) {
+  return nodes
+    .map(node => cleanNode(node, parentTag))
+    .flat()
+    .filter(Boolean);
+}
+
+function cleanNode(node, parentTag = null) {
+  if (node.nodeName === "#text") {
+    return { ...node };
+  }
+
+  if (!node.tagName) {
+    if (!node.childNodes) return null;
+
+    return {
+      ...node,
+      childNodes: cleanChildren(node.childNodes, parentTag),
+    };
+  }
+
+  const tag = node.tagName;
+
+  // --- Rule 1: invalid li / option → remove entirely
+  if (tag === "li" && !["ul", "ol"].includes(parentTag)) {
+    return null;
+  }
+
+  if (tag === "option" && parentTag !== "select") {
+    return null;
+  }
+
+  // --- Rule 2: inline or unsupported → unwrap
+  if (INLINE_IGNORE_TAGS.includes(tag) || !isSupportedTag(tag)) {
+    return cleanChildren(node.childNodes, parentTag);
+  }
+
+  // --- Rule 3: restricted containers → filter children strictly
+  if (tag === "ul" || tag === "ol") {
+    const cleanedChildren = (node.childNodes ?? [])
+      .map(child => cleanNode(child, tag))
+      .filter(child => child && child.tagName === "li");
+
+    return { ...node, childNodes: cleanedChildren };
+  }
+
+  if (tag === "select") {
+    const cleanedChildren = (node.childNodes ?? [])
+      .map(child => cleanNode(child, tag))
+      .filter(child => child && child.tagName === "option");
+
+    return { ...node, childNodes: cleanedChildren };
+  }
+
+  // --- default: keep tag, clean children normally
+  return {
+    ...node,
+    childNodes: cleanChildren(node.childNodes, tag),
+  };
+}
+
+export function cleanHtml(html) {
+  const fragment = parse5.parseFragment(html);
+
+  const cleanedChildren = cleanChildren(fragment.childNodes, null);
+
+  const cleanedFragment = {
+    ...fragment,
+    childNodes: cleanedChildren,
+  };
+
+  return parse5.serialize(cleanedFragment);
 }

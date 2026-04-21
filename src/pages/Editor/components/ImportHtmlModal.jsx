@@ -1,7 +1,7 @@
 import React from "react";
 import Modal from "react-modal";
 import Editor from "@monaco-editor/react";
-import { scanHtml } from "../utils/htmlImport";
+import { scanHtml, cleanHtml } from "../utils/htmlImport";
 
 function ImportHtmlModal({ isOpen, onClose }) {
   const [error, setError] = React.useState("");
@@ -96,6 +96,19 @@ function ImportHtmlModal({ isOpen, onClose }) {
     monaco.editor.setModelMarkers(model, "html-scan", markers);
   }
 
+  function handleCleanHtml() {
+    if (!html.trim()) {
+      setError("Nothing to clean");
+      return;
+    }
+
+    const cleaned = cleanHtml(html);
+    setHtml(cleaned);
+    setScanResult(null);
+    clearMarkers();
+    setError("");
+  }
+
   return (
     <Modal
       isOpen={isOpen}
@@ -158,7 +171,7 @@ function ImportHtmlModal({ isOpen, onClose }) {
               <>
                 {scanResult.unsupported.length > 0 && (
                   <div>
-                    <p className="warnings-title">Unsupported tags</p>
+                    <p className="warnings-title">Unsupported tags (will be removed)</p>
                     <ul>
                       {scanResult.unsupported.map(tag => (
                         <li key={tag}>{tag}</li>
@@ -205,6 +218,10 @@ function ImportHtmlModal({ isOpen, onClose }) {
 
             <button type="button" onClick={handleScan}>
               Scan
+            </button>
+
+            <button type="button" onClick={handleCleanHtml}>
+              Clean HTML
             </button>
 
             <button type="button" onClick={handleCancel}>
