@@ -3,11 +3,10 @@ import {
   SUPPORTED_SECTION_TAGS,
   SUPPORTED_ELEMENT_TAGS,
   INLINE_IGNORE_TAGS,
-  PARENT_ONLY
+  PARENT_ONLY,
 } from "../editorConstants";
-import { isAllowedChild, isAllowedParent, isSupportedTag } from "./nodeHelpers";
+import { isAllowedChild, isAllowedParent } from "./nodeHelpers";
 
-// --- Scan HTML ---
 
 function collectTagNodes(node, nodes) {
   if (node.tagName) {
@@ -131,80 +130,4 @@ export function scanHtml(html) {
     structureWarnings,
     markers: categorized.markers,
   };
-}
-
-// --- Clean HTML ---
-
-function cleanChildren(nodes = [], parentTag) {
-  return nodes
-    .map(node => cleanNode(node, parentTag))
-    .flat()
-    .filter(Boolean);
-}
-
-function cleanNode(node, parentTag = null) {
-  if (node.nodeName === "#text") {
-    return { ...node };
-  }
-
-  if (!node.tagName) {
-    if (!node.childNodes) return null;
-
-    return {
-      ...node,
-      childNodes: cleanChildren(node.childNodes, parentTag),
-    };
-  }
-
-  const tag = node.tagName;
-
-  // --- Rule 1: invalid li / option → remove entirely
-  if (tag === "li" && !["ul", "ol"].includes(parentTag)) {
-    return null;
-  }
-
-  if (tag === "option" && parentTag !== "select") {
-    return null;
-  }
-
-  // --- Rule 2: inline or unsupported → unwrap
-  if (INLINE_IGNORE_TAGS.includes(tag) || !isSupportedTag(tag)) {
-    return cleanChildren(node.childNodes, parentTag);
-  }
-
-  // --- Rule 3: restricted containers → filter children strictly
-  if (tag === "ul" || tag === "ol") {
-    const cleanedChildren = (node.childNodes ?? [])
-      .map(child => cleanNode(child, tag))
-      .filter(child => child && child.tagName === "li");
-
-    return { ...node, childNodes: cleanedChildren };
-  }
-
-  if (tag === "select") {
-    const cleanedChildren = (node.childNodes ?? [])
-      .map(child => cleanNode(child, tag))
-      .filter(child => child && child.tagName === "option");
-
-    return { ...node, childNodes: cleanedChildren };
-  }
-
-  // --- default: keep tag, clean children normally
-  return {
-    ...node,
-    childNodes: cleanChildren(node.childNodes, tag),
-  };
-}
-
-export function cleanHtml(html) {
-  const fragment = parse5.parseFragment(html);
-
-  const cleanedChildren = cleanChildren(fragment.childNodes, null);
-
-  const cleanedFragment = {
-    ...fragment,
-    childNodes: cleanedChildren,
-  };
-
-  return parse5.serialize(cleanedFragment);
 }

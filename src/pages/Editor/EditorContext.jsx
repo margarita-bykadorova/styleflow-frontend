@@ -330,6 +330,7 @@ export default function EditorContextProvider({ children, pageId }) {
   return (
     <EditorContext.Provider value={{
       page,
+      setPage,
       loading,
       error,
       sections,

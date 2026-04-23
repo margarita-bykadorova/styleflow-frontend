@@ -1,13 +1,16 @@
 import React from "react";
 import Modal from "react-modal";
 import Editor from "@monaco-editor/react";
-import { scanHtml, cleanHtml } from "../utils/htmlImport";
+import { scanHtml, cleanHtml, buildEditorData } from "../utils/htmlImport";
+import { EditorContext } from "../EditorContext";
 
 function ImportHtmlModal({ isOpen, onClose }) {
+  const { page, setPage } = React.useContext(EditorContext)
   const [error, setError] = React.useState("");
   const [isLoading, setIsLoading] = React.useState(false);
   const [mode, setMode] = React.useState(null);
   const [html, setHtml] = React.useState("");
+  const [confirmImportMode, setConfirmImportMode] = React.useState(false);
   const [scanResult, setScanResult] = React.useState(null);
   const fileInputRef = React.useRef(null);
   const editorRef = React.useRef(null);
@@ -35,6 +38,7 @@ function ImportHtmlModal({ isOpen, onClose }) {
     setMode(null);
     setHtml("");
     setScanResult(null);
+    setConfirmImportMode(false);
     onClose();
   }
 
@@ -42,6 +46,7 @@ function ImportHtmlModal({ isOpen, onClose }) {
     clearMarkers();
     setMode(null);
     setScanResult(null);
+    setConfirmImportMode(false);
   }
 
   function handlePaste() {
@@ -107,6 +112,39 @@ function ImportHtmlModal({ isOpen, onClose }) {
     setScanResult(null);
     clearMarkers();
     setError("");
+  }
+
+  function handleReplace() {
+    const cleanedHtml = cleanHtml(html);
+    const importedData = buildEditorData(cleanedHtml, { mode: "replace" });
+
+    setPage(prev => ({
+      ...prev,
+      data: importedData,
+    }));
+
+    handleCancel();
+  }
+
+  function handleAdd() {
+    const cleanedHtml = cleanHtml(html);
+    const importedData = buildEditorData(cleanedHtml, {
+      mode: "add",
+      existingChildren: page?.data?.children ?? [],
+    });
+
+    setPage(prev => ({
+      ...prev,
+      data: {
+        ...prev.data,
+        children: [
+          ...(prev.data?.children ?? []),
+          ...importedData.children,
+        ],
+      },
+    }));
+
+    handleCancel();
   }
 
   return (
@@ -212,21 +250,49 @@ function ImportHtmlModal({ isOpen, onClose }) {
           </div>
 
           <div className="modal-actions">
-            <button type="button" onClick={handleBack}>
-              Back
-            </button>
+            {!confirmImportMode && (
+              <>
+                <button type="button" onClick={handleBack}>
+                  Back
+                </button>
 
-            <button type="button" onClick={handleScan}>
-              Scan
-            </button>
+                <button type="button" onClick={handleScan}>
+                  Scan
+                </button>
 
-            <button type="button" onClick={handleCleanHtml}>
-              Clean HTML
-            </button>
+                <button type="button" onClick={handleCleanHtml}>
+                  Clean HTML
+                </button>
 
-            <button type="button" onClick={handleCancel}>
-              Cancel
-            </button>
+                <button
+                  type="button"
+                  disabled={!html.trim()}
+                  onClick={() => setConfirmImportMode(true)}
+                >
+                  Import
+                </button>
+
+                <button type="button" onClick={handleCancel}>
+                  Cancel
+                </button>
+              </>
+            )}
+
+            {confirmImportMode && (
+              <>
+                <button type="button" onClick={() => setConfirmImportMode(false)}>
+                  Back
+                </button>
+
+                <button type="button" onClick={handleReplace}>
+                  Replace page
+                </button>
+
+                <button type="button" onClick={handleAdd}>
+                  Add to page
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}

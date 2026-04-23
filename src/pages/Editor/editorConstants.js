@@ -92,3 +92,41 @@ export const SELF_CLOSING_TAGS = [
   "br",
   "hr"
 ];
+
+export const TW_PREFIXES = [
+  "flex",
+  "grid",
+  "gap-",
+
+  "p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-",
+  "m-", "mx-", "my-", "mt-", "mr-", "mb-", "ml-",
+
+  "text-",
+  "bg-",
+  "border",
+  "rounded",
+
+  "w-", "h-",
+  "min-w-", "max-w-",
+  "min-h-", "max-h-",
+
+  "items-",
+  "justify-",
+  "content-",
+  "self-",
+  "place-",
+
+  "font-",
+  "leading-",
+  "tracking-",
+
+  "overflow-",
+  "object-",
+  "z-",
+  "opacity-",
+
+  "shadow",
+  "ring",
+  "cursor-",
+  "select-",
+];
