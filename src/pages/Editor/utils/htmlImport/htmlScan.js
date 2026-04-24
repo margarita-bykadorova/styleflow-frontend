@@ -4,9 +4,10 @@ import {
   SUPPORTED_ELEMENT_TAGS,
   INLINE_IGNORE_TAGS,
   PARENT_ONLY,
-} from "../editorConstants";
-import { isAllowedChild, isAllowedParent } from "./nodeHelpers";
+} from "../../editorConstants";
+import { isAllowedChild, isAllowedParent } from "../nodeHelpers";
 
+// ---------- Helpers ----------
 
 function collectTagNodes(node, nodes) {
   if (node.tagName) {
@@ -111,6 +112,8 @@ function checkStructure(node, parentTag, warnings, markers) {
     );
   }
 }
+
+// ---------- Main ----------
 
 export function scanHtml(html) {
   const fragment = parse5.parseFragment(html, { sourceCodeLocationInfo: true });

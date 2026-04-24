@@ -1,7 +1,7 @@
 import * as parse5 from "parse5";
 import { nanoid } from "nanoid";
-import { SELF_CLOSING_TAGS, TW_PREFIXES } from "../editorConstants";
-import { isSectionTag, isElementTag } from "./nodeHelpers";
+import { SELF_CLOSING_TAGS, TW_PREFIXES } from "../../editorConstants";
+import { isSectionTag, isElementTag } from "../nodeHelpers";
 
 // ---------- Attribute helpers ----------
 

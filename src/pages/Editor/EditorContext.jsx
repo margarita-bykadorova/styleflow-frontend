@@ -9,10 +9,12 @@ export { EditorContext }
 export default function EditorContextProvider({ children, pageId }) {
   const { authRequest } = React.useContext(AuthContext)
   const [page, setPage] = React.useState(null);
-  const sections = page?.data?.sections ?? [];
   const [selected, setSelected] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(null);
+  const nodes = page?.data?.children ?? [];
+
+  // --- Load page ---
 
   async function loadPage(pageId) {
     if (!pageId) return;
@@ -39,6 +41,7 @@ export default function EditorContextProvider({ children, pageId }) {
     const data = result.data;
     data.data = data.data ?? {};
     data.data.styles = data.data.styles ?? {};
+    data.data.children = data.data.children ?? [];
 
     setPage(data);
     setLoading(false);
@@ -52,270 +55,211 @@ export default function EditorContextProvider({ children, pageId }) {
     loadPage(pageId);
   }, [pageId, authRequest]);
 
+  // --- Helpers ---
+
+  function getNextClassName(nodes = [], prefix) {
+    let max = 0;
+
+    function collect(list) {
+      list.forEach((node) => {
+        const name = node.className || "";
+
+        if (name.startsWith(prefix)) {
+          const num = Number(name.replace(prefix, ""));
+          if (!isNaN(num) && num > max) {
+            max = num;
+          }
+        }
+
+        if (node.children) {
+          collect(node.children);
+        }
+      });
+    }
+
+    collect(nodes);
+
+    return `${prefix}${max + 1}`;
+  }
+
+  function getDefaultAttrs(tag) {
+    if (tag === "a") return { href: "" };
+    if (tag === "img") return { src: "", alt: "" };
+    if (tag === "input") return { type: "text", placeholder: "" };
+    return {};
+  }
+
+  function addChild(nodes = [], parentId, childNode) {
+    return nodes.map((node) => {
+      if (node.type === "section" && node.id === parentId) {
+        return {
+          ...node,
+          children: [...(node.children ?? []), childNode],
+        };
+      }
+
+      if (node.type === "section") {
+        return {
+          ...node,
+          children: addChild(node.children ?? [], parentId, childNode),
+        };
+      }
+
+      return node;
+    });
+  }
+
+  // --- Node actions ---
+
   function handleSelect(selection) {
     setSelected(selection)
   }
 
-  function getNextSectionClassName(sections) {
-    let max = 0
-
-    sections.forEach(section => {
-      const name = section.className || ""
-
-      if (name.startsWith("section-")) {
-        const numberPart = name.replace("section-", "")
-        const number = Number(numberPart)
-
-        if (!isNaN(number) && number > max) {
-          max = number
+  function handleAddNode(parentId = null, nodeType, tag) {
+    const newNode =
+      nodeType === "section"
+        ? {
+          id: nanoid(),
+          type: "section",
+          tag,
+          className: getNextClassName(nodes, "section-"),
+          styles: {},
+          children: [],
         }
-      }
-    })
+        : {
+          id: nanoid(),
+          type: "element",
+          tag,
+          className: getNextClassName(nodes, "element-"),
+          content: "",
+          styles: {},
+          attrs: getDefaultAttrs(tag),
+        };
 
-    return `section-${max + 1}`
+    setPage((prev) => {
+      const currentChildren = prev.data.children ?? [];
+
+      return {
+        ...prev,
+        data: {
+          ...prev.data,
+          children: parentId
+            ? addChild(currentChildren, parentId, newNode)
+            : [...currentChildren, newNode],
+        },
+      };
+    });
+
+    setSelected({ type: nodeType, id: newNode.id });
   }
 
-  function getNextElementClassName(sections) {
-    let max = 0
+  function handleDeleteNode(nodeId) {
+    const confirmed = window.confirm(
+      selected?.type === "section"
+        ? "Delete this section and all its content?"
+        : "Delete this element?"
+    );
+    if (!confirmed) return;
 
-    sections.forEach(section => {
-      const elements = section.elements || []
+    function remove(nodes = []) {
+      return nodes
+        .filter((node) => node.id !== nodeId)
+        .map((node) => {
+          if (node.type !== "section") return node;
 
-      elements.forEach(element => {
-        const name = element.className || ""
-
-        if (name.startsWith("element-")) {
-          const numberPart = name.replace("element-", "")
-          const number = Number(numberPart)
-
-          if (!isNaN(number) && number > max) {
-            max = number
-          }
-        }
-      })
-    })
-
-    return `element-${max + 1}`
-  }
-
-  function handleAddSection() {
-    const section = {
-      id: nanoid(),
-      className: getNextSectionClassName(sections),
-      layoutType: "block",
-      styles: {},
-      elements: []
+          return {
+            ...node,
+            children: remove(node.children ?? []),
+          };
+        });
     }
-    setPage(prev => ({
-      ...prev,
-      data: {
-        ...prev.data,
-        sections: [...(prev.data.sections ?? []), section],
-      },
-    }));
-    setSelected({ type: "section", id: section.id })
-  }
-
-  function getDefaultAttrs(type) {
-    if (type === "a") return { href: "" }
-    if (type === "img") return { src: "", alt: "" }
-    if (type === "input") return { type: "text", placeholder: "" }
-    return {}
-  }
-
-  function handleAddElement(sectionId, type) {
-    const newElement = {
-      id: nanoid(),
-      type,
-      className: getNextElementClassName(sections),
-      content: "",
-      styles: {},
-      attrs: getDefaultAttrs(type)
-    };
 
     setPage((prev) => ({
       ...prev,
       data: {
         ...prev.data,
-        sections: (prev.data.sections ?? []).map((section) =>
-          section.id === sectionId
-            ? { ...section, elements: [...(section.elements ?? []), newElement] }
-            : section
-        ),
-      },
-    }));
-    setSelected({ type: "element", id: newElement.id, sectionId })
-  }
-
-  function handleDeleteSection(sectionId) {
-    const confirmed = window.confirm("Are you sure you want to delete this section?")
-    if (!confirmed) {
-      return;
-    }
-
-    setPage(prev => ({
-      ...prev,
-      data: {
-        ...prev.data,
-        sections: (prev.data.sections ?? []).filter(
-          section => section.id !== sectionId
-        ),
+        children: remove(prev.data.children ?? []),
       },
     }));
 
     setSelected(null);
   }
 
-  function handleDeleteElement(sectionId, elementId) {
-    const confirmed = window.confirm("Are you sure you want to delete this element?")
-    if (!confirmed) {
-      return;
+  function handleUpdateNode(nodeId, patch) {
+    function update(nodes = []) {
+      return nodes.map((node) => {
+        if (node.id === nodeId) {
+          return {
+            ...node,
+            ...patch,
+          };
+        }
+
+        if (node.type === "section") {
+          return {
+            ...node,
+            children: update(node.children ?? []),
+          };
+        }
+
+        return node;
+      });
     }
 
-    setPage(prev => ({
+    setPage((prev) => ({
       ...prev,
       data: {
         ...prev.data,
-        sections: (prev.data.sections ?? []).map(section =>
-          section.id === sectionId
-            ? {
-              ...section,
-              elements: (section.elements ?? []).filter(
-                element => element.id !== elementId
-              )
-            }
-            : section
-        )
-      }
-    }))
-
-    setSelected(null)
+        children: update(prev.data.children ?? []),
+      },
+    }));
   }
 
-  function handleMoveSection(sectionId, direction) {
-    setPage(prev => {
-      const prevSections = prev?.data?.sections ?? []
-      const i = prevSections.findIndex(section => section.id === sectionId)
-      if (i === -1) return prev;
+  function handleMoveNode(nodeId, direction) {
+    function move(nodes = []) {
+      const index = nodes.findIndex((node) => node.id === nodeId);
 
-      const targetIndex = i + (direction === "up" ? -1 : 1)
-      if (targetIndex < 0 || targetIndex >= prevSections.length) return prev
+      if (index !== -1) {
+        const targetIndex = index + (direction === "up" ? -1 : 1);
 
-      const updated = [...prevSections]
-      const [movedSection] = updated.splice(i, 1)
-      updated.splice(targetIndex, 0, movedSection)
+        if (targetIndex < 0 || targetIndex >= nodes.length) {
+          return nodes;
+        }
 
-      return ({
-        ...prev,
-        data: { ...prev.data, sections: updated }
-      })
-    })
-  }
+        const updated = [...nodes];
+        const [movedNode] = updated.splice(index, 1);
+        updated.splice(targetIndex, 0, movedNode);
 
-  function handleMoveElement(sectionId, elementId, direction) {
-    setPage(prev => {
-      const prevSections = prev?.data?.sections ?? []
-      const sectionIndex = prevSections.findIndex(section => section.id === sectionId)
-      if (sectionIndex === -1) return prev;
-
-      const sourceSection = prevSections[sectionIndex]
-      const elements = sourceSection?.elements ?? []
-      const i = elements.findIndex(element => element.id === elementId)
-      if (i === -1) return prev;
-
-      let targetSectionIndex = sectionIndex
-      let insertIndex = i + (direction === "up" ? -1 : 1)
-
-      // check if the element jumps across sections
-      if (insertIndex < 0) {
-        if (sectionIndex === 0) return prev;
-        targetSectionIndex = sectionIndex - 1
-        const targetElements = prevSections[targetSectionIndex]?.elements ?? []
-        insertIndex = targetElements.length
-      } else if (insertIndex >= elements.length) {
-        if (sectionIndex >= prevSections.length - 1) return prev
-        targetSectionIndex = sectionIndex + 1
-        insertIndex = 0
+        return updated;
       }
 
-      // if same section, reorder inside one array
-      if (targetSectionIndex === sectionIndex) {
-        const updatedElements = [...elements]
-        const [movedElement] = updatedElements.splice(i, 1)
-        updatedElements.splice(insertIndex, 0, movedElement)
+      return nodes.map((node) => {
+        if (node.type !== "section") return node;
 
-        const updatedSections = prevSections.map((section, idx) =>
-          idx === sectionIndex ? { ...section, elements: updatedElements } : section
-        )
-        return { ...prev, data: { ...prev.data, sections: updatedSections } };
-      }
-
-      // cross-section: update source and target
-      const targetSection = prevSections[targetSectionIndex]
-      const targetElements = targetSection?.elements ?? []
-
-      const sourceUpdated = [...elements]
-      const [movedElement] = sourceUpdated.splice(i, 1)
-
-      const targetUpdated = [...targetElements]
-      targetUpdated.splice(insertIndex, 0, movedElement)
-
-      const updatedSections = prevSections.map((section, idx) => {
-        if (idx === sectionIndex) return { ...section, elements: sourceUpdated }
-        if (idx === targetSectionIndex) return { ...section, elements: targetUpdated }
-        return section;
+        return {
+          ...node,
+          children: move(node.children ?? []),
+        };
       });
+    }
 
-      setSelected(prevSelected => {
-        if (prevSelected?.type !== "element") return prevSelected
-        if (prevSelected.id !== elementId) return prevSelected
-        return { ...prevSelected, sectionId: targetSection.id }
-      });
-
-      return { ...prev, data: { ...prev.data, sections: updatedSections } };
-    });
+    setPage((prev) => ({
+      ...prev,
+      data: {
+        ...prev.data,
+        children: move(prev.data.children ?? []),
+      },
+    }));
   }
+
+  // --- Page actions ---
 
   function handleUpdatePage(patch) {
     setPage(prev => ({
       ...prev,
       data: {
-        ...prev.data,
+        ...(prev.data ?? {}),
         ...patch
-      }
-    }))
-  }
-
-  function handleUpdateSection(sectionId, patch) {
-    setPage(prev => ({
-      ...prev,
-      data: {
-        ...prev.data,
-        sections: (prev.data.sections ?? []).map(
-          section => section.id === sectionId
-            ? { ...section, ...patch }
-            : section
-        )
-      }
-    }))
-  }
-
-  function handleUpdateElement(sectionId, elementId, patch) {
-    setPage(prev => ({
-      ...prev,
-      data: {
-        ...prev.data,
-        sections: (prev.data.sections ?? []).map(
-          section => section.id === sectionId
-            ? {
-              ...section,
-              elements: (section.elements ?? []).map(element =>
-                element.id === elementId
-                  ? { ...element, ...patch }
-                  : element)
-            }
-            : section
-        )
       }
     }))
   }
@@ -333,19 +277,15 @@ export default function EditorContextProvider({ children, pageId }) {
       setPage,
       loading,
       error,
-      sections,
+      nodes,
       selected,
       handleSelect,
-      handleAddElement,
-      handleAddSection,
-      handleDeleteSection,
-      handleDeleteElement,
-      handleMoveSection,
-      handleMoveElement,
+      handleAddNode,
+      handleDeleteNode,
       handleUpdatePage,
-      handleUpdateSection,
-      handleUpdateElement,
-      handleSavePage
+      handleUpdateNode,
+      handleMoveNode,
+      handleSavePage,
     }}
     >
       {children}

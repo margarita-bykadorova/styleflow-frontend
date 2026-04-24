@@ -1,6 +1,6 @@
 import * as parse5 from "parse5";
-import { INLINE_IGNORE_TAGS } from "../editorConstants";
-import { isSupportedTag } from "./nodeHelpers";
+import { INLINE_IGNORE_TAGS } from "../../editorConstants";
+import { isSupportedTag } from "../nodeHelpers";
 
 // ---------- Cleaning helpers ----------
 
