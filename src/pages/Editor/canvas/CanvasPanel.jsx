@@ -1,22 +1,29 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
 import CanvasSection from "./CanvasSection"
+import CanvasElement from "./CanvasElement"
 import ShadowCanvas from "./ShadowCanvas"
 
 export default function CanvasPanel() {
-  const { page, sections } = React.useContext(EditorContext)
+  const { page, nodes } = React.useContext(EditorContext)
   const [showHighlight, setShowHighlight] = React.useState(true)
   const [previewMode, setPreviewMode] = React.useState("desktop")
 
-  const sectionEl = sections.map(section => {
-    return (
+  const nodeEl = nodes.map(node =>
+    node.type === "section" ? (
       <CanvasSection
-        key={section.id}
-        section={section}
+        key={node.id}
+        section={node}
+        showHighlight={showHighlight}
+      />
+    ) : (
+      <CanvasElement
+        key={node.id}
+        element={node}
         showHighlight={showHighlight}
       />
     )
-  })
+  )
 
   return (
     <section className="canvas">
@@ -55,7 +62,7 @@ export default function CanvasPanel() {
               className={`canvas-inner ${showHighlight ? "highlight-on" : ""}`}
               style={page?.data?.styles ?? {}}
             >
-              {sectionEl}
+              {nodeEl}
             </div>
           </ShadowCanvas>
         </div>

@@ -10,18 +10,18 @@ export default function StructureSection({ section }) {
   const {
     selected,
     handleSelect,
-    handleAddElement,
-    handleMoveSection,
-    handleDeleteSection
+    handleAddNode,
+    handleMoveNode,
+    handleDeleteNode
   } = React.useContext(EditorContext)
 
-  const elementEl = section.elements.map((element) => (
-    <StructureElement
-      key={element.id}
-      element={element}
-      sectionId={section.id}
-    />
-  ));
+  const childEl = (section.children ?? []).map(node =>
+    node.type === "section" ? (
+      <StructureSection key={node.id} section={node} />
+    ) : (
+      <StructureElement key={node.id} element={node} />
+    )
+  )
 
   const isSelected = selected?.type === "section" && selected?.id === section.id;
 
@@ -49,7 +49,7 @@ export default function StructureSection({ section }) {
             type="button"
             title="Move up"
             className="action-icon"
-            onClick={() => handleMoveSection(section.id, "up")}
+            onClick={() => handleMoveNode(section.id, "up")}
           >
             <ArrowUp size={15} strokeWidth={2.5} />
           </button>
@@ -57,7 +57,7 @@ export default function StructureSection({ section }) {
             type="button"
             title="Move down"
             className="action-icon"
-            onClick={() => handleMoveSection(section.id, "down")}
+            onClick={() => handleMoveNode(section.id, "down")}
           >
             <ArrowDown size={15} strokeWidth={2.5} />
           </button>
@@ -65,7 +65,7 @@ export default function StructureSection({ section }) {
             type="button"
             title="Delete section"
             className="action-icon"
-            onClick={() => handleDeleteSection(section.id)}
+            onClick={() => handleDeleteNode(section.id)}
           >
             <Trash2 size={15} strokeWidth={2} />
           </button>
@@ -73,7 +73,7 @@ export default function StructureSection({ section }) {
       )}
 
       <div className="structure-elements">
-        {elementEl}
+        {childEl}
       </div>
 
       <div className="structure-actions structure-actions--picker">
@@ -99,7 +99,7 @@ export default function StructureSection({ section }) {
                   type="button"
                   className="structure-menu-item"
                   onClick={() => {
-                    handleAddElement(section.id, tag)
+                    handleAddNode(section.id, "element", tag)
                     setShowPicker(false)
                   }}
                 >

@@ -57,6 +57,32 @@ export default function EditorContextProvider({ children, pageId }) {
 
   // --- Helpers ---
 
+  function findNodeById(nodes = [], nodeId) {
+    for (const node of nodes) {
+      if (node.id === nodeId) return node;
+
+      if (node.type === "section") {
+        const found = findNodeById(node.children ?? [], nodeId);
+        if (found) return found;
+      }
+    }
+
+    return null;
+  }
+
+  function findParentNode(nodes = [], nodeId, parent = null) {
+    for (const node of nodes) {
+      if (node.id === nodeId) return parent;
+
+      if (node.type === "section") {
+        const found = findParentNode(node.children ?? [], nodeId, node);
+        if (found) return found;
+      }
+    }
+
+    return null;
+  }
+
   function getNextClassName(nodes = [], prefix) {
     let max = 0;
 
@@ -279,6 +305,8 @@ export default function EditorContextProvider({ children, pageId }) {
       error,
       nodes,
       selected,
+      findNodeById,
+      findParentNode,
       handleSelect,
       handleAddNode,
       handleDeleteNode,

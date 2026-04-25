@@ -4,16 +4,22 @@ import * as Controls from "../controls"
 import PropGroup from "./PropGroup"
 
 export default function PropertiesElement() {
-  const { selected, sections, handleUpdateElement } = React.useContext(EditorContext)
-  const section = sections.find(section => section.id === selected?.sectionId)
-  const element = section?.elements.find(el => el.id === selected?.id)
-  const attrs = element.attrs || {}
-  const attrEntries = Object.entries(attrs)
-  const hasContent = !["img", "input"].includes((element.type || "").toLowerCase())
+  const { nodes, selected, handleUpdateNode, findNodeById, findParentNode } = React.useContext(EditorContext)
+
+  const element = findNodeById(nodes, selected?.id)
+  const parent = findParentNode(nodes, selected?.id)
   if (!element) return null
 
-  return (
+  const attrs = element.attrs || {}
+  const attrEntries = Object.entries(attrs)
+  const tag = (element.tag || "").toLowerCase()
+  const hasContent = !["img", "input"].includes(tag)
 
+  function handlePatch(patch) {
+    handleUpdateNode(element.id, patch)
+  }
+
+  return (
     <div className="properties-card">
       <h4>Element</h4>
 
@@ -21,13 +27,13 @@ export default function PropertiesElement() {
 
         <Controls.ClassNameControl
           className={element.className}
-          onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
+          onPatch={handlePatch}
         />
 
-        {element.type === "img" &&
+        {tag === "img" &&
           <Controls.ImageUploadControl
             attrs={attrs}
-            onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
+            onPatch={handlePatch}
           />
         }
 
@@ -38,7 +44,7 @@ export default function PropertiesElement() {
               type="text"
               value={value ?? ""}
               onChange={(e) => {
-                handleUpdateElement(section.id, element.id, {
+                handleUpdateNode(element.id, {
                   attrs: { ...attrs, [key]: e.target.value }
                 })
               }}
@@ -49,64 +55,52 @@ export default function PropertiesElement() {
         {hasContent &&
           <Controls.ContentControl
             content={element.content}
-            onPatch={(patch) => handleUpdateElement(section.id, element.id, patch)}
+            onPatch={handlePatch}
           />
         }
       </PropGroup>
 
-      {element.type !== "img" &&
+      {tag !== "img" &&
         <PropGroup nodeId={element.id} groupName="typography" title="Typography">
 
           <Controls.FontFamilyControl
             tw={element.tw}
             styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
+            onPatch={handlePatch}
           />
 
           <Controls.FontSizeControl
             tw={element.tw}
             styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
+            onPatch={handlePatch}
           />
 
           <Controls.FontWeightControl
             tw={element.tw}
             styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
+            onPatch={handlePatch}
           />
 
           <Controls.TextAlignControl
             tw={element.tw}
             styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
+            onPatch={handlePatch}
           />
 
           <Controls.TextColorControl
             tw={element.tw}
             styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
+            onPatch={handlePatch}
           />
         </PropGroup>
       }
 
-      {(section?.styles?.display === "flex") && (
+      {(parent?.styles?.display === "flex") && (
         <PropGroup nodeId={element.id} groupName="layout" title="Layout">
           <Controls.FlexControl
             tw={element.tw}
             styles={element.styles}
-            onPatch={(patch) =>
-              handleUpdateElement(section.id, element.id, patch)
-            }
+            onPatch={handlePatch}
           />
         </PropGroup>
       )}
@@ -116,43 +110,33 @@ export default function PropertiesElement() {
         <Controls.WidthControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.HeightControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
-        {element.type === "img" &&
+        {tag === "img" &&
           <>
             <Controls.AspectRatioControl
               tw={element.tw}
               styles={element.styles}
-              onPatch={(patch) =>
-                handleUpdateElement(section.id, element.id, patch)
-              }
+              onPatch={handlePatch}
             />
 
             <Controls.ObjectFitControl
               tw={element.tw}
               styles={element.styles}
-              onPatch={(patch) =>
-                handleUpdateElement(section.id, element.id, patch)
-              }
+              onPatch={handlePatch}
             />
 
             <Controls.ObjectPositionControl
               tw={element.tw}
               styles={element.styles}
-              onPatch={(patch) =>
-                handleUpdateElement(section.id, element.id, patch)
-              }
+              onPatch={handlePatch}
             />
           </>
         }
@@ -166,9 +150,7 @@ export default function PropertiesElement() {
           key={`${selected?.id}-padding`}
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.SpacingControl
@@ -176,9 +158,7 @@ export default function PropertiesElement() {
           key={`${selected?.id}-margin`}
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
       </PropGroup>
 
@@ -187,57 +167,43 @@ export default function PropertiesElement() {
         <Controls.BackgroundControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.OpacityControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BorderStyleControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BorderWidthControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BorderColorControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BorderRadiusControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BoxShadowControl
           tw={element.tw}
           styles={element.styles}
-          onPatch={(patch) =>
-            handleUpdateElement(section.id, element.id, patch)
-          }
+          onPatch={handlePatch}
         />
       </PropGroup>
 
