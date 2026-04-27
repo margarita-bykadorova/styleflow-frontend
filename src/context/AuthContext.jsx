@@ -8,12 +8,18 @@ export { AuthContext }
 export default function AuthContextProvider({ children }) {
   const refreshPromiseRef = React.useRef(null);
   const [token, setToken, removeToken] = useLocalStorage("token", "");
+  const tokenRef = React.useRef(token);
   const isLoggedIn = Boolean(token);
+
+  React.useEffect(() => {
+    tokenRef.current = token;
+  }, [token]);
 
   async function login(email, password) {
     const result = await loginRequest(email, password)
 
     if (!result.error && result.data?.accessToken) {
+      tokenRef.current = result.data.accessToken;
       setToken(result.data.accessToken);
     }
 
@@ -24,6 +30,7 @@ export default function AuthContextProvider({ children }) {
     const result = await signupRequest(email, password)
 
     if (!result.error && result.data?.accessToken) {
+      tokenRef.current = result.data.accessToken;
       setToken(result.data.accessToken);
     }
 
@@ -34,7 +41,8 @@ export default function AuthContextProvider({ children }) {
     const result = await logoutRequest()
 
     if (!result.error) {
-      removeToken()
+      tokenRef.current = "";
+      removeToken();
     }
 
     return result
@@ -42,39 +50,46 @@ export default function AuthContextProvider({ children }) {
 
   async function refresh() {
     if (refreshPromiseRef.current) {
-      return refreshPromiseRef.current;
+      return await refreshPromiseRef.current;
     }
 
     refreshPromiseRef.current = (async () => {
       const result = await refreshRequest();
 
       if (!result.error && result.data?.accessToken) {
+        tokenRef.current = result.data.accessToken;
         setToken(result.data.accessToken);
         return result.data.accessToken;
       }
 
+      tokenRef.current = "";
       removeToken();
       return null;
     })();
 
     try {
-      return refreshPromiseRef.current;
+      return await refreshPromiseRef.current;
     } finally {
       refreshPromiseRef.current = null;
     }
   }
 
   async function authRequest(requestFn) {
-    let result = await requestFn(token);
+    const tokenAtStart = tokenRef.current;
+    let result = await requestFn(tokenAtStart);
 
     if (result.error?.status === 401) {
+      if (tokenRef.current && tokenRef.current !== tokenAtStart) {
+        return requestFn(tokenRef.current);
+      }
+
       const newToken = await refresh();
 
       if (!newToken) {
         return result;
       }
 
-      result = await requestFn(newToken);
+      return requestFn(tokenRef.current);
     }
 
     return result;
