@@ -1,10 +1,21 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
 import { ChevronDown, ChevronRight, Trash2 } from "lucide-react"
+import { useSortable, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
 
 export default function StructureNode({ node, depth = 0 }) {
   const [isOpen, setIsOpen] = React.useState(true)
   const { selected, handleSelect, handleDeleteNode } = React.useContext(EditorContext)
+
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: node.id })
 
   const isSelected = selected?.id === node.id
   const hasChildren = node.type === "section" && (node.children?.length > 0)
@@ -12,6 +23,12 @@ export default function StructureNode({ node, depth = 0 }) {
   const nodeEl = (node.children ?? []).map(child => (
     <StructureNode key={child.id} node={child} depth={depth + 1} />
   ))
+
+  const style = {
+    "--depth": depth,
+    transform: CSS.Transform.toString(transform),
+    transition,
+  }
 
   function onSelect(e) {
     e.stopPropagation()
@@ -29,10 +46,16 @@ export default function StructureNode({ node, depth = 0 }) {
   }
 
   return (
-    <div className="structure-node" style={{ "--depth": depth }}>
+    <div
+      ref={setNodeRef}
+      className={`structure-node ${isDragging ? "is-dragging" : ""}`}
+      style={style}
+      {...attributes}
+    >
       <div
         className={`structure-row ${isSelected ? "is-selected" : ""}`}
         onClick={onSelect}
+        {...listeners}
       >
         {hasChildren ? (
           <button type="button" className="structure-chevron" onClick={onToggle}>
@@ -60,7 +83,12 @@ export default function StructureNode({ node, depth = 0 }) {
 
       {hasChildren && isOpen && (
         <div className="structure-children">
-          {nodeEl}
+          <SortableContext
+            items={(node.children ?? []).map(child => child.id)}
+            strategy={verticalListSortingStrategy}
+          >
+            {nodeEl}
+          </SortableContext>
         </div>
       )}
     </div>

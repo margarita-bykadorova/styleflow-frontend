@@ -74,7 +74,7 @@ export function createPage(name, token) {
   return request(PAGES_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, data: { version: 1, sections: [] } }),
+    body: JSON.stringify({ name, data: { version: 1, children: [] } }),
   }, token);
 }
 

@@ -133,6 +133,20 @@
   position: relative;
 }
 
+.structure-node.is-dragging {
+  opacity: 0.55;
+  z-index: 20;
+}
+
+.structure-node.is-dragging .structure-row {
+  background: rgba(255, 255, 255, 0.14);
+  cursor: grabbing;
+}
+
+.structure-node.is-dragging .structure-row:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
 .structure-row {
   --indent-size: 0.65rem;
 
@@ -147,11 +161,11 @@
   padding-left: calc(0.1rem + (var(--depth) * var(--indent-size)));
 
   border-radius: 0.35rem;
-  cursor: pointer;
+  cursor: grab;
 }
 
 .structure-row:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .structure-row.is-selected {
@@ -276,16 +290,18 @@
 .structure-backdrop {
   position: fixed;
   inset: 0;
-  background: transparent;
-  border: 0;
   padding: 0;
   z-index: 10;
 }
 
+.structure-backdrop,
+.structure-backdrop:hover,
 .structure-backdrop:focus,
 .structure-backdrop:focus-visible {
   outline: none;
   box-shadow: none;
+  background: transparent;
+  border: 0;
 }
 
 .structure-menu {

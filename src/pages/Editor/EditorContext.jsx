@@ -241,39 +241,36 @@ export default function EditorContextProvider({ children, pageId }) {
     }));
   }
 
-  function handleMoveNode(nodeId, direction) {
-    function move(nodes = []) {
-      const index = nodes.findIndex((node) => node.id === nodeId);
+  function handleReorderNode(activeId, overId) {
+    if (!activeId || !overId || activeId === overId) return;
 
-      if (index !== -1) {
-        const targetIndex = index + (direction === "up" ? -1 : 1);
+    function reorder(nodes = []) {
+      const activeIndex = nodes.findIndex(node => node.id === activeId);
+      const overIndex = nodes.findIndex(node => node.id === overId);
 
-        if (targetIndex < 0 || targetIndex >= nodes.length) {
-          return nodes;
-        }
-
+      if (activeIndex !== -1 && overIndex !== -1) {
         const updated = [...nodes];
-        const [movedNode] = updated.splice(index, 1);
-        updated.splice(targetIndex, 0, movedNode);
+        const [movedNode] = updated.splice(activeIndex, 1);
+        updated.splice(overIndex, 0, movedNode);
 
         return updated;
       }
 
-      return nodes.map((node) => {
+      return nodes.map(node => {
         if (node.type !== "section") return node;
 
         return {
           ...node,
-          children: move(node.children ?? []),
+          children: reorder(node.children ?? []),
         };
       });
     }
 
-    setPage((prev) => ({
+    setPage(prev => ({
       ...prev,
       data: {
         ...prev.data,
-        children: move(prev.data.children ?? []),
+        children: reorder(prev.data.children ?? []),
       },
     }));
   }
@@ -312,7 +309,7 @@ export default function EditorContextProvider({ children, pageId }) {
       handleDeleteNode,
       handleUpdatePage,
       handleUpdateNode,
-      handleMoveNode,
+      handleReorderNode,
       handleSavePage,
     }}
     >
