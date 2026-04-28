@@ -1,17 +1,18 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
-import { ELEMENT_TAGS } from "../editorConstants";
+import { SUPPORTED_ELEMENT_TAGS } from "../editorConstants";
 
-export default function CanvasElement({ element, sectionId, showHighlight }) {
+export default function CanvasElement({ element, showHighlight }) {
   const { selected, handleSelect } = React.useContext(EditorContext)
-  const type = (element.type || "").toLowerCase().trim();
-  const Tag = ELEMENT_TAGS.includes(type) ? type : "div";
+
+  const tag = (element.tag || "").toLowerCase().trim();
+  const Tag = SUPPORTED_ELEMENT_TAGS.includes(tag) ? tag : "div";
   const isSelected = showHighlight && selected?.type === "element" && selected?.id === element.id;
 
   const handleClick = (e) => {
     e.stopPropagation();
     if (Tag === "a") e.preventDefault();
-    handleSelect({ type: "element", id: element.id, sectionId });
+    handleSelect({ type: "element", id: element.id });
   };
 
   const sharedElementProps = {

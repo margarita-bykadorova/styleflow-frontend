@@ -4,9 +4,13 @@ import * as Controls from "../controls"
 import PropGroup from "./PropGroup"
 
 export default function PropertiesSection() {
-  const { page, selected, sections, handleUpdateSection } = React.useContext(EditorContext)
-  const section = sections.find(section => section.id === selected?.id)
+  const { page, nodes, selected, handleUpdateNode, findNodeById } = React.useContext(EditorContext)
+  const section = findNodeById(nodes, selected?.id)
   if (!section) return null
+
+  function handlePatch(patch) {
+    handleUpdateNode(section.id, patch)
+  }
 
   return (
     <div className="properties-card">
@@ -15,7 +19,7 @@ export default function PropertiesSection() {
       <PropGroup nodeId={section.id} groupName="general" title="General" defaultOpen={true}>
         <Controls.ClassNameControl
           className={section.className}
-          onPatch={(patch) => handleUpdateSection(section.id, patch)}
+          onPatch={handlePatch}
         />
       </PropGroup>
 
@@ -23,41 +27,31 @@ export default function PropertiesSection() {
         <Controls.FontFamilyControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.FontSizeControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.FontWeightControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.TextAlignControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.TextColorControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
       </PropGroup>
 
@@ -65,26 +59,20 @@ export default function PropertiesSection() {
         <Controls.LayoutControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.GapControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         {page?.data?.styles?.display === "flex" && (
           <Controls.FlexControl
             tw={section.tw}
             styles={section.styles}
-            onPatch={(patch) =>
-              handleUpdateSection(section.id, patch)
-            }
+            onPatch={handlePatch}
           />
         )}
       </PropGroup>
@@ -93,17 +81,13 @@ export default function PropertiesSection() {
         <Controls.WidthControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.HeightControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
       </PropGroup>
 
@@ -113,9 +97,7 @@ export default function PropertiesSection() {
           key={`${selected?.id}-padding`}
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.SpacingControl
@@ -123,9 +105,7 @@ export default function PropertiesSection() {
           key={`${selected?.id}-margin`}
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
       </PropGroup>
 
@@ -133,57 +113,43 @@ export default function PropertiesSection() {
         <Controls.BackgroundControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.OpacityControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BorderStyleControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BorderWidthControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BorderColorControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BorderRadiusControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
 
         <Controls.BoxShadowControl
           tw={section.tw}
           styles={section.styles}
-          onPatch={(patch) =>
-            handleUpdateSection(section.id, patch)
-          }
+          onPatch={handlePatch}
         />
       </PropGroup>
     </div>

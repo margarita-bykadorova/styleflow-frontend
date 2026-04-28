@@ -1,17 +1,32 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
-import StructureSection from "./StructureSection"
-import { MousePointer } from "lucide-react";
+import StructureNode from "./StructureNode"
+import StructureTagPicker from "./StructureTagPicker"
+import ImportHtmlModal from "../components/ImportHtmlModal"
+import { CREATABLE_ELEMENT_TAGS, CREATABLE_SECTION_TAGS } from "../editorConstants"
 
 export default function StructurePanel() {
-  const { sections, selected, handleSelect, handleAddSection } = React.useContext(EditorContext)
+  const [modalIsOpen, setModalIsOpen] = React.useState(false)
+  const { nodes, selected, handleSelect, handleAddNode } = React.useContext(EditorContext)
+
   const isPageSelected = selected?.type === "page"
 
-  const sectionEl = sections.map(section => {
-    return (
-      <StructureSection key={section.id} section={section} />
-    )
-  })
+  const nodeEl = nodes.map(node => (
+    <StructureNode key={node.id} node={node} depth={1} />
+  ))
+
+  function closeModal() {
+    setModalIsOpen(false)
+  }
+
+  function openModal() {
+    setModalIsOpen(true)
+  }
+
+  function handlePageSelect(e) {
+    e.stopPropagation()
+    handleSelect({ type: "page" })
+  }
 
   return (
     <section className="structure-panel">
@@ -20,30 +35,36 @@ export default function StructurePanel() {
       </div>
 
       <div className="panel-body">
-        <div className={`page-card ${isPageSelected ? "is-selected" : ""}`}>
-          <div className="page-title">
-            Page
-            {!isPageSelected && (
-              <button
-                type="button"
-                title="Select"
-                className="action-icon"
-                onClick={() => handleSelect({ type: "page" })}
-              >
-                <MousePointer size={14} strokeWidth={2} />
-              </button>
-            )}
-          </div>
+        <div
+          className={`structure-row ${isPageSelected ? "is-selected" : ""}`}
+          style={{ "--depth": 0 }}
+          onClick={handlePageSelect}
+        >
+          Page
+        </div>
 
-          <div className="page-sections">
-            {sectionEl.length === 0 ? <p>Add your first section</p> : sectionEl}
-          </div>
+        <div className="structure-tree">
+          {nodeEl.length === 0 ? <p>Add your first node or import HTML</p> : nodeEl}
+        </div>
 
-          <div className="structure-actions">
-            <button type="button" onClick={handleAddSection}>
-              Add Section
-            </button>
-          </div>
+        <div className="structure-actions">
+          <StructureTagPicker
+            label="Add Section"
+            tags={CREATABLE_SECTION_TAGS}
+            onSelect={(tag) => handleAddNode(null, "section", tag)}
+          />
+
+          <StructureTagPicker
+            label="Add Element"
+            tags={CREATABLE_ELEMENT_TAGS}
+            onSelect={(tag) => handleAddNode(null, "element", tag)}
+          />
+
+          <button className="structure-btn" type="button" onClick={openModal}>
+            Import HTML
+          </button>
+
+          <ImportHtmlModal isOpen={modalIsOpen} onClose={closeModal} />
         </div>
       </div>
     </section>
