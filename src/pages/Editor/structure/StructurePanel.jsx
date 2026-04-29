@@ -11,11 +11,20 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
+  DragOverlay
 } from "@dnd-kit/core"
 
 export default function StructurePanel() {
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
-  const { nodes, selected, handleSelect, handleAddNode, handleReorderNode } = React.useContext(EditorContext)
+  const [activeNode, setActiveNode] = React.useState(null)
+  const {
+    nodes,
+    selected,
+    handleSelect,
+    handleAddNode,
+    handleReorderNode,
+    findNodeById
+  } = React.useContext(EditorContext)
 
   const isPageSelected = selected?.type === "page"
 
@@ -31,8 +40,15 @@ export default function StructurePanel() {
     })
   )
 
+  function handleDragStart(event) {
+    const node = findNodeById(nodes, event.active.id)
+    setActiveNode(node)
+  }
+
   function handleDragEnd(event) {
     const { active, over } = event
+
+    setActiveNode(null)
 
     if (!over) return
     if (active.id === over.id) return
@@ -71,7 +87,9 @@ export default function StructurePanel() {
         <DndContext
           sensors={sensors}
           collisionDetection={closestCenter}
+          onDragStart={handleDragStart}
           onDragEnd={handleDragEnd}
+          onDragCancel={() => setActiveNode(null)}
         >
           <div className="structure-tree">
             {nodes.length === 0 ? (
@@ -85,6 +103,15 @@ export default function StructurePanel() {
               </SortableContext>
             )}
           </div>
+
+          <DragOverlay>
+            {activeNode ? (
+              <div className="structure-drag-overlay">
+                {activeNode.className || activeNode.tag}
+                <span className="structure-tag">({activeNode.tag})</span>
+              </div>
+            ) : null}
+          </DragOverlay>
         </DndContext>
 
         <div className="structure-actions">

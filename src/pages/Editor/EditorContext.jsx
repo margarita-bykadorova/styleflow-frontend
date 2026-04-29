@@ -24,16 +24,9 @@ export default function EditorContextProvider({ children, pageId }) {
 
     const result = await authRequest((token) => getPage(pageId, token));
 
-    if (result.error?.status === 404) {
-      setPage(null);
-      setError("not_found");
-      setLoading(false);
-      return;
-    }
-
     if (result.error) {
       setPage(null);
-      setError("failed");
+      setError(result.error.status === 404 ? "not_found" : "failed");
       setLoading(false);
       return;
     }
@@ -56,6 +49,16 @@ export default function EditorContextProvider({ children, pageId }) {
   }, [pageId, authRequest]);
 
   // --- Helpers ---
+
+  function updateChildren(prev, children) {
+    return {
+      ...prev,
+      data: {
+        ...prev.data,
+        children,
+      },
+    }
+  }
 
   function findNodeById(nodes = [], nodeId) {
     for (const node of nodes) {
@@ -115,6 +118,29 @@ export default function EditorContextProvider({ children, pageId }) {
     return {};
   }
 
+  function createNode(nodeType, tag) {
+    if (nodeType === "section") {
+      return {
+        id: nanoid(),
+        type: "section",
+        tag,
+        className: getNextClassName(nodes, "section-"),
+        styles: {},
+        children: [],
+      }
+    }
+
+    return {
+      id: nanoid(),
+      type: "element",
+      tag,
+      className: getNextClassName(nodes, "element-"),
+      content: "",
+      styles: {},
+      attrs: getDefaultAttrs(tag),
+    }
+  }
+
   function addChild(nodes = [], parentId, childNode) {
     return nodes.map((node) => {
       if (node.type === "section" && node.id === parentId) {
@@ -135,6 +161,71 @@ export default function EditorContextProvider({ children, pageId }) {
     });
   }
 
+  function removeNode(nodes = [], nodeId) {
+    return nodes
+      .filter(node => node.id !== nodeId)
+      .map(node => {
+        if (node.type !== "section") return node
+
+        return {
+          ...node,
+          children: removeNode(node.children ?? [], nodeId),
+        }
+      })
+  }
+
+  function updateNode(nodes = [], nodeId, patch) {
+    return nodes.map((node) => {
+      if (node.id === nodeId) return { ...node, ...patch }
+
+      if (node.type === "section") {
+        return {
+          ...node,
+          children: updateNode(node.children ?? [], nodeId, patch),
+        }
+      }
+
+      return node
+    })
+  }
+
+  function reorderSiblings(nodes = [], activeId, overId) {
+    const activeIndex = nodes.findIndex((node) => node.id === activeId)
+    const overIndex = nodes.findIndex((node) => node.id === overId)
+
+    if (activeIndex !== -1 && overIndex !== -1) {
+      const updated = [...nodes]
+      const [movedNode] = updated.splice(activeIndex, 1)
+      updated.splice(overIndex, 0, movedNode)
+
+      return { nodes: updated, changed: true }
+    }
+
+    let changed = false
+
+    const updated = nodes.map((node) => {
+      if (node.type !== "section") return node
+
+      const result = reorderSiblings(node.children ?? [], activeId, overId)
+      if (!result.changed) return node
+
+      changed = true
+
+      return { ...node, children: result.nodes }
+    })
+
+    return { nodes: updated, changed }
+  }
+
+  function isDescendant(node, targetId) {
+    return (node.children ?? []).some((child) => {
+      if (child.id === targetId) return true;
+      if (child.type !== "section") return false;
+
+      return isDescendant(child, targetId);
+    });
+  }
+
   // --- Node actions ---
 
   function handleSelect(selection) {
@@ -142,41 +233,18 @@ export default function EditorContextProvider({ children, pageId }) {
   }
 
   function handleAddNode(parentId = null, nodeType, tag) {
-    const newNode =
-      nodeType === "section"
-        ? {
-          id: nanoid(),
-          type: "section",
-          tag,
-          className: getNextClassName(nodes, "section-"),
-          styles: {},
-          children: [],
-        }
-        : {
-          id: nanoid(),
-          type: "element",
-          tag,
-          className: getNextClassName(nodes, "element-"),
-          content: "",
-          styles: {},
-          attrs: getDefaultAttrs(tag),
-        };
+    const newNode = createNode(nodeType, tag)
 
     setPage((prev) => {
-      const currentChildren = prev.data.children ?? [];
+      const currentChildren = prev.data.children ?? []
+      const nextChildren = parentId
+        ? addChild(currentChildren, parentId, newNode)
+        : [...currentChildren, newNode]
 
-      return {
-        ...prev,
-        data: {
-          ...prev.data,
-          children: parentId
-            ? addChild(currentChildren, parentId, newNode)
-            : [...currentChildren, newNode],
-        },
-      };
-    });
+      return updateChildren(prev, nextChildren)
+    })
 
-    setSelected({ type: nodeType, id: newNode.id });
+    setSelected({ type: nodeType, id: newNode.id })
   }
 
   function handleDeleteNode(nodeId) {
@@ -184,95 +252,53 @@ export default function EditorContextProvider({ children, pageId }) {
       selected?.type === "section"
         ? "Delete this section and all its content?"
         : "Delete this element?"
-    );
-    if (!confirmed) return;
+    )
+    if (!confirmed) return
 
-    function remove(nodes = []) {
-      return nodes
-        .filter((node) => node.id !== nodeId)
-        .map((node) => {
-          if (node.type !== "section") return node;
+    setPage((prev) => {
+      const nextChildren = removeNode(prev.data.children ?? [], nodeId)
 
-          return {
-            ...node,
-            children: remove(node.children ?? []),
-          };
-        });
-    }
+      return updateChildren(prev, nextChildren)
+    })
 
-    setPage((prev) => ({
-      ...prev,
-      data: {
-        ...prev.data,
-        children: remove(prev.data.children ?? []),
-      },
-    }));
-
-    setSelected(null);
+    setSelected(null)
   }
 
+
   function handleUpdateNode(nodeId, patch) {
-    function update(nodes = []) {
-      return nodes.map((node) => {
-        if (node.id === nodeId) {
-          return {
-            ...node,
-            ...patch,
-          };
-        }
+    setPage((prev) => {
+      const nextChildren = updateNode(prev.data.children ?? [], nodeId, patch)
 
-        if (node.type === "section") {
-          return {
-            ...node,
-            children: update(node.children ?? []),
-          };
-        }
-
-        return node;
-      });
-    }
-
-    setPage((prev) => ({
-      ...prev,
-      data: {
-        ...prev.data,
-        children: update(prev.data.children ?? []),
-      },
-    }));
+      return updateChildren(prev, nextChildren)
+    })
   }
 
   function handleReorderNode(activeId, overId) {
-    if (!activeId || !overId || activeId === overId) return;
+    if (!activeId || !overId || activeId === overId) return
 
-    function reorder(nodes = []) {
-      const activeIndex = nodes.findIndex(node => node.id === activeId);
-      const overIndex = nodes.findIndex(node => node.id === overId);
+    setPage((prev) => {
+      const rootNodes = prev.data.children ?? []
 
-      if (activeIndex !== -1 && overIndex !== -1) {
-        const updated = [...nodes];
-        const [movedNode] = updated.splice(activeIndex, 1);
-        updated.splice(overIndex, 0, movedNode);
+      // 1. Try reorder within same parent
+      const reorderResult = reorderSiblings(rootNodes, activeId, overId)
+      let nextChildren = rootNodes
 
-        return updated;
+      if (reorderResult.changed) {
+        nextChildren = reorderResult.nodes
+      } else {
+        // 2. Try move into another section
+        const dragged = findNodeById(rootNodes, activeId)
+        const target = findNodeById(rootNodes, overId)
+
+        if (!dragged || !target || target.type !== "section") return prev
+        if (isDescendant(dragged, target.id)) return prev
+
+        const withoutDragged = removeNode(rootNodes, activeId)
+        nextChildren = addChild(withoutDragged, target.id, dragged)
       }
 
-      return nodes.map(node => {
-        if (node.type !== "section") return node;
-
-        return {
-          ...node,
-          children: reorder(node.children ?? []),
-        };
-      });
-    }
-
-    setPage(prev => ({
-      ...prev,
-      data: {
-        ...prev.data,
-        children: reorder(prev.data.children ?? []),
-      },
-    }));
+      return updateChildren(prev, nextChildren)
+    })
   }
 
   // --- Page actions ---

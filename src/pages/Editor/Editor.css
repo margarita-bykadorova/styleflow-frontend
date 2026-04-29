@@ -131,6 +131,7 @@
 
 .structure-node {
   position: relative;
+  transition: transform 0.15s ease;
 }
 
 .structure-node.is-dragging {
@@ -145,6 +146,15 @@
 
 .structure-node.is-dragging .structure-row:hover {
   background: rgba(255, 255, 255, 0.14);
+}
+
+.structure-drag-overlay {
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.35rem;
+  background: #2f2f2f;
+  box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.35);
+  font-size: 0.9rem;
+  pointer-events: none;
 }
 
 .structure-row {
