@@ -17,6 +17,8 @@ import {
 export default function StructurePanel() {
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
   const [activeNode, setActiveNode] = React.useState(null)
+  const [overId, setOverId] = React.useState(null)
+  const [dropPosition, setDropPosition] = React.useState("before")
   const {
     nodes,
     selected,
@@ -29,7 +31,13 @@ export default function StructurePanel() {
   const isPageSelected = selected?.type === "page"
 
   const nodeEl = nodes.map(node => (
-    <StructureNode key={node.id} node={node} depth={1} />
+    <StructureNode
+      key={node.id}
+      node={node}
+      depth={1}
+      overId={overId}
+      dropPosition={dropPosition}
+    />
   ))
 
   const sensors = useSensors(
@@ -45,15 +53,34 @@ export default function StructurePanel() {
     setActiveNode(node)
   }
 
+  function handleDragOver(event) {
+    const { over, activatorEvent, delta } = event
+
+    setOverId(over?.id ?? null)
+
+    if (!over) return
+    if (!("clientY" in activatorEvent)) return
+
+    const rect = over.rect
+    const pointerY = activatorEvent.clientY + delta.y
+
+    if (!rect) return
+
+    const middle = rect.top + rect.height / 2
+    setDropPosition(pointerY > middle ? "after" : "before")
+  }
+
   function handleDragEnd(event) {
     const { active, over } = event
 
     setActiveNode(null)
+    setOverId(null)
+    setDropPosition("before")
 
     if (!over) return
     if (active.id === over.id) return
 
-    handleReorderNode(active.id, over.id)
+    handleReorderNode(active.id, over.id, dropPosition)
   }
 
   function closeModal() {
@@ -88,8 +115,13 @@ export default function StructurePanel() {
           sensors={sensors}
           collisionDetection={closestCenter}
           onDragStart={handleDragStart}
+          onDragOver={handleDragOver}
           onDragEnd={handleDragEnd}
-          onDragCancel={() => setActiveNode(null)}
+          onDragCancel={() => {
+            setActiveNode(null)
+            setOverId(null)
+            setDropPosition("before")
+          }}
         >
           <div className="structure-tree">
             {nodes.length === 0 ? (

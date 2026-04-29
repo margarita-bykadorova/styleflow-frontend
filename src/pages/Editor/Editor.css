@@ -139,13 +139,10 @@
   z-index: 20;
 }
 
-.structure-node.is-dragging .structure-row {
-  background: rgba(255, 255, 255, 0.14);
-  cursor: grabbing;
-}
-
+.structure-node.is-dragging .structure-row,
 .structure-node.is-dragging .structure-row:hover {
   background: rgba(255, 255, 255, 0.14);
+  cursor: grabbing;
 }
 
 .structure-drag-overlay {
@@ -160,6 +157,7 @@
 .structure-row {
   --indent-size: 0.65rem;
 
+  position: relative;
   min-height: 1.8rem;
   display: grid;
   grid-template-columns: 1rem minmax(0, 1fr) 1.6rem;
@@ -172,6 +170,7 @@
 
   border-radius: 0.35rem;
   cursor: grab;
+  transition: background 0.1s ease;
 }
 
 .structure-row:hover {
@@ -180,6 +179,29 @@
 
 .structure-row.is-selected {
   background: rgba(255, 255, 255, 0.1);
+}
+
+.structure-row.is-drop-before::before,
+.structure-row.is-drop-after::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 1px;
+}
+
+.structure-row.is-drop-before::before {
+  top: -1px;
+}
+
+.structure-row.is-drop-after::after {
+  bottom: -1px;
+}
+
+.structure-row.is-drop-inside {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 /* --- Chevron --- */

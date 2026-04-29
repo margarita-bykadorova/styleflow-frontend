@@ -4,7 +4,7 @@ import { ChevronDown, ChevronRight, Trash2 } from "lucide-react"
 import { useSortable, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 
-export default function StructureNode({ node, depth = 0 }) {
+export default function StructureNode({ node, depth = 0, overId, dropPosition }) {
   const [isOpen, setIsOpen] = React.useState(true)
   const { selected, handleSelect, handleDeleteNode } = React.useContext(EditorContext)
 
@@ -19,10 +19,26 @@ export default function StructureNode({ node, depth = 0 }) {
 
   const isSelected = selected?.id === node.id
   const hasChildren = node.type === "section" && (node.children?.length > 0)
+  const isOver = overId === node.id
+  const isEmptySection = node.type === "section" && (node.children ?? []).length === 0
 
   const nodeEl = (node.children ?? []).map(child => (
-    <StructureNode key={child.id} node={child} depth={depth + 1} />
+    <StructureNode
+      key={child.id}
+      node={child}
+      depth={depth + 1}
+      overId={overId}
+      dropPosition={dropPosition}
+    />
   ))
+
+  const rowClassName = [
+    "structure-row",
+    isSelected ? "is-selected" : "",
+    isOver && isEmptySection ? "is-drop-inside" : "",
+    isOver && !isEmptySection && dropPosition === "before" ? "is-drop-before" : "",
+    isOver && !isEmptySection && dropPosition === "after" ? "is-drop-after" : "",
+  ].filter(Boolean).join(" ")
 
   const style = {
     "--depth": depth,
@@ -52,11 +68,7 @@ export default function StructureNode({ node, depth = 0 }) {
       style={style}
       {...attributes}
     >
-      <div
-        className={`structure-row ${isSelected ? "is-selected" : ""}`}
-        onClick={onSelect}
-        {...listeners}
-      >
+      <div className={rowClassName} onClick={onSelect} {...listeners} >
         {hasChildren ? (
           <button type="button" className="structure-chevron" onClick={onToggle}>
             {isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />}

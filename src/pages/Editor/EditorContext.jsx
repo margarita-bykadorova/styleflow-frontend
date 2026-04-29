@@ -189,32 +189,66 @@ export default function EditorContextProvider({ children, pageId }) {
     })
   }
 
-  function reorderSiblings(nodes = [], activeId, overId) {
-    const activeIndex = nodes.findIndex((node) => node.id === activeId)
-    const overIndex = nodes.findIndex((node) => node.id === overId)
+  function flattenNodes(nodes = [], parentId = null, result = []) {
+    nodes.forEach((node, index) => {
+      result.push({ id: node.id, parentId, index, node })
 
-    if (activeIndex !== -1 && overIndex !== -1) {
-      const updated = [...nodes]
-      const [movedNode] = updated.splice(activeIndex, 1)
-      updated.splice(overIndex, 0, movedNode)
-
-      return { nodes: updated, changed: true }
-    }
-
-    let changed = false
-
-    const updated = nodes.map((node) => {
-      if (node.type !== "section") return node
-
-      const result = reorderSiblings(node.children ?? [], activeId, overId)
-      if (!result.changed) return node
-
-      changed = true
-
-      return { ...node, children: result.nodes }
+      if (node.type === "section") {
+        flattenNodes(node.children ?? [], node.id, result)
+      }
     })
 
-    return { nodes: updated, changed }
+    return result
+  }
+
+  function insertNodeAt(nodes = [], parentId, index, nodeToInsert) {
+    if (parentId === null) {
+      const updated = [...nodes]
+      updated.splice(index, 0, nodeToInsert)
+      return updated
+    }
+
+    return nodes.map(node => {
+      if (node.type === "section" && node.id === parentId) {
+        const children = [...(node.children ?? [])]
+        children.splice(index, 0, nodeToInsert)
+
+        return { ...node, children }
+      }
+
+      if (node.type === "section") {
+        return {
+          ...node,
+          children: insertNodeAt(node.children ?? [], parentId, index, nodeToInsert),
+        }
+      }
+
+      return node
+    })
+  }
+
+  function getDropTarget(rootNodes, overId, dropPosition) {
+    const target = findNodeById(rootNodes, overId)
+    if (!target) return null
+
+    if (target.type === "section" && (target.children ?? []).length === 0) {
+      return {
+        parentId: target.id,
+        index: 0,
+      }
+    }
+
+    const rows = flattenNodes(rootNodes)
+    const targetRow = rows.find(row => row.id === overId)
+
+    if (!targetRow) return null
+
+    return {
+      parentId: targetRow.parentId,
+      index: dropPosition === "after"
+        ? targetRow.index + 1
+        : targetRow.index,
+    }
   }
 
   function isDescendant(node, targetId) {
@@ -264,7 +298,6 @@ export default function EditorContextProvider({ children, pageId }) {
     setSelected(null)
   }
 
-
   function handleUpdateNode(nodeId, patch) {
     setPage((prev) => {
       const nextChildren = updateNode(prev.data.children ?? [], nodeId, patch)
@@ -273,29 +306,26 @@ export default function EditorContextProvider({ children, pageId }) {
     })
   }
 
-  function handleReorderNode(activeId, overId) {
+  function handleReorderNode(activeId, overId, dropPosition = "before") {
     if (!activeId || !overId || activeId === overId) return
 
     setPage((prev) => {
       const rootNodes = prev.data.children ?? []
 
-      // 1. Try reorder within same parent
-      const reorderResult = reorderSiblings(rootNodes, activeId, overId)
-      let nextChildren = rootNodes
+      const dragged = findNodeById(rootNodes, activeId)
+      const target = findNodeById(rootNodes, overId)
+      const dropTarget = getDropTarget(rootNodes, overId, dropPosition)
 
-      if (reorderResult.changed) {
-        nextChildren = reorderResult.nodes
-      } else {
-        // 2. Try move into another section
-        const dragged = findNodeById(rootNodes, activeId)
-        const target = findNodeById(rootNodes, overId)
+      if (!dragged || !target || !dropTarget) return prev
+      if (dragged.type === "section" && isDescendant(dragged, target.id)) return prev
 
-        if (!dragged || !target || target.type !== "section") return prev
-        if (isDescendant(dragged, target.id)) return prev
-
-        const withoutDragged = removeNode(rootNodes, activeId)
-        nextChildren = addChild(withoutDragged, target.id, dragged)
-      }
+      const withoutDragged = removeNode(rootNodes, activeId)
+      const nextChildren = insertNodeAt(
+        withoutDragged,
+        dropTarget.parentId,
+        dropTarget.index,
+        dragged
+      )
 
       return updateChildren(prev, nextChildren)
     })
