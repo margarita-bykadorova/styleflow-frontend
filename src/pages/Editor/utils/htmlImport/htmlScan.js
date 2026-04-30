@@ -5,7 +5,7 @@ import {
   INLINE_IGNORE_TAGS,
   PARENT_ONLY,
 } from "../../editorConstants";
-import { isAllowedChild, isAllowedParent } from "../nodeHelpers";
+import { isAllowedChild, isAllowedParent } from "../nodeRules";
 
 // ---------- Helpers ----------
 

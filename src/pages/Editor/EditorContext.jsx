@@ -1,7 +1,16 @@
 import React from "react"
 import { AuthContext } from "../../context/AuthContext"
 import { getPage, updatePage } from "../../api"
-import { nanoid } from "nanoid"
+import { insertNodeAt, getDropTarget, isDescendant } from "./utils/nodeDrag"
+import {
+  updatePageChildren,
+  findNodeById,
+  findParentNode,
+  createNode,
+  addChild,
+  removeNode,
+  updateNode,
+} from "./utils/nodeOperations"
 
 const EditorContext = React.createContext()
 export { EditorContext }
@@ -48,218 +57,6 @@ export default function EditorContextProvider({ children, pageId }) {
     loadPage(pageId);
   }, [pageId, authRequest]);
 
-  // --- Helpers ---
-
-  function updateChildren(prev, children) {
-    return {
-      ...prev,
-      data: {
-        ...prev.data,
-        children,
-      },
-    }
-  }
-
-  function findNodeById(nodes = [], nodeId) {
-    for (const node of nodes) {
-      if (node.id === nodeId) return node;
-
-      if (node.type === "section") {
-        const found = findNodeById(node.children ?? [], nodeId);
-        if (found) return found;
-      }
-    }
-
-    return null;
-  }
-
-  function findParentNode(nodes = [], nodeId, parent = null) {
-    for (const node of nodes) {
-      if (node.id === nodeId) return parent;
-
-      if (node.type === "section") {
-        const found = findParentNode(node.children ?? [], nodeId, node);
-        if (found) return found;
-      }
-    }
-
-    return null;
-  }
-
-  function getNextClassName(nodes = [], prefix) {
-    let max = 0;
-
-    function collect(list) {
-      list.forEach((node) => {
-        const name = node.className || "";
-
-        if (name.startsWith(prefix)) {
-          const num = Number(name.replace(prefix, ""));
-          if (!isNaN(num) && num > max) {
-            max = num;
-          }
-        }
-
-        if (node.children) {
-          collect(node.children);
-        }
-      });
-    }
-
-    collect(nodes);
-
-    return `${prefix}${max + 1}`;
-  }
-
-  function getDefaultAttrs(tag) {
-    if (tag === "a") return { href: "" };
-    if (tag === "img") return { src: "", alt: "" };
-    if (tag === "input") return { type: "text", placeholder: "" };
-    return {};
-  }
-
-  function createNode(nodeType, tag) {
-    if (nodeType === "section") {
-      return {
-        id: nanoid(),
-        type: "section",
-        tag,
-        className: getNextClassName(nodes, "section-"),
-        styles: {},
-        children: [],
-      }
-    }
-
-    return {
-      id: nanoid(),
-      type: "element",
-      tag,
-      className: getNextClassName(nodes, "element-"),
-      content: "",
-      styles: {},
-      attrs: getDefaultAttrs(tag),
-    }
-  }
-
-  function addChild(nodes = [], parentId, childNode) {
-    return nodes.map((node) => {
-      if (node.type === "section" && node.id === parentId) {
-        return {
-          ...node,
-          children: [...(node.children ?? []), childNode],
-        };
-      }
-
-      if (node.type === "section") {
-        return {
-          ...node,
-          children: addChild(node.children ?? [], parentId, childNode),
-        };
-      }
-
-      return node;
-    });
-  }
-
-  function removeNode(nodes = [], nodeId) {
-    return nodes
-      .filter(node => node.id !== nodeId)
-      .map(node => {
-        if (node.type !== "section") return node
-
-        return {
-          ...node,
-          children: removeNode(node.children ?? [], nodeId),
-        }
-      })
-  }
-
-  function updateNode(nodes = [], nodeId, patch) {
-    return nodes.map((node) => {
-      if (node.id === nodeId) return { ...node, ...patch }
-
-      if (node.type === "section") {
-        return {
-          ...node,
-          children: updateNode(node.children ?? [], nodeId, patch),
-        }
-      }
-
-      return node
-    })
-  }
-
-  function flattenNodes(nodes = [], parentId = null, result = []) {
-    nodes.forEach((node, index) => {
-      result.push({ id: node.id, parentId, index, node })
-
-      if (node.type === "section") {
-        flattenNodes(node.children ?? [], node.id, result)
-      }
-    })
-
-    return result
-  }
-
-  function insertNodeAt(nodes = [], parentId, index, nodeToInsert) {
-    if (parentId === null) {
-      const updated = [...nodes]
-      updated.splice(index, 0, nodeToInsert)
-      return updated
-    }
-
-    return nodes.map(node => {
-      if (node.type === "section" && node.id === parentId) {
-        const children = [...(node.children ?? [])]
-        children.splice(index, 0, nodeToInsert)
-
-        return { ...node, children }
-      }
-
-      if (node.type === "section") {
-        return {
-          ...node,
-          children: insertNodeAt(node.children ?? [], parentId, index, nodeToInsert),
-        }
-      }
-
-      return node
-    })
-  }
-
-  function getDropTarget(rootNodes, overId, dropPosition) {
-    const target = findNodeById(rootNodes, overId)
-    if (!target) return null
-
-    if (target.type === "section" && (target.children ?? []).length === 0) {
-      return {
-        parentId: target.id,
-        index: 0,
-      }
-    }
-
-    const rows = flattenNodes(rootNodes)
-    const targetRow = rows.find(row => row.id === overId)
-
-    if (!targetRow) return null
-
-    return {
-      parentId: targetRow.parentId,
-      index: dropPosition === "after"
-        ? targetRow.index + 1
-        : targetRow.index,
-    }
-  }
-
-  function isDescendant(node, targetId) {
-    return (node.children ?? []).some((child) => {
-      if (child.id === targetId) return true;
-      if (child.type !== "section") return false;
-
-      return isDescendant(child, targetId);
-    });
-  }
-
   // --- Node actions ---
 
   function handleSelect(selection) {
@@ -267,7 +64,7 @@ export default function EditorContextProvider({ children, pageId }) {
   }
 
   function handleAddNode(parentId = null, nodeType, tag) {
-    const newNode = createNode(nodeType, tag)
+    const newNode = createNode(nodes, nodeType, tag)
 
     setPage((prev) => {
       const currentChildren = prev.data.children ?? []
@@ -275,7 +72,7 @@ export default function EditorContextProvider({ children, pageId }) {
         ? addChild(currentChildren, parentId, newNode)
         : [...currentChildren, newNode]
 
-      return updateChildren(prev, nextChildren)
+      return updatePageChildren(prev, nextChildren)
     })
 
     setSelected({ type: nodeType, id: newNode.id })
@@ -292,7 +89,7 @@ export default function EditorContextProvider({ children, pageId }) {
     setPage((prev) => {
       const nextChildren = removeNode(prev.data.children ?? [], nodeId)
 
-      return updateChildren(prev, nextChildren)
+      return updatePageChildren(prev, nextChildren)
     })
 
     setSelected(null)
@@ -302,7 +99,7 @@ export default function EditorContextProvider({ children, pageId }) {
     setPage((prev) => {
       const nextChildren = updateNode(prev.data.children ?? [], nodeId, patch)
 
-      return updateChildren(prev, nextChildren)
+      return updatePageChildren(prev, nextChildren)
     })
   }
 
@@ -327,7 +124,7 @@ export default function EditorContextProvider({ children, pageId }) {
         dragged
       )
 
-      return updateChildren(prev, nextChildren)
+      return updatePageChildren(prev, nextChildren)
     })
   }
 
