@@ -1,53 +1,142 @@
-import "./HomePage.css"
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./HomePage.css";
+
+const TAB_LABELS = ["Build Structure", "Style Visually", "Export Code"];
 
 export default function Home() {
   const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState(1);
 
   return (
     <section className="home">
 
       {/* --- Hero --- */}
       <div className="home-hero">
-        <h1>Design pages visually. Export clean code.</h1>
+        <h1>
+          Design pages visually.<br />
+          <span className="home-hero-accent">Export clean code.</span>
+        </h1>
 
         <p className="home-subtext">
-          Build layouts, style them in real time, and export production-ready CSS and HTML for your projects.
+          Build layouts, style them in real time, and export
+          production-ready CSS and HTML for your projects.
         </p>
 
-        <button onClick={() => navigate("/login")}>
-          Get started
+        <div className="home-hero-tabs">
+          {TAB_LABELS.map((label, i) => (
+            <button
+              key={i}
+              className={"home-hero-tab" + (activeTab === i ? " active" : "")}
+              onClick={() => setActiveTab(i)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="home-preview">
+          <div className="home-preview-chrome">
+            <div className="home-preview-dots">
+              <span /><span /><span />
+            </div>
+            <span className="home-preview-chrome-title">
+              {TAB_LABELS[activeTab]}
+            </span>
+          </div>
+          <div className="home-preview-body" />
+        </div>
+      </div>
+
+      {/* --- Bento grid --- */}
+      <div className="home-bento">
+
+        <article className="home-bento-card home-bento-card--wide home-bento-card--split">
+          <div className="home-card-content">
+            <div className="home-card-header">
+              <span className="material-symbols-outlined home-card-icon">auto_fix_high</span>
+              <span className="home-card-label">Visual Styling</span>
+            </div>
+            <h3 className="home-card-title">Edit visually. See it instantly.</h3>
+            <p className="home-card-text">
+              Adjust styles with controls and see the canvas update in real time.
+            </p>
+          </div>
+
+          <div className="home-card-visual home-style-visual">
+            <div className="home-style-controls">
+              <div><span>Width</span><strong>72px</strong></div>
+              <div><span>Margin</span><strong>24px</strong></div>
+              <div><span>Radius</span><strong>6px</strong></div>
+              <div><span>Color</span><strong>#353534</strong></div>
+            </div>
+
+            <div className="home-style-preview">
+              <div className="home-style-preview-box" />
+            </div>
+          </div>
+        </article>
+
+        <article className="home-bento-card">
+          <div className="home-card-header">
+            <span className="material-symbols-outlined home-card-icon">code</span>
+            <span className="home-card-label">Production-ready Code</span>
+          </div>
+          <h3 className="home-card-title">Export clean code.</h3>
+          <p className="home-card-text">Export clean HTML and CSS you can integrate directly into your project.</p>
+        </article>
+
+        <article className="home-bento-card">
+          <div className="home-card-header">
+            <span className="material-symbols-outlined home-card-icon">upload_file</span>
+            <span className="home-card-label">Import HTML</span>
+          </div>
+          <h3 className="home-card-title">Bring your own markup.</h3>
+          <p className="home-card-text">Upload an HTML file and style it visually with full control.</p>
+        </article>
+
+        <article className="home-bento-card home-bento-card--wide home-output-layout">
+          <div className="home-card-content">
+            <div className="home-card-header">
+              <span className="material-symbols-outlined home-card-icon">tune</span>
+              <span className="home-card-label">Flexible Output</span>
+            </div>
+
+            <h3 className="home-card-title">CSS or Tailwind — your choice.</h3>
+            <p className="home-card-text">
+              Export utility-based markup or clean standalone CSS.
+            </p>
+          </div>
+
+          <div className="home-card-visual home-output-visual">
+            <div className="home-output-tabs">
+              <span className="home-output-tab active">CSS</span>
+              <span className="home-output-tab">Tailwind</span>
+            </div>
+
+            <div className="home-output-code">
+              <span>.card &#123;</span>
+              <span>&nbsp;&nbsp;padding: 24px;</span>
+              <span>&nbsp;&nbsp;border-radius: 6px;</span>
+              <span>&nbsp;&nbsp;background: #353534;</span>
+              <span>&#125;</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      {/* --- CTA --- */}
+      <section className="home-cta">
+        <h2>Start building today.</h2>
+        <button className="btn-primary home-cta-btn" onClick={() => navigate("/signup")}>
+          Get Started
         </button>
-      </div>
+      </section>
 
-      {/* --- Feature Cards --- */}
-      <div className="home-features">
-
-        <article className="home-feature-card">
-          <h3>Build structure</h3>
-          <div className="home-feature-preview">
-            Preview
-          </div>
-          <p>Create sections and elements visually.</p>
-        </article>
-
-        <article className="home-feature-card">
-          <h3>Style visually</h3>
-          <div className="home-feature-preview">
-            Preview
-          </div>
-          <p>Control spacing, layout, and typography in real time.</p>
-        </article>
-
-        <article className="home-feature-card">
-          <h3>Export clean code</h3>
-          <div className="home-feature-preview">
-            Preview
-          </div>
-          <p>Get production-ready CSS or HTML with Tailwind classes.</p>
-        </article>
-
-      </div>
+      {/* --- Footer --- */}
+      <footer className="home-footer">
+        <span className="home-footer-copy">© 2026 StyleFlow</span>
+      </footer>
 
     </section>
   );

@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
-export default function Header() {
+export default function Header({ variant = "default" }) {
   const navigate = useNavigate();
   const { isLoggedIn, logout } = React.useContext(AuthContext)
 
@@ -15,7 +15,7 @@ export default function Header() {
     <header className="app-header">
       <nav className="app-nav">
         <span className="logo" onClick={() => navigate("/")}>
-          Style<span>Flow</span>
+          <span className="logo-style">Style</span><span className="logo-flow">Flow</span>
         </span>
 
         <div className="nav-actions">
@@ -28,12 +28,19 @@ export default function Header() {
             </>
           ) : (
             <>
-              <button type="button" onClick={() => navigate("/login")}>
+              <button className="nav-link-button" onClick={() => navigate("/login")}>
                 Login
               </button>
-              <button type="button" onClick={() => navigate("/signup")}>
-                Sign up
-              </button>
+
+              {variant === "home" ? (
+                <button className="btn-primary nav-cta" onClick={() => navigate("/signup")} >
+                  Get Started
+                </button>
+              ) : (
+                <button className="nav-link-button" onClick={() => navigate("/signup")}>
+                  Sign up
+                </button>
+              )}
             </>
           )}
         </div>
