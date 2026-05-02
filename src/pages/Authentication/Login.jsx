@@ -80,7 +80,7 @@ export default function Login() {
 
           {error && <p className="auth-error">{error}</p>}
 
-          <button type="submit" disabled={isLoading}>
+          <button type="submit" className="btn-primary" disabled={isLoading}>
             {isLoading ? "Logging in..." : "Login"}
           </button>
 
