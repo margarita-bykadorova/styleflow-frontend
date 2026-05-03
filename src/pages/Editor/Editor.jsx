@@ -7,6 +7,7 @@ import PropertiesPanel from "./properties/PropertiesPanel";
 import EditorContextProvider, { EditorContext } from "./EditorContext";
 import NotFound from "../NotFound/NotFound";
 import useResizablePanels from "./hooks/useResizablePanels";
+import { captureThumbnail } from "./utils/captureThumbnail";
 
 export default function Editor() {
   const { id } = useParams();
@@ -23,6 +24,7 @@ function EditorContent() {
   const navigate = useNavigate();
   const [status, setStatus] = React.useState("idle");
   const { leftWidth, rightWidth, startResize } = useResizablePanels();
+  const shadowCanvasRef = React.useRef(null);
 
   if (loading) return <p>Loading page…</p>;
   if (error === "not_found") return <NotFound />;
@@ -32,7 +34,9 @@ function EditorContent() {
   async function handleSave() {
     setStatus("saving");
 
-    const ok = await handleSavePage();
+    const newThumbnail = await captureThumbnail(shadowCanvasRef);
+    const thumbnail = newThumbnail ?? page.thumbnail;
+    const ok = await handleSavePage(thumbnail);
 
     if (ok) {
       setStatus("saved");
@@ -80,7 +84,7 @@ function EditorContent() {
           aria-hidden="true"
         />
 
-        <CanvasPanel />
+        <CanvasPanel shadowCanvasRef={shadowCanvasRef} />
 
         <div
           className="resize-handle"

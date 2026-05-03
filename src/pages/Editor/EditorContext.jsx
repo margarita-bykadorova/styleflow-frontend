@@ -140,10 +140,12 @@ export default function EditorContextProvider({ children, pageId }) {
     }))
   }
 
-  async function handleSavePage() {
+  async function handleSavePage(thumbnail = page.thumbnail ?? null) {
     if (!page?.id) return false
 
-    const result = await authRequest((token) => updatePage(page.id, page, token));
+    const pageToSave = { ...page, thumbnail }
+    const result = await authRequest((token) => updatePage(page.id, pageToSave, token))
+
     return !result.error
   }
 

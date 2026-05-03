@@ -27,10 +27,14 @@ const SHADOW_STYLES = `
     outline: none;
   }
   `
-export default function ShadowCanvas({ children }) {
+const ShadowCanvas = React.forwardRef(function ShadowCanvas({ children }, ref) {
   const hostRef = React.useRef(null)
   const [shadowRoot, setShadowRoot] = React.useState(null)
   const editorContext = React.useContext(EditorContext)
+
+  React.useImperativeHandle(ref, () => ({
+    getShadowRoot: () => hostRef.current?.shadowRoot ?? null,
+  }))
 
   React.useEffect(() => {
     if (!hostRef.current || hostRef.current.shadowRoot) return
@@ -50,4 +54,6 @@ export default function ShadowCanvas({ children }) {
         )}
     </div>
   )
-}
+})
+
+export default ShadowCanvas

@@ -74,7 +74,11 @@ export function createPage(name, token) {
   return request(PAGES_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, data: { version: 1, children: [] } }),
+    body: JSON.stringify({
+      name,
+      data: { version: 1, children: [] },
+      thumbnail: null,
+    }),
   }, token);
 }
 
@@ -89,6 +93,7 @@ export function updatePage(id, page, token) {
     body: JSON.stringify({
       name: page.name,
       data: page.data,
+      thumbnail: page.thumbnail ?? null,
     }),
   }, token);
 }

@@ -4,7 +4,7 @@ import CanvasSection from "./CanvasSection"
 import CanvasElement from "./CanvasElement"
 import ShadowCanvas from "./ShadowCanvas"
 
-export default function CanvasPanel() {
+export default function CanvasPanel({ shadowCanvasRef }) {
   const { page, nodes } = React.useContext(EditorContext)
   const [showHighlight, setShowHighlight] = React.useState(true)
   const [previewMode, setPreviewMode] = React.useState("desktop")
@@ -57,7 +57,7 @@ export default function CanvasPanel() {
 
       <div className="panel-body canvas-viewport">
         <div className={`canvas-preview preview-${previewMode}`}>
-          <ShadowCanvas>
+          <ShadowCanvas ref={shadowCanvasRef}>
             <div
               className={`canvas-inner ${showHighlight ? "highlight-on" : ""}`}
               style={page?.data?.styles ?? {}}

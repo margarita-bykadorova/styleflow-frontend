@@ -57,6 +57,17 @@ function Dashboard() {
     return (
       <article key={page.id}>
         <h3>{page.name}</h3>
+
+        {page.thumbnail ? (
+          <img
+            className="page-thumbnail"
+            src={page.thumbnail}
+            alt={`${page.name} thumbnail`}
+          />
+        ) : (
+          <div className="page-thumbnail empty-thumbnail">No preview</div>
+        )}
+
         <button className='open-button' onClick={() => handleOpenButton(page.id)}>Open</button>
         <button className='delete-button' onClick={() => handleDeleteButton(page.id)}>Delete</button>
       </article>
