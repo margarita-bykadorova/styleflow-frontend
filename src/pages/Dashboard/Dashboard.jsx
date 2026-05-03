@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { AuthContext } from '../../context/AuthContext.jsx'
 import { getPages, createPage, deletePage } from "../../api.js"
 import CreatePageModal from "../../components/CreatePageModal.jsx"
+import { formatRelativeTime } from "../../utils/formatRelativeTime.js"
 
 function Dashboard() {
   const [pages, setPages] = React.useState([])
@@ -11,8 +12,17 @@ function Dashboard() {
   const [error, setError] = React.useState("")
   const [loadingPages, setLoadingPages] = React.useState(true);
   const [creatingPage, setCreatingPage] = React.useState(false);
+  const [now, setNow] = React.useState(Date.now());
   const navigate = useNavigate()
   const { authRequest } = React.useContext(AuthContext)
+
+  React.useEffect(() => {
+    const intervalId = setInterval(() => {
+      setNow(Date.now());
+    }, 60_000);
+
+    return () => clearInterval(intervalId);
+  }, []);
 
   async function loadPages() {
     setLoadingPages(true)
@@ -57,6 +67,9 @@ function Dashboard() {
     return (
       <article key={page.id}>
         <h3>{page.name}</h3>
+        <p className="page-meta">
+          Last edited {formatRelativeTime(page.updated_at, now)}
+        </p>
 
         {page.thumbnail ? (
           <img

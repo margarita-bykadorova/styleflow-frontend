@@ -46,6 +46,13 @@
   overflow-wrap: anywhere;
 }
 
+.page-meta {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  padding: 0 1rem;
+  margin-top: 0.25rem;
+}
+
 .open-button {
   position: absolute;
   left: 1.25rem;
