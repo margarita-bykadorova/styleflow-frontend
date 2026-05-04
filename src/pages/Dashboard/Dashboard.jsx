@@ -4,25 +4,26 @@ import { useNavigate } from 'react-router-dom'
 import { AuthContext } from '../../context/AuthContext.jsx'
 import { getPages, createPage, deletePage } from "../../api.js"
 import CreatePageModal from "../../components/CreatePageModal.jsx"
+import DashboardSidebar from "./DashboardSidebar.jsx"
 import { formatRelativeTime } from "../../utils/formatRelativeTime.js"
 
 function Dashboard() {
   const [pages, setPages] = React.useState([])
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
   const [error, setError] = React.useState("")
-  const [loadingPages, setLoadingPages] = React.useState(true);
-  const [creatingPage, setCreatingPage] = React.useState(false);
-  const [now, setNow] = React.useState(Date.now());
+  const [loadingPages, setLoadingPages] = React.useState(true)
+  const [creatingPage, setCreatingPage] = React.useState(false)
+  const [now, setNow] = React.useState(Date.now())
+  const [filters, setFilters] = React.useState({
+    searchQuery: "",
+    sortBy: "updated",
+    order: "desc",
+  })
+
   const navigate = useNavigate()
   const { authRequest } = React.useContext(AuthContext)
 
-  React.useEffect(() => {
-    const intervalId = setInterval(() => {
-      setNow(Date.now());
-    }, 60_000);
-
-    return () => clearInterval(intervalId);
-  }, []);
+  // --- Data loading ---
 
   async function loadPages() {
     setLoadingPages(true)
@@ -44,7 +45,17 @@ function Dashboard() {
     loadPages();
   }, []);
 
-  async function handleDeleteButton(id) {
+  React.useEffect(() => {
+    const intervalId = setInterval(() => {
+      setNow(Date.now());
+    }, 60_000);
+
+    return () => clearInterval(intervalId);
+  }, []);
+
+  // --- Page actions ---
+
+  async function handleDeletePage(id) {
     const confirmed = window.confirm("Are you sure you want to delete this page?")
     if (!confirmed) return;
 
@@ -59,33 +70,11 @@ function Dashboard() {
     await loadPages();
   }
 
-  function handleOpenButton(id) {
+  function handleOpenPage(id) {
     navigate(`/pages/${id}`)
   }
 
-  const pageElements = pages.map(page => {
-    return (
-      <article key={page.id}>
-        <h3>{page.name}</h3>
-        <p className="page-meta">
-          Last edited {formatRelativeTime(page.updated_at, now)}
-        </p>
-
-        {page.thumbnail ? (
-          <img
-            className="page-thumbnail"
-            src={page.thumbnail}
-            alt={`${page.name} thumbnail`}
-          />
-        ) : (
-          <div className="page-thumbnail empty-thumbnail">No preview</div>
-        )}
-
-        <button className='open-button' onClick={() => handleOpenButton(page.id)}>Open</button>
-        <button className='delete-button' onClick={() => handleDeleteButton(page.id)}>Delete</button>
-      </article>
-    )
-  })
+  // --- Modal actions ---
 
   function closeModal() {
     setError("")
@@ -116,33 +105,89 @@ function Dashboard() {
     }
   }
 
-  return (
-    <section className='dashboard'>
-      <h2>My Pages</h2>
-      {!modalIsOpen && error && <p className="dashboard-error">{error}</p>}
+  // --- Filtering and sorting ---
 
-      <CreatePageModal
-        isOpen={modalIsOpen}
-        onClose={closeModal}
-        onCreate={createNewPage}
-        error={error}
-        isLoading={creatingPage}
+  const visiblePages = [...pages]
+    .filter((page) => {
+      const query = filters.searchQuery.trim().toLowerCase()
+      if (!query) return true
+
+      return page.name.toLowerCase().includes(query)
+    })
+    .sort((a, b) => {
+      if (filters.sortBy === "name") {
+        return filters.order === "asc"
+          ? a.name.localeCompare(b.name)
+          : b.name.localeCompare(a.name)
+      }
+
+      const dateKey = filters.sortBy === "created" ? "created_at" : "updated_at"
+
+      return filters.order === "asc"
+        ? new Date(a[dateKey]) - new Date(b[dateKey])
+        : new Date(b[dateKey]) - new Date(a[dateKey])
+    })
+
+  // --- Render helpers ---
+
+  const pageElements = visiblePages.map(page => {
+    return (
+      <article key={page.id}>
+        <h3>{page.name}</h3>
+
+        <p className="page-meta">
+          Last edited {formatRelativeTime(page.updated_at, now)}
+        </p>
+
+        {page.thumbnail ? (
+          <img
+            className="page-thumbnail"
+            src={page.thumbnail}
+            alt={`${page.name} thumbnail`}
+          />
+        ) : (
+          <div className="page-thumbnail empty-thumbnail">No preview</div>
+        )}
+
+        <button className="open-button" onClick={() => handleOpenPage(page.id)}>Open</button>
+        <button className="delete-button" onClick={() => handleDeletePage(page.id)}>Delete</button>
+      </article>
+    )
+  })
+
+  return (
+    <section className="dashboard">
+      <DashboardSidebar
+        filters={filters}
+        onFiltersChange={setFilters}
+        onCreatePage={openModal}
       />
 
-      <div className="dashboard-container">
-        <article className="create-card" onClick={openModal}>
-          <h3>Create a new page</h3>
-        </article>
+      <main className="dashboard-main">
+        <h2>My Pages</h2>
 
-        {loadingPages ? (
-          <p>Loading pages...</p>
-        ) : pages.length === 0 ? (
-          <p>No pages yet. Create your first page.</p>
-        ) : (
-          pageElements
-        )}
-      </div>
+        {!modalIsOpen && error && <p className="dashboard-error">{error}</p>}
 
+        <CreatePageModal
+          isOpen={modalIsOpen}
+          onClose={closeModal}
+          onCreate={createNewPage}
+          error={error}
+          isLoading={creatingPage}
+        />
+
+        <div className="dashboard-container">
+          {loadingPages ? (
+            <p>Loading pages...</p>
+          ) : pages.length === 0 ? (
+            <p>No pages yet. Create your first page.</p>
+          ) : visiblePages.length === 0 ? (
+            <p>No pages match your search.</p>
+          ) : (
+            pageElements
+          )}
+        </div>
+      </main>
     </section>
   )
 }
