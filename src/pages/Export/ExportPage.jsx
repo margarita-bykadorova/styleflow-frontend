@@ -1,17 +1,18 @@
 import "./ExportPage.css";
 import React from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import { getPreview } from "../../api";
-import ExportPanel from "./ExportPanel";
+import ExportSidebar from "./ExportSidebar";
+import CodePreview from "./CodePreview";
 
 export default function ExportPage() {
-  const { authRequest } = React.useContext(AuthContext)
+  const { authRequest } = React.useContext(AuthContext);
   const { id } = useParams();
-  const navigate = useNavigate();
   const [preview, setPreview] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(null);
+  const [mode, setMode] = React.useState("css");
 
   React.useEffect(() => {
     setLoading(true);
@@ -35,22 +36,32 @@ export default function ExportPage() {
     loadPreview();
   }, [id, authRequest]);
 
+  const code = preview ? preview[mode] : "";
+
   return (
     <div className="export-page">
-      <div className="export-topbar">
-        <button
-          className="back-button"
-          onClick={() => navigate(`/pages/${id}`)}
-        >
-          ← Back to editing
-        </button>
+      {loading && <p className="export-state">Loading preview...</p>}
+      {error && <p className="export-state">Something went wrong. Please try again.</p>}
 
-        {preview && <h2>{preview.name}</h2>}
-      </div>
+      {preview && (
+        <>
+          <ExportSidebar
+            pageId={id}
+            mode={mode}
+            setMode={setMode}
+            code={code}
+          />
 
-      {loading && <p>Loading preview...</p>}
-      {error && <p>Something went wrong. Please try again.</p>}
-      {preview && <ExportPanel pageId={id} preview={preview} />}
+          <main className="export-main">
+            <div className="code-window">
+              <div className="code-window-header">
+                <span className="code-window-title">{preview.name}</span>
+              </div>
+              <CodePreview mode={mode} code={code} />
+            </div>
+          </main>
+        </>
+      )}
     </div>
   );
 }

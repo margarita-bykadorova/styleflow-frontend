@@ -47,11 +47,11 @@ export default function ExportActions({ pageId, mode, code }) {
 
   return (
     <div className="export-actions">
-      <button onClick={handleCopy} disabled={copied}>
+      <button className="btn-secondary" onClick={handleCopy} disabled={copied}>
         {copied ? "Copied!" : "Copy"}
       </button>
 
-      <button onClick={handleDownload} disabled={downloading}>
+      <button className="btn-primary" onClick={handleDownload} disabled={downloading}>
         {downloading ? "Downloading..." : "Download"}
       </button>
 

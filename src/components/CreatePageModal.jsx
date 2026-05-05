@@ -45,10 +45,10 @@ function CreatePageModal({ isOpen, onClose, onCreate, error, isLoading }) {
         />
 
         <div className="modal-actions">
-          <button type="submit" disabled={isLoading}>
+          <button type="submit" className="btn-primary" disabled={isLoading}>
             {isLoading ? "Creating..." : "Create"}
           </button>
-          <button type="button" onClick={handleCancel}>
+          <button type="button" className="btn-secondary" onClick={handleCancel}>
             Cancel
           </button>
         </div>

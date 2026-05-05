@@ -162,11 +162,11 @@ function ImportHtmlModal({ isOpen, onClose }) {
           {error && <p className="modal-error">{error}</p>}
 
           <div className="modal-actions">
-            <button type="button" disabled={isLoading} onClick={handlePaste}>
+            <button type="button" className="btn-primary" disabled={isLoading} onClick={handlePaste}>
               {isLoading ? "Opening..." : "Paste"}
             </button>
 
-            <button type="button" disabled={isLoading} onClick={() => fileInputRef.current?.click()}>
+            <button type="button" className="btn-primary" disabled={isLoading} onClick={() => fileInputRef.current?.click()}>
               {isLoading ? "Uploading..." : "Upload"}
             </button>
 
@@ -178,7 +178,7 @@ function ImportHtmlModal({ isOpen, onClose }) {
               onChange={handleFileChange}
             />
 
-            <button type="button" onClick={handleCancel}>
+            <button type="button" className="btn-secondary" onClick={handleCancel}>
               Cancel
             </button>
           </div>
@@ -252,27 +252,28 @@ function ImportHtmlModal({ isOpen, onClose }) {
           <div className="modal-actions">
             {!confirmImportMode && (
               <>
-                <button type="button" onClick={handleBack}>
+                <button type="button" className="btn-secondary" onClick={handleBack}>
                   Back
                 </button>
 
-                <button type="button" onClick={handleScan}>
+                <button type="button" className="btn-secondary" onClick={handleScan}>
                   Scan
                 </button>
 
-                <button type="button" onClick={handleCleanHtml}>
+                <button type="button" className="btn-secondary" onClick={handleCleanHtml}>
                   Clean HTML
                 </button>
 
                 <button
                   type="button"
+                  className="btn-primary"
                   disabled={!html.trim()}
                   onClick={() => setConfirmImportMode(true)}
                 >
                   Import
                 </button>
 
-                <button type="button" onClick={handleCancel}>
+                <button type="button" className="btn-secondary" onClick={handleCancel}>
                   Cancel
                 </button>
               </>
@@ -280,15 +281,15 @@ function ImportHtmlModal({ isOpen, onClose }) {
 
             {confirmImportMode && (
               <>
-                <button type="button" onClick={() => setConfirmImportMode(false)}>
+                <button type="button" className="btn-secondary" onClick={() => setConfirmImportMode(false)}>
                   Back
                 </button>
 
-                <button type="button" onClick={handleReplace}>
+                <button type="button" className="btn-primary" onClick={handleReplace}>
                   Replace page
                 </button>
 
-                <button type="button" onClick={handleAdd}>
+                <button type="button" className="btn-primary" onClick={handleAdd}>
                   Add to page
                 </button>
               </>
