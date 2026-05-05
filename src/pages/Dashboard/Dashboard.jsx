@@ -25,25 +25,25 @@ function Dashboard() {
 
   // --- Data loading ---
 
-  async function loadPages() {
+  const loadPages = React.useCallback(async () => {
     setLoadingPages(true)
 
-    const result = await authRequest((token) => getPages(token));
+    const result = await authRequest((token) => getPages(token))
 
     if (result.error) {
-      setError(result.error.message || "Failed to load pages.");
-      setLoadingPages(false);
-      return;
+      setError(result.error.message || "Failed to load pages.")
+      setLoadingPages(false)
+      return
     }
 
-    setError("");
-    setPages(result.data ?? []);
-    setLoadingPages(false);
-  }
+    setError("")
+    setPages(result.data ?? [])
+    setLoadingPages(false)
+  }, [authRequest])
 
   React.useEffect(() => {
-    loadPages();
-  }, []);
+    loadPages()
+  }, [loadPages])
 
   React.useEffect(() => {
     const intervalId = setInterval(() => {

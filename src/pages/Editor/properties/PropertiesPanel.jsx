@@ -5,7 +5,7 @@ import PropertiesSection from "./PropertiesSection"
 import PropertiesElement from "./PropertiesElement"
 import PropertiesPage from "./PropertiesPage"
 
-export default function PropertiesPanel() {
+export default function PropertiesPanel({ onSave, onExport, saveStatus }) {
   const { selected } = React.useContext(EditorContext)
 
   return (
@@ -19,6 +19,17 @@ export default function PropertiesPanel() {
           {selected?.type === "page" && <PropertiesPage />}
           {selected?.type === "section" && <PropertiesSection />}
           {selected?.type === "element" && <PropertiesElement />}
+        </div>
+        <div className="properties-footer">
+          <button className="properties-footer-btn" onClick={onSave} disabled={saveStatus === "saving"}>
+            {saveStatus === "idle" && "Save page"}
+            {saveStatus === "saving" && "Saving…"}
+            {saveStatus === "saved" && "Saved ✓"}
+            {saveStatus === "error" && "Failed"}
+          </button>
+          <button className="btn-primary properties-footer-btn" onClick={onExport}>
+            Export code
+          </button>
         </div>
       </section>
     </PropertiesUIProvider>

@@ -28,21 +28,7 @@ export default function CanvasPanel({ shadowCanvasRef }) {
   return (
     <section className="canvas">
       <div className="panel-title-row">
-
-        <div className="preview-control">
-          <span>Viewport</span>
-          <select
-            className="preview-select"
-            value={previewMode}
-            onChange={(e) => setPreviewMode(e.target.value)}
-          >
-            <option value="desktop">Desktop</option>
-            <option value="tablet">Tablet</option>
-            <option value="mobile">Mobile</option>
-          </select>
-        </div>
-
-        <h3 className="panel-title">Page view</h3>
+        <h3 className="panel-title">{page.name}</h3>
 
         <button
           type="button"
@@ -50,8 +36,9 @@ export default function CanvasPanel({ shadowCanvasRef }) {
           onClick={() => setShowHighlight(v => !v)}
           title={showHighlight ? "Hide highlight" : "Show highlight"}
         >
-          <span className="canvas-toggle-icon">{showHighlight ? "✅" : "🚫"}</span>
-          <span className="canvas-toggle-text">Highlight</span>
+          <div className={`canvas-toggle-track${showHighlight ? " is-on" : ""}`}>
+            <div className="canvas-toggle-thumb" />
+          </div>
         </button>
       </div>
 
@@ -66,6 +53,33 @@ export default function CanvasPanel({ shadowCanvasRef }) {
             </div>
           </ShadowCanvas>
         </div>
+      </div>
+
+      <div className="viewport-controls">
+        <button
+          type="button"
+          className={`viewport-btn${previewMode === "desktop" ? " active" : ""}`}
+          onClick={() => setPreviewMode("desktop")}
+          title="Desktop"
+        >
+          <span className="material-symbols-outlined">desktop_windows</span>
+        </button>
+        <button
+          type="button"
+          className={`viewport-btn${previewMode === "tablet" ? " active" : ""}`}
+          onClick={() => setPreviewMode("tablet")}
+          title="Tablet"
+        >
+          <span className="material-symbols-outlined">tablet_mac</span>
+        </button>
+        <button
+          type="button"
+          className={`viewport-btn${previewMode === "mobile" ? " active" : ""}`}
+          onClick={() => setPreviewMode("mobile")}
+          title="Mobile"
+        >
+          <span className="material-symbols-outlined">phone_iphone</span>
+        </button>
       </div>
     </section>
   );

@@ -55,23 +55,6 @@ function EditorContent() {
 
   return (
     <div className="editor-page">
-      <div className="editor-topbar">
-        <h2>{page.name}</h2>
-
-        <div className="editor-actions">
-          <button onClick={handleSave} disabled={status === "saving"}>
-            {status === "idle" && "Save page"}
-            {status === "saving" && "Saving…"}
-            {status === "saved" && "Saved ✓"}
-            {status === "error" && "Failed"}
-          </button>
-
-          <button onClick={handleExport}>
-            Export code
-          </button>
-        </div>
-      </div>
-
       <div
         className="editor-screen"
         style={{ gridTemplateColumns: `${leftWidth}px 0.25rem 1fr 0.25rem ${rightWidth}px` }}
@@ -92,7 +75,11 @@ function EditorContent() {
           aria-hidden="true"
         />
 
-        <PropertiesPanel />
+        <PropertiesPanel
+          onSave={handleSave}
+          onExport={handleExport}
+          saveStatus={status}
+        />
       </div>
     </div>
   );

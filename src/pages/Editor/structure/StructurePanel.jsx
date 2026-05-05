@@ -145,26 +145,28 @@ export default function StructurePanel() {
             ) : null}
           </DragOverlay>
         </DndContext>
+      </div>
 
-        <div className="structure-actions">
+      <div className="structure-actions">
+        <div className="structure-actions-row">
           <StructureTagPicker
-            label="Add Section"
+            label="+ section"
             tags={CREATABLE_SECTION_TAGS}
             onSelect={(tag) => handleAddNode(null, "section", tag)}
           />
 
           <StructureTagPicker
-            label="Add Element"
+            label="+ element"
             tags={CREATABLE_ELEMENT_TAGS}
             onSelect={(tag) => handleAddNode(null, "element", tag)}
           />
-
-          <button className="structure-btn" type="button" onClick={openModal}>
-            Import HTML
-          </button>
-
-          <ImportHtmlModal isOpen={modalIsOpen} onClose={closeModal} />
         </div>
+
+        <button className="structure-btn structure-btn-import" type="button" onClick={openModal}>
+          Import HTML
+        </button>
+
+        <ImportHtmlModal isOpen={modalIsOpen} onClose={closeModal} />
       </div>
     </section>
   )
