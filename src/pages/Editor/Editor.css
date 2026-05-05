@@ -108,12 +108,6 @@
   height: 100%;
 }
 
-.page-card {
-  width: 100%;
-  padding: 0.5rem;
-  text-align: left;
-}
-
 .structure-tree {
   display: flex;
   flex-direction: column;

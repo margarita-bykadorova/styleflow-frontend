@@ -132,25 +132,35 @@ function Dashboard() {
 
   const pageElements = visiblePages.map(page => {
     return (
-      <article key={page.id}>
-        <h3>{page.name}</h3>
+      <article key={page.id} className="page-card">
 
-        <p className="page-meta">
-          Last edited {formatRelativeTime(page.updated_at, now)}
-        </p>
+        <div className="page-card-preview">
+          {page.thumbnail ? (
+            <img
+              className="page-thumbnail"
+              src={page.thumbnail}
+              alt={`${page.name} thumbnail`}
+            />
+          ) : (
+            <div className="page-thumbnail empty-thumbnail">No preview</div>
+          )}
+        </div>
 
-        {page.thumbnail ? (
-          <img
-            className="page-thumbnail"
-            src={page.thumbnail}
-            alt={`${page.name} thumbnail`}
-          />
-        ) : (
-          <div className="page-thumbnail empty-thumbnail">No preview</div>
-        )}
+        <div className="page-card-body">
+          <div className="page-card-info">
+            <h3>{page.name}</h3>
+            <p className="page-meta">
+              Last edited {formatRelativeTime(page.updated_at, now)}
+            </p>
+          </div>
+          <div className="page-card-actions">
+            <button className="btn-primary open-button" onClick={() => handleOpenPage(page.id)}>Open</button>
+            <button className="delete-button icon-btn" onClick={() => handleDeletePage(page.id)} title="Delete page">
+              <span className="material-symbols-outlined">delete</span>
+            </button>
+          </div>
+        </div>
 
-        <button className="open-button" onClick={() => handleOpenPage(page.id)}>Open</button>
-        <button className="delete-button" onClick={() => handleDeletePage(page.id)}>Delete</button>
       </article>
     )
   })
@@ -164,8 +174,6 @@ function Dashboard() {
       />
 
       <main className="dashboard-main">
-        <h2>My Pages</h2>
-
         {!modalIsOpen && error && <p className="dashboard-error">{error}</p>}
 
         <CreatePageModal
@@ -176,13 +184,13 @@ function Dashboard() {
           isLoading={creatingPage}
         />
 
-        <div className="dashboard-container">
+        <div className="page-grid">
           {loadingPages ? (
-            <p>Loading pages...</p>
+            <p className="dashboard-state">Loading pages...</p>
           ) : pages.length === 0 ? (
-            <p>No pages yet. Create your first page.</p>
+            <p className="dashboard-state">No pages yet. Create your first page.</p>
           ) : visiblePages.length === 0 ? (
-            <p>No pages match your search.</p>
+            <p className="dashboard-state">No pages match your search.</p>
           ) : (
             pageElements
           )}

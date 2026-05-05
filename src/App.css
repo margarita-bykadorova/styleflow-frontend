@@ -49,6 +49,28 @@
   font-size: 0.85rem;
 }
 
+.icon-btn {
+  background: transparent;
+  border: none;
+  padding: 0.35rem;
+  color: rgba(229, 226, 225, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.icon-btn:hover {
+  color: #e5e2e1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.app-header .icon-btn .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
 /* =========================
    Modal
 ========================= */

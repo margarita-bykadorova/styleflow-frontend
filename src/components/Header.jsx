@@ -1,9 +1,10 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
 export default function Header({ variant = "default" }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { isLoggedIn, logout } = React.useContext(AuthContext)
 
   async function handleLogout() {
@@ -21,9 +22,9 @@ export default function Header({ variant = "default" }) {
         <div className="nav-actions">
           {isLoggedIn ? (
             <>
-              <Link to="/pages">My Pages</Link>
-              <button type="button" onClick={handleLogout}>
-                Logout
+              {location.pathname !== '/pages' && <Link to="/pages">My Pages</Link>}
+              <button type="button" className="icon-btn" onClick={handleLogout} title="Logout">
+                <span className="material-symbols-outlined">logout</span>
               </button>
             </>
           ) : (
