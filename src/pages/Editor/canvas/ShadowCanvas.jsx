@@ -3,12 +3,15 @@ import { createPortal } from "react-dom"
 import { EditorContext } from "../EditorContext"
 
 const SHADOW_STYLES = `
-  .canvas-inner {                       
+  .canvas-inner {
     background: #ffffff;
     color: #000000;
     text-align: left;
     box-sizing: border-box;
     padding: 1rem;
+  }
+  .canvas-inner.is-empty {
+    background: transparent;
   }
   .canvas-element {
     white-space: pre-wrap;

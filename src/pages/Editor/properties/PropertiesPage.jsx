@@ -9,7 +9,6 @@ export default function PropertiesPage() {
 
   return (
     <div className="properties-card">
-      <h4>Page</h4>
 
       <PropGroup nodeId={page.id} groupName="typography" title="Typography">
 

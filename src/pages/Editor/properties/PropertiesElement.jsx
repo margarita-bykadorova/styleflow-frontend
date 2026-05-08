@@ -21,7 +21,6 @@ export default function PropertiesElement() {
 
   return (
     <div className="properties-card">
-      <h4>Element</h4>
 
       <PropGroup nodeId={element.id} groupName="general" title="General" defaultOpen={true}>
 

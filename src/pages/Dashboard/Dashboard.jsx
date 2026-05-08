@@ -155,7 +155,7 @@ function Dashboard() {
           </div>
           <div className="page-card-actions">
             <button className="btn-primary open-button" onClick={() => handleOpenPage(page.id)}>Open</button>
-            <button className="delete-button icon-btn" onClick={() => handleDeletePage(page.id)} title="Delete page">
+            <button className="btn-delete icon-btn delete-button" onClick={() => handleDeletePage(page.id)} title="Delete page">
               <span className="material-symbols-outlined">delete</span>
             </button>
           </div>

@@ -22,7 +22,7 @@ export default function Header({ variant = "default" }) {
         <div className="nav-actions">
           {isLoggedIn ? (
             <>
-              {location.pathname !== '/pages' && <Link to="/pages">My Pages</Link>}
+              {location.pathname !== '/pages' && <Link to="/pages" className="nav-link-button">My Pages</Link>}
               <button type="button" className="icon-btn" onClick={handleLogout} title="Logout">
                 <span className="material-symbols-outlined">logout</span>
               </button>

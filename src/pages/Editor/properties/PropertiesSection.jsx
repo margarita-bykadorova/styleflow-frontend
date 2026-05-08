@@ -14,7 +14,6 @@ export default function PropertiesSection() {
 
   return (
     <div className="properties-card">
-      <h4>Section</h4>
 
       <PropGroup nodeId={section.id} groupName="general" title="General" defaultOpen={true}>
         <Controls.ClassNameControl

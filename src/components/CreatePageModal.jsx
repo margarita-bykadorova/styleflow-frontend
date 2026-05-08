@@ -35,20 +35,22 @@ function CreatePageModal({ isOpen, onClose, onCreate, error, isLoading }) {
       {error && <p className="modal-error">{error}</p>}
 
       <form className="modal-form" onSubmit={handleSubmit}>
-        <label htmlFor="page-name">Page name: </label>
-        <input
-          id="page-name"
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Home Page"
-        />
+        <div className="modal-field">
+          <label htmlFor="page-name">Page title</label>
+          <input
+            id="page-name"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="e.g. Landing Page"
+          />
+        </div>
 
         <div className="modal-actions">
           <button type="submit" className="btn-primary" disabled={isLoading}>
             {isLoading ? "Creating..." : "Create"}
           </button>
-          <button type="button" className="btn-secondary" onClick={handleCancel}>
+          <button type="button" className="btn-neutral" onClick={handleCancel}>
             Cancel
           </button>
         </div>

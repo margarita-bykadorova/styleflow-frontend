@@ -12,13 +12,13 @@ export default function PropGroup({
   const open = isGroupOpen(nodeId, groupName, defaultOpen)
 
   return (
-    <div className="prop-group">
+    <div className={`prop-group${open ? " open" : ""}`}>
       <h5 onClick={() => toggleGroup(nodeId, groupName, defaultOpen)}>
         <span className={`prop-chevron ${open ? "open" : ""}`}>▶</span>
         {title}
       </h5>
 
-      {open && children}
+      {open && <div className="prop-group-content">{children}</div>}
     </div>
   )
 }

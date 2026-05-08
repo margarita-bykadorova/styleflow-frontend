@@ -34,7 +34,7 @@ export default function CanvasPanel({ shadowCanvasRef }) {
           type="button"
           className="canvas-toggle"
           onClick={() => setShowHighlight(v => !v)}
-          title={showHighlight ? "Hide highlight" : "Show highlight"}
+          title={showHighlight ? "Hide selected node highlight" : "Highlight selected node"}
         >
           <div className={`canvas-toggle-track${showHighlight ? " is-on" : ""}`}>
             <div className="canvas-toggle-thumb" />
@@ -43,11 +43,11 @@ export default function CanvasPanel({ shadowCanvasRef }) {
       </div>
 
       <div className="panel-body canvas-viewport">
-        <div className={`canvas-preview preview-${previewMode}`}>
+        <div className={`canvas-preview preview-${previewMode}${nodes.length === 0 ? " is-empty" : ""}`}>
           <ShadowCanvas ref={shadowCanvasRef}>
             <div
-              className={`canvas-inner ${showHighlight ? "highlight-on" : ""}`}
-              style={page?.data?.styles ?? {}}
+              className={`canvas-inner ${showHighlight ? "highlight-on" : ""}${nodes.length === 0 ? " is-empty" : ""}`}
+              style={nodes.length === 0 ? { background: "transparent" } : (page?.data?.styles ?? {})}
             >
               {nodeEl}
             </div>

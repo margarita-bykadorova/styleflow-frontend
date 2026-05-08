@@ -1,6 +1,5 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
-import { ChevronDown, ChevronRight, Trash2 } from "lucide-react"
 import { useSortable, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 
@@ -71,7 +70,7 @@ export default function StructureNode({ node, depth = 0, overId, dropPosition })
       <div className={rowClassName} onClick={onSelect} {...listeners} >
         {hasChildren ? (
           <button type="button" className="structure-chevron" onClick={onToggle}>
-            {isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
+            <span className="material-symbols-outlined">{isOpen ? "expand_more" : "chevron_right"}</span>
           </button>
         ) : (
           <span className="structure-chevron-placeholder" />
@@ -85,11 +84,11 @@ export default function StructureNode({ node, depth = 0, overId, dropPosition })
         </span>
 
         <button
-          className="action-icon structure-delete"
+          className="btn-delete structure-delete"
           title="Delete"
           onClick={onDelete}
         >
-          <Trash2 size={14} />
+          <span className="material-symbols-outlined">delete</span>
         </button>
       </div>
 

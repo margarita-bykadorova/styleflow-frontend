@@ -20,7 +20,7 @@
   flex-direction: column;
   gap: 1.5rem;
 
-  background: #222121;
+  background: #201f1f;
   border-radius: 0.375rem;
 }
 
@@ -59,7 +59,7 @@
 /* Labels */
 .auth-form label {
   font-size: 0.82rem;
-  color: #c7c4d7;
+  color: rgba(199, 196, 215, 0.7);
   text-align: left;
 }
 
@@ -67,18 +67,7 @@
 .auth-form input {
   width: 100%;
   padding: 0.75rem 0.6rem;
-
-  border-radius: 0.25rem;
-  border: 1px solid rgba(70, 69, 84, 0.2);
-
-  background: #121212;
   color: #e5e2e1;
-}
-
-.auth-form input:focus {
-  border-color: #c0c1ff;
-  outline: none;
-  box-shadow: none;
 }
 
 /* Submit button — styled via btn-primary globally */

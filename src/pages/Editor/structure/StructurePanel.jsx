@@ -1,7 +1,6 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
 import StructureNode from "./StructureNode"
-import StructureTagPicker from "./StructureTagPicker"
 import ImportHtmlModal from "../components/ImportHtmlModal"
 import { CREATABLE_ELEMENT_TAGS, CREATABLE_SECTION_TAGS } from "../editorConstants"
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
@@ -16,6 +15,7 @@ import {
 
 export default function StructurePanel() {
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
+  const [openPicker, setOpenPicker] = React.useState(null)
   const [activeNode, setActiveNode] = React.useState(null)
   const [overId, setOverId] = React.useState(null)
   const [dropPosition, setDropPosition] = React.useState("before")
@@ -96,10 +96,20 @@ export default function StructurePanel() {
     handleSelect({ type: "page" })
   }
 
+  function togglePicker(type) {
+    setOpenPicker(prev => prev === type ? null : type)
+  }
+
+  function handlePickerSelect(type, tag) {
+    handleAddNode(null, type, tag)
+    setOpenPicker(null)
+  }
+
   return (
     <section className="structure-panel">
       <div className="panel-title-row">
-        <h3 className="panel-title">Page structure</h3>
+        <h3 className="panel-title">Structure</h3>
+        <p className="panel-subtitle">page tree</p>
       </div>
 
       <div className="panel-body">
@@ -148,21 +158,48 @@ export default function StructurePanel() {
       </div>
 
       <div className="structure-actions">
-        <div className="structure-actions-row">
-          <StructureTagPicker
-            label="+ section"
-            tags={CREATABLE_SECTION_TAGS}
-            onSelect={(tag) => handleAddNode(null, "section", tag)}
+        {openPicker && (
+          <button
+            type="button"
+            className="structure-backdrop"
+            aria-label="Close picker"
+            onClick={() => setOpenPicker(null)}
           />
+        )}
 
-          <StructureTagPicker
-            label="+ element"
-            tags={CREATABLE_ELEMENT_TAGS}
-            onSelect={(tag) => handleAddNode(null, "element", tag)}
-          />
+        <div className="structure-actions-row">
+          <button
+            type="button"
+            className={`structure-btn${openPicker === "section" ? " is-active" : ""}`}
+            onClick={() => togglePicker("section")}
+          >
+            + section
+          </button>
+          <button
+            type="button"
+            className={`structure-btn${openPicker === "element" ? " is-active" : ""}`}
+            onClick={() => togglePicker("element")}
+          >
+            + element
+          </button>
         </div>
 
-        <button className="structure-btn structure-btn-import" type="button" onClick={openModal}>
+        {openPicker && (
+          <div className="structure-picker-inline">
+            {(openPicker === "section" ? CREATABLE_SECTION_TAGS : CREATABLE_ELEMENT_TAGS).map(tag => (
+              <button
+                key={tag}
+                type="button"
+                className="structure-menu-item"
+                onClick={() => handlePickerSelect(openPicker, tag)}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <button className="btn-secondary" type="button" onClick={openModal}>
           Import HTML
         </button>
 

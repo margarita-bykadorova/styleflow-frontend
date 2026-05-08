@@ -162,23 +162,25 @@ function ImportHtmlModal({ isOpen, onClose }) {
           {error && <p className="modal-error">{error}</p>}
 
           <div className="modal-actions">
-            <button type="button" className="btn-primary" disabled={isLoading} onClick={handlePaste}>
-              {isLoading ? "Opening..." : "Paste"}
-            </button>
+            <div className="modal-actions-center">
+              <button type="button" className="btn-secondary" disabled={isLoading} onClick={handlePaste}>
+                {isLoading ? "Opening..." : "Paste"}
+              </button>
 
-            <button type="button" className="btn-primary" disabled={isLoading} onClick={() => fileInputRef.current?.click()}>
-              {isLoading ? "Uploading..." : "Upload"}
-            </button>
+              <button type="button" className="btn-primary" disabled={isLoading} onClick={() => fileInputRef.current?.click()}>
+                {isLoading ? "Uploading..." : "Upload"}
+              </button>
 
-            <input
-              type="file"
-              accept=".html,.htm"
-              ref={fileInputRef}
-              style={{ display: "none" }}
-              onChange={handleFileChange}
-            />
+              <input
+                type="file"
+                accept=".html,.htm"
+                ref={fileInputRef}
+                style={{ display: "none" }}
+                onChange={handleFileChange}
+              />
+            </div>
 
-            <button type="button" className="btn-secondary" onClick={handleCancel}>
+            <button type="button" className="btn-neutral" onClick={handleCancel}>
               Cancel
             </button>
           </div>
@@ -187,20 +189,22 @@ function ImportHtmlModal({ isOpen, onClose }) {
 
       {mode !== null && (
         <div className="import-html-editor-body">
-          <div className="html-editor-body">
-            <Editor
-              defaultLanguage="html"
-              value={html}
-              onMount={handleEditorMount}
-              onChange={(value) => setHtml(value ?? "")}
-              options={{
-                minimap: { enabled: false },
-                fontSize: 14,
-                wordWrap: "on",
-                automaticLayout: true,
-              }}
-            />
-          </div>
+          <div className="html-editor-container">
+            <div className="html-editor-body">
+              <Editor
+                defaultLanguage="html"
+                theme="vs-dark"
+                value={html}
+                onMount={handleEditorMount}
+                onChange={(value) => setHtml(value ?? "")}
+                options={{
+                  minimap: { enabled: false },
+                  fontSize: 14,
+                  wordWrap: "on",
+                  automaticLayout: true,
+                }}
+              />
+            </div>
 
           <div className="import-html-warnings">
             {!scanResult ? (
@@ -248,32 +252,35 @@ function ImportHtmlModal({ isOpen, onClose }) {
               </>
             )}
           </div>
+          </div>
 
           <div className="modal-actions">
             {!confirmImportMode && (
               <>
-                <button type="button" className="btn-secondary" onClick={handleBack}>
+                <button type="button" className="btn-neutral" onClick={handleBack}>
                   Back
                 </button>
 
-                <button type="button" className="btn-secondary" onClick={handleScan}>
-                  Scan
-                </button>
+                <div className="modal-actions-center">
+                  <button type="button" className="btn-secondary" onClick={handleScan}>
+                    Scan
+                  </button>
 
-                <button type="button" className="btn-secondary" onClick={handleCleanHtml}>
-                  Clean HTML
-                </button>
+                  <button type="button" className="btn-secondary" onClick={handleCleanHtml}>
+                    Clean HTML
+                  </button>
 
-                <button
-                  type="button"
-                  className="btn-primary"
-                  disabled={!html.trim()}
-                  onClick={() => setConfirmImportMode(true)}
-                >
-                  Import
-                </button>
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    disabled={!html.trim()}
+                    onClick={() => setConfirmImportMode(true)}
+                  >
+                    Import
+                  </button>
+                </div>
 
-                <button type="button" className="btn-secondary" onClick={handleCancel}>
+                <button type="button" className="btn-neutral" onClick={handleCancel}>
                   Cancel
                 </button>
               </>
@@ -281,16 +288,22 @@ function ImportHtmlModal({ isOpen, onClose }) {
 
             {confirmImportMode && (
               <>
-                <button type="button" className="btn-secondary" onClick={() => setConfirmImportMode(false)}>
+                <button type="button" className="btn-neutral" onClick={() => setConfirmImportMode(false)}>
                   Back
                 </button>
 
-                <button type="button" className="btn-primary" onClick={handleReplace}>
-                  Replace page
-                </button>
+                <div className="modal-actions-center">
+                  <button type="button" className="btn-secondary" onClick={handleReplace}>
+                    Replace page
+                  </button>
 
-                <button type="button" className="btn-primary" onClick={handleAdd}>
-                  Add to page
+                  <button type="button" className="btn-primary" onClick={handleAdd}>
+                    Add to page
+                  </button>
+                </div>
+
+                <button type="button" className="btn-neutral" onClick={handleCancel}>
+                  Cancel
                 </button>
               </>
             )}

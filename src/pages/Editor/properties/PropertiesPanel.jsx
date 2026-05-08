@@ -12,7 +12,13 @@ export default function PropertiesPanel({ onSave, onExport, saveStatus }) {
     <PropertiesUIProvider>
       <section className="properties">
         <div className="panel-title-row">
-          <h3 className="panel-title">Properties and styles</h3>
+          <h3 className="panel-title">Properties</h3>
+          <p className="panel-subtitle">
+            {!selected && "and styles"}
+            {selected?.type === "page" && "page styles"}
+            {selected?.type === "section" && "section styles"}
+            {selected?.type === "element" && "element styles"}
+          </p>
         </div>
         <div className="panel-body">
           {!selected && <p>Select an element to edit properties</p>}

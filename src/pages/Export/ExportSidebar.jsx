@@ -9,14 +9,14 @@ export default function ExportSidebar({ pageId, mode, setMode, code }) {
   return (
     <aside className="export-sidebar">
       <button
-        className="export-back-btn"
+        className="btn-neutral export-back-btn"
         onClick={() => navigate(`/pages/${pageId}`)}
       >
         ← Back to editing
       </button>
 
       <div className="export-format-section">
-        <p className="export-format-label">Export format</p>
+        <p className="export-format-label">Format</p>
         <ExportTabs mode={mode} setMode={setMode} />
       </div>
 

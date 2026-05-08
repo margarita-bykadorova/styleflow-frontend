@@ -47,6 +47,7 @@ export default function ExportActions({ pageId, mode, code }) {
 
   return (
     <div className="export-actions">
+      <p className="export-format-label">Export</p>
       <button className="btn-secondary" onClick={handleCopy} disabled={copied}>
         {copied ? "Copied!" : "Copy"}
       </button>
