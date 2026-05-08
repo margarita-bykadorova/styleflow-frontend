@@ -602,6 +602,32 @@
   padding: 0.45rem 0.75rem;
 }
 
+.autosave-chip {
+  background: transparent;
+  border: 1px solid rgba(70, 69, 84, 0.48);
+  border-radius: 0.25rem;
+  color: #c7c4d7;
+  cursor: default;
+  text-align: left;
+}
+
+.autosave-chip:hover {
+  background: transparent;
+}
+
+.autosave-chip:disabled {
+  opacity: 1;
+}
+
+.autosave-chip--saved {
+  color: #c0c1ff;
+}
+
+.autosave-chip--error {
+  color: #ffb783;
+  cursor: pointer;
+}
+
 .properties-card {
   display: flex;
   flex-direction: column;

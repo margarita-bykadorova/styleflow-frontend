@@ -6,8 +6,8 @@ import CanvasPanel from "./canvas/CanvasPanel";
 import PropertiesPanel from "./properties/PropertiesPanel";
 import EditorContextProvider, { EditorContext } from "./EditorContext";
 import NotFound from "../NotFound/NotFound";
-import useResizablePanels from "./hooks/useResizablePanels";
-import { captureThumbnail } from "./utils/captureThumbnail";
+import useResizablePanels from "./hooks/useResizablePanels"
+import useAutosave from "./hooks/useAutosave"
 
 export default function Editor() {
   const { id } = useParams();
@@ -22,29 +22,14 @@ export default function Editor() {
 function EditorContent() {
   const { page, loading, error, handleSavePage } = React.useContext(EditorContext);
   const navigate = useNavigate();
-  const [status, setStatus] = React.useState("idle");
   const { leftWidth, rightWidth, startResize } = useResizablePanels();
   const shadowCanvasRef = React.useRef(null);
+  const { saveStatus, retrySave } = useAutosave(page, handleSavePage, shadowCanvasRef);
 
   if (loading) return <p>Loading page…</p>;
   if (error === "not_found") return <NotFound />;
   if (error) return <p>Error: {error}</p>;
   if (!page) return <NotFound />;
-
-  async function handleSave() {
-    setStatus("saving");
-
-    const newThumbnail = await captureThumbnail(shadowCanvasRef);
-    const thumbnail = newThumbnail ?? page.thumbnail;
-    const ok = await handleSavePage(thumbnail);
-
-    if (ok) {
-      setStatus("saved");
-      setTimeout(() => setStatus("idle"), 2000);
-    } else {
-      setStatus("error");
-    }
-  }
 
   async function handleExport() {
     const ok = await handleSavePage();
@@ -76,9 +61,9 @@ function EditorContent() {
         />
 
         <PropertiesPanel
-          onSave={handleSave}
+          saveStatus={saveStatus}
+          onRetrySave={retrySave}
           onExport={handleExport}
-          saveStatus={status}
         />
       </div>
     </div>
