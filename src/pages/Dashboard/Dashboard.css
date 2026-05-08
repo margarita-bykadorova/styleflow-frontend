@@ -103,6 +103,27 @@
   color: rgba(199, 196, 215, 0.6);
 }
 
+.select-field {
+  position: relative;
+}
+
+.select-field select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  padding-right: 2rem;
+}
+
+.select-field .material-symbols-outlined {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(229, 226, 225, 0.75);
+  font-size: 1.1rem;
+}
+
 .sidebar-label select {
   color: rgba(229, 226, 225, 0.82);
   font-size: 0.82rem;

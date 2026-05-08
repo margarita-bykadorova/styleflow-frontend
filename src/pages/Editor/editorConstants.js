@@ -1,3 +1,12 @@
+// Autosave labels
+export const CHIP_LABEL = {
+  idle: "No changes to save",
+  pending: "Unsaved changes",
+  saving: "Saving…",
+  saved: "Saved ✓",
+  error: "Failed to save",
+}
+
 // Layout / editor UI
 export const PANEL = {
   MIN_WIDTH: 160, // 10rem

@@ -34,29 +34,35 @@ export default function DashboardSidebar({ filters, onFiltersChange, onCreatePag
         <div className="sidebar-controls">
           <label className="sidebar-label">
             Sort by
-            <select
-              value={sortBy}
-              onChange={(e) => updateFilter({ sortBy: e.target.value })}
-            >
-              <option value="updated">Last edited</option>
-              <option value="created">Date created</option>
-              <option value="name">Title</option>
-            </select>
+            <div className="select-field">
+              <select
+                value={sortBy}
+                onChange={(e) => updateFilter({ sortBy: e.target.value })}
+              >
+                <option value="updated">Last edited</option>
+                <option value="created">Date created</option>
+                <option value="name">Title</option>
+              </select>
+              <span className="material-symbols-outlined">expand_more</span>
+            </div>
           </label>
 
           <label className="sidebar-label">
             Order
-            <select
-              value={order}
-              onChange={(e) => updateFilter({ order: e.target.value })}
-            >
-              <option value="desc">
-                {sortBy === "name" ? "Z → A" : "Newest first"}
-              </option>
-              <option value="asc">
-                {sortBy === "name" ? "A → Z" : "Oldest first"}
-              </option>
-            </select>
+            <div className="select-field">
+              <select
+                value={order}
+                onChange={(e) => updateFilter({ order: e.target.value })}
+              >
+                <option value="desc">
+                  {sortBy === "name" ? "Z → A" : "Newest first"}
+                </option>
+                <option value="asc">
+                  {sortBy === "name" ? "A → Z" : "Oldest first"}
+                </option>
+              </select>
+              <span className="material-symbols-outlined">expand_more</span>
+            </div>
           </label>
         </div>
       </div>

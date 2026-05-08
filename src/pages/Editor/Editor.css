@@ -219,7 +219,7 @@
   height: 1rem;
   display: grid;
   place-items: center;
-  opacity: 0.65;
+  opacity: 0.7;
   background: transparent;
   border: 0;
   padding: 0;
@@ -268,7 +268,7 @@
 
 .structure-label-name {
   font-size: 0.9rem;
-  color: rgba(229, 226, 225, 0.75);
+  color: rgba(229, 226, 225, 0.8);
 }
 
 .structure-panel .panel-body>.structure-row {
@@ -608,7 +608,7 @@
   border-radius: 0.25rem;
   color: #c7c4d7;
   cursor: default;
-  text-align: left;
+  text-align: center;
 }
 
 .autosave-chip:hover {
@@ -765,13 +765,13 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(199, 196, 215, 0.75);
+  color: rgba(199, 196, 215, 0.8);
   background: #131313;
   transition: color 120ms ease;
 }
 
 .prop-group.open>h5 {
-  color: rgba(199, 196, 215, 0.9);
+  color: rgba(199, 196, 215, 0.95);
 }
 
 .prop-group>h5:hover {
@@ -782,7 +782,7 @@
   display: inline-block;
   order: 2;
   transition: transform 0.15s ease;
-  opacity: 0.6;
+  opacity: 0.8;
   font-size: 0.6rem;
   width: auto;
   text-align: center;
