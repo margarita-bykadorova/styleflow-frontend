@@ -41,7 +41,7 @@
 }
 
 .resize-handle:hover::before {
-  background: rgba(192, 193, 255, 0.12);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
 }
 
 
@@ -56,7 +56,7 @@
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #c0c1ff;
+  color: var(--primary);
 }
 
 .canvas .panel-title-row {
@@ -69,7 +69,7 @@
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: #e5e2e1;
+  color: var(--on-surface);
 }
 
 .panel-body {
@@ -82,7 +82,7 @@
 .panel-title-row {
   flex-shrink: 0;
   position: relative;
-  background: #1a1a1a;
+  background: var(--surface-sidebar);
   padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -94,7 +94,7 @@
   margin: 0;
   font-size: 0.72rem;
   font-weight: 400;
-  color: rgba(192, 193, 255, 0.6);
+  color: color-mix(in srgb, var(--primary) 60%, transparent);
   letter-spacing: 0;
 }
 
@@ -104,12 +104,12 @@
 ========================= */
 
 .structure-panel {
-  background: #1a1a1a;
+  background: var(--surface-sidebar);
 }
 
 .structure-panel .panel-title-row,
 .properties .panel-title-row {
-  border-bottom: 1px solid rgba(192, 193, 255, 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
 /* --- Container --- */
@@ -130,7 +130,7 @@
 .structure-tree>p {
   margin: 0;
   font-size: 0.85rem;
-  color: rgba(199, 196, 215, 0.45);
+  color: color-mix(in srgb, var(--on-surface-variant) 45%, transparent);
   text-align: left;
   line-height: 1.5;
 }
@@ -149,15 +149,15 @@
 
 .structure-node.is-dragging .structure-row,
 .structure-node.is-dragging .structure-row:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--on-surface) 14%, transparent);
   cursor: grabbing;
 }
 
 .structure-drag-overlay {
   padding: 0.3rem 0.6rem;
   border-radius: 0.25rem;
-  background: #201f1f;
-  box-shadow: 0 0 32px -4px rgba(229, 226, 225, 0.06);
+  background: var(--surface-container);
+  box-shadow: 0 0 32px -4px color-mix(in srgb, var(--on-surface) 6%, transparent);
   font-size: 0.9rem;
   pointer-events: none;
 }
@@ -182,11 +182,11 @@
 }
 
 .structure-row:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--on-surface) 4%, transparent);
 }
 
 .structure-row.is-selected {
-  background: rgba(192, 193, 255, 0.15);
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
 }
 
 .structure-row.is-drop-before::before,
@@ -196,7 +196,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #c0c1ff;
+  background: var(--primary);
   border-radius: 1px;
 }
 
@@ -209,7 +209,7 @@
 }
 
 .structure-row.is-drop-inside {
-  background: rgba(192, 193, 255, 0.1);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
 /* --- Chevron --- */
@@ -268,17 +268,17 @@
 
 .structure-label-name {
   font-size: 0.9rem;
-  color: rgba(229, 226, 225, 0.8);
+  color: color-mix(in srgb, var(--on-surface) 80%, transparent);
 }
 
 .structure-panel .panel-body>.structure-row {
-  color: rgba(229, 226, 225, 0.8);
+  color: color-mix(in srgb, var(--on-surface) 80%, transparent);
 }
 
 .structure-tag {
   flex-shrink: 0;
   font-size: 0.75rem;
-  color: rgba(199, 196, 215, 0.4);
+  color: color-mix(in srgb, var(--on-surface-variant) 40%, transparent);
 }
 
 /* --- Children / Tree Guides --- */
@@ -294,7 +294,7 @@
   top: 0.25rem;
   bottom: 0.25rem;
   width: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--on-surface) 6%, transparent);
   transition: background 120ms ease;
 }
 
@@ -307,8 +307,8 @@
   align-items: center;
   gap: 0.65rem;
   padding: 0.75rem 1rem;
-  background: #1a1a1a;
-  border-top: 1px solid rgba(192, 193, 255, 0.1);
+  background: var(--surface-sidebar);
+  border-top: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
 .structure-actions-row {
@@ -349,7 +349,7 @@
 }
 
 .structure-row.is-selected+.structure-children::before {
-  background: rgba(199, 196, 215, 0.3);
+  background: color-mix(in srgb, var(--on-surface-variant) 30%, transparent);
 }
 
 .structure-row.is-selected .structure-delete {
@@ -383,11 +383,11 @@
   gap: 0.25rem;
   position: relative;
   z-index: 11;
-  background: #131313;
+  background: var(--surface);
   padding: 0.75rem 1rem;
   margin: 0 -1rem;
-  border-top: 1px solid rgba(192, 193, 255, 0.1);
-  border-bottom: 1px solid rgba(192, 193, 255, 0.1);
+  border-top: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
   animation: picker-in 150ms ease;
 }
 
@@ -407,22 +407,22 @@
   width: 100%;
   text-align: left;
   padding: 0.2rem 0.65rem;
-  border: 1px solid rgba(70, 69, 84, 0.3);
-  background: #201f1f;
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);
+  background: var(--surface-container);
   border-radius: 0.25rem;
-  color: rgba(229, 226, 225, 0.7);
+  color: color-mix(in srgb, var(--on-surface) 70%, transparent);
 }
 
 .structure-menu-item:hover,
 .structure-menu-item:focus {
-  background: rgba(192, 193, 255, 0.08);
-  border-color: rgba(192, 193, 255, 0.35);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
 }
 
 .structure-btn.is-active {
-  background: rgba(192, 193, 255, 0.15);
-  border-color: rgba(192, 193, 255, 0.4);
-  color: #c0c1ff;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  color: var(--primary);
 }
 
 /* =========================
@@ -430,7 +430,7 @@
 ========================= */
 
 .canvas {
-  background: #0e0e0e;
+  background: var(--surface-container-lowest);
   position: relative;
 }
 
@@ -445,9 +445,9 @@
   display: flex;
   gap: 0.25rem;
   padding: 0.25rem;
-  background: rgba(28, 27, 27, 0.88);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(70, 69, 84, 0.3);
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);
   border-radius: 0.375rem;
 }
 
@@ -461,19 +461,19 @@
   border: none;
   border-radius: 0.25rem;
   background: transparent;
-  color: rgba(199, 196, 215, 0.4);
+  color: color-mix(in srgb, var(--on-surface-variant) 40%, transparent);
   cursor: pointer;
   transition: background 120ms ease, color 120ms ease;
 }
 
 .viewport-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(199, 196, 215, 0.75);
+  background: color-mix(in srgb, var(--on-surface) 5%, transparent);
+  color: color-mix(in srgb, var(--on-surface-variant) 75%, transparent);
 }
 
 .viewport-btn.active {
-  background: rgba(192, 193, 255, 0.15);
-  color: #c0c1ff;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
 }
 
 .viewport-btn .material-symbols-outlined {
@@ -501,14 +501,14 @@
 .canvas-toggle-track {
   width: 2rem;
   height: 1rem;
-  background: rgba(70, 69, 84, 0.45);
+  background: color-mix(in srgb, var(--outline-variant) 45%, transparent);
   border-radius: 9999px;
   position: relative;
   transition: background 150ms ease;
 }
 
 .canvas-toggle-track.is-on {
-  background: rgba(128, 131, 255, 0.75);
+  background: color-mix(in srgb, var(--primary-container) 75%, transparent);
 }
 
 .canvas-toggle-thumb {
@@ -517,7 +517,7 @@
   top: 0.125rem;
   width: 0.75rem;
   height: 0.75rem;
-  background: #e5e2e1;
+  background: var(--on-surface);
   border-radius: 9999px;
   transition: transform 150ms ease;
 }
@@ -537,7 +537,7 @@
 .canvas-preview {
   display: inline-block;
   vertical-align: top;
-  border: 1px solid rgba(70, 69, 84, 0.3);
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);
   background: transparent;
   transition: width 160ms ease, height 160ms ease;
 }
@@ -571,7 +571,7 @@
 
 .properties {
   text-align: left;
-  background: #1a1a1a;
+  background: var(--surface-sidebar);
 }
 
 .properties .panel-body {
@@ -582,7 +582,7 @@
 .properties .panel-body>p {
   padding: 1rem;
   font-size: 0.85rem;
-  color: rgba(199, 196, 215, 0.45);
+  color: color-mix(in srgb, var(--on-surface-variant) 45%, transparent);
 }
 
 .properties-footer {
@@ -592,8 +592,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  background: #1a1a1a;
-  border-top: 1px solid rgba(192, 193, 255, 0.1);
+  background: var(--surface-sidebar);
+  border-top: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
 .properties-footer-btn {
@@ -604,9 +604,9 @@
 
 .autosave-chip {
   background: transparent;
-  border: 1px solid rgba(70, 69, 84, 0.48);
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 48%, transparent);
   border-radius: 0.25rem;
-  color: #c7c4d7;
+  color: var(--on-surface-variant);
   cursor: default;
   text-align: center;
 }
@@ -620,11 +620,11 @@
 }
 
 .autosave-chip--saved {
-  color: #c0c1ff;
+  color: var(--primary);
 }
 
 .autosave-chip--error {
-  color: #ffb783;
+  color: var(--tertiary);
   cursor: pointer;
 }
 
@@ -640,7 +640,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(192, 193, 255, 0.5);
+  color: color-mix(in srgb, var(--primary) 50%, transparent);
   margin: 0;
   padding: 0.75rem 1rem 0.25rem;
 }
@@ -660,7 +660,7 @@
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0;
-  color: rgba(199, 196, 215, 0.6);
+  color: color-mix(in srgb, var(--on-surface-variant) 60%, transparent);
   opacity: 1;
   white-space: normal;
   line-height: 1.2;
@@ -678,8 +678,8 @@
 
 /* Select options */
 .properties option {
-  background: #201f1f;
-  color: rgba(229, 226, 225, 0.75);
+  background: var(--surface-container);
+  color: color-mix(in srgb, var(--on-surface) 75%, transparent);
 }
 
 /* Inputs base */
@@ -741,7 +741,7 @@
 }
 
 .prop-group.open {
-  border-left: 1px solid rgba(199, 196, 215, 0.3);
+  border-left: 1px solid color-mix(in srgb, var(--on-surface-variant) 30%, transparent);
 }
 
 
@@ -765,17 +765,17 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(199, 196, 215, 0.8);
-  background: #131313;
+  color: color-mix(in srgb, var(--on-surface-variant) 80%, transparent);
+  background: var(--surface);
   transition: color 120ms ease;
 }
 
 .prop-group.open>h5 {
-  color: rgba(199, 196, 215, 0.95);
+  color: color-mix(in srgb, var(--on-surface-variant) 95%, transparent);
 }
 
 .prop-group>h5:hover {
-  color: rgba(199, 196, 215, 1);
+  color: var(--on-surface-variant);
 }
 
 .prop-chevron {

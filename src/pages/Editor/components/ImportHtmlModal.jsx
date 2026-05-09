@@ -3,9 +3,11 @@ import Modal from "react-modal";
 import Editor from "@monaco-editor/react";
 import { scanHtml, cleanHtml, buildEditorData } from "../utils/htmlImport";
 import { EditorContext } from "../EditorContext";
+import { ThemeContext } from "../../../context/ThemeContext";
 
 function ImportHtmlModal({ isOpen, onClose }) {
   const { page, setPage } = React.useContext(EditorContext)
+  const { theme } = React.useContext(ThemeContext)
   const [error, setError] = React.useState("");
   const [isLoading, setIsLoading] = React.useState(false);
   const [mode, setMode] = React.useState(null);
@@ -193,7 +195,7 @@ function ImportHtmlModal({ isOpen, onClose }) {
             <div className="html-editor-body">
               <Editor
                 defaultLanguage="html"
-                theme="vs-dark"
+                theme={theme === 'light' ? 'light' : 'vs-dark'}
                 value={html}
                 onMount={handleEditorMount}
                 onChange={(value) => setHtml(value ?? "")}

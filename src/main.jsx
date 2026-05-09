@@ -4,13 +4,16 @@ import Modal from "react-modal";
 import './index.css'
 import App from './App.jsx'
 import AuthContextProvider from './context/AuthContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 
 Modal.setAppElement("#root");
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthContextProvider>
-      <App />
-    </AuthContextProvider>
+    <ThemeProvider>
+      <AuthContextProvider>
+        <App />
+      </AuthContextProvider>
+    </ThemeProvider>
   </StrictMode>
 )

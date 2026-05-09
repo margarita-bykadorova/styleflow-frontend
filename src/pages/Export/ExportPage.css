@@ -12,7 +12,7 @@
 .export-state {
   grid-column: 1 / -1;
   padding: 2rem;
-  color: rgba(199, 196, 215, 0.5);
+  color: color-mix(in srgb, var(--on-surface-variant) 50%, transparent);
   font-size: 0.9rem;
 }
 
@@ -22,7 +22,7 @@
 ========================= */
 
 .export-sidebar {
-  background: #1a1a1a;
+  background: var(--surface-sidebar);
   display: flex;
   flex-direction: column;
   padding: 1.75rem 1rem 1.5rem;
@@ -45,8 +45,8 @@
   margin-top: 1.25rem;
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
-  border-top: 1px solid rgba(192, 193, 255, 0.1);
-  border-bottom: 1px solid rgba(192, 193, 255, 0.1);
+  border-top: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
 .export-format-label {
@@ -54,7 +54,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(192, 193, 255, 0.8);
+  color: color-mix(in srgb, var(--primary) 80%, transparent);
   padding: 0 0.1rem;
   margin: 0 0 0.3rem;
 }
@@ -77,7 +77,7 @@
   border-radius: 0.25rem;
   border: none;
   background: transparent;
-  color: rgba(199, 196, 215, 0.6);
+  color: color-mix(in srgb, var(--on-surface-variant) 60%, transparent);
   font-size: 0.82rem;
   font-family: inherit;
   cursor: pointer;
@@ -86,14 +86,14 @@
 }
 
 .export-tabs button:hover {
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(199, 196, 215, 0.85);
+  background: color-mix(in srgb, var(--on-surface) 4%, transparent);
+  color: color-mix(in srgb, var(--on-surface-variant) 85%, transparent);
   border-color: transparent;
 }
 
 .export-tabs button.active {
-  background: rgba(192, 193, 255, 0.15);
-  color: #c0c1ff;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
   border: none;
   position: static;
   top: auto;
@@ -132,7 +132,7 @@
 ========================= */
 
 .export-main {
-  background: #0e0e0e;
+  background: var(--surface-container-lowest);
   padding: 1.5rem;
   display: flex;
   min-height: 0;
@@ -144,24 +144,24 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: #1a1a1a;
+  background: var(--surface-sidebar);
   border-radius: 0.375rem;
-  border: 1px solid rgba(70, 69, 84, 0.25);
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 25%, transparent);
   overflow: hidden;
 }
 
 .code-window-header {
   flex-shrink: 0;
-  background: #201f1f;
+  background: var(--surface-container);
   padding: 0.65rem 1.25rem;
-  border-bottom: 1px solid rgba(70, 69, 84, 0.15);
+  border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 15%, transparent);
 }
 
 .code-window-title {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
-  color: rgba(229, 226, 225, 0.72);
+  color: color-mix(in srgb, var(--on-surface) 72%, transparent);
 }
 
 
@@ -183,7 +183,7 @@
   font-size: 0.82rem;
   line-height: 1.5;
 
-  background: #1a1a1a;
+  background: var(--surface-sidebar);
   opacity: 0.9;
 }
 
@@ -191,7 +191,7 @@
 /* Prism container override */
 
 pre.code-field[class*="language-"] {
-  background: #1a1a1a !important;
+  background: var(--surface-sidebar) !important;
   margin: 0 !important;
   padding: 1.25rem 1.75rem 1.25rem 4.3em !important;
   overflow: auto !important;
@@ -204,7 +204,7 @@ pre.code-field[class*="language-"] {
 
 .code-field code[class*="language-"] {
   background: transparent !important;
-  color: #d4d4d4 !important;
+  color: var(--on-surface) !important;
 
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
   font-size: 0.82rem !important;
@@ -221,25 +221,25 @@ pre.code-field[class*="language-"] {
 ========================= */
 
 .code-field .token.selector {
-  color: #d7ba7d;
+  color: light-dark(#c07020, #d7ba7d);
 }
 
 .code-field .token.property {
-  color: #9cdcfe;
+  color: light-dark(#0451a5, #9cdcfe);
 }
 
 .code-field .token.number,
 .code-field .token.unit,
 .code-field .token.hexcode {
-  color: #b5cea8;
+  color: light-dark(#098658, #b5cea8);
 }
 
 .code-field .token.function {
-  color: #dcdcaa;
+  color: light-dark(#795e26, #dcdcaa);
 }
 
 .code-field .token.punctuation {
-  color: #d4d4d4;
+  color: light-dark(#888888, #d4d4d4);
 }
 
 
@@ -248,16 +248,16 @@ pre.code-field[class*="language-"] {
 ========================= */
 
 .code-field .token.tag {
-  color: #569cd6;
+  color: light-dark(#0451a5, #569cd6);
 }
 
 .code-field .token.attr-name {
-  color: #d19a66;
+  color: light-dark(#c07020, #d19a66);
 }
 
 .code-field .token.attr-value,
 .code-field .token.string {
-  color: #98c379;
+  color: light-dark(#116329, #98c379);
 }
 
 
@@ -266,7 +266,7 @@ pre.code-field[class*="language-"] {
 ========================= */
 
 .code-field.line-numbers .line-numbers-rows {
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid color-mix(in srgb, var(--outline-variant) 20%, transparent);
 }
 
 .code-field.line-numbers .line-numbers-rows>span,
@@ -276,6 +276,6 @@ pre.code-field[class*="language-"] {
 }
 
 .code-field.line-numbers .line-numbers-rows>span:before {
-  color: rgba(255, 255, 255, 0.18);
+  color: color-mix(in srgb, var(--on-surface-variant) 35%, transparent);
   padding-right: 0.75em;
 }
