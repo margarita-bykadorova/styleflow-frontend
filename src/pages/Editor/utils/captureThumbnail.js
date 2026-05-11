@@ -1,4 +1,4 @@
-import { toPng } from "html-to-image";
+import { toBlob } from "html-to-image";
 
 export async function captureThumbnail(shadowCanvasRef) {
   const shadowRoot = shadowCanvasRef.current?.getShadowRoot();
@@ -11,7 +11,7 @@ export async function captureThumbnail(shadowCanvasRef) {
       .filter((img) => !img.complete || img.naturalWidth === 0)
   );
 
-  return await toPng(canvasInner, {
+  return await toBlob(canvasInner, {
     cacheBust: true,
     pixelRatio: 1,
     skipFonts: true,

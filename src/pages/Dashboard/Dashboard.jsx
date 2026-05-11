@@ -140,7 +140,7 @@ function Dashboard() {
           {page.thumbnail ? (
             <img
               className="page-thumbnail"
-              src={page.thumbnail}
+              src={`${page.thumbnail}?v=${new Date(page.updated_at).getTime()}`}
               alt={`${page.name} thumbnail`}
             />
           ) : (

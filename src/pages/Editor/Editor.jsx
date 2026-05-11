@@ -6,8 +6,8 @@ import CanvasPanel from "./canvas/CanvasPanel";
 import PropertiesPanel from "./properties/PropertiesPanel";
 import EditorContextProvider, { EditorContext } from "./EditorContext";
 import NotFound from "../NotFound/NotFound";
-import useResizablePanels from "./hooks/useResizablePanels"
-import useAutosave from "./hooks/useAutosave"
+import useResizablePanels from "./hooks/useResizablePanels";
+import useAutosave from "./hooks/useAutosave";
 
 export default function Editor() {
   const { id } = useParams();
@@ -20,11 +20,22 @@ export default function Editor() {
 }
 
 function EditorContent() {
-  const { page, loading, error, handleSavePage } = React.useContext(EditorContext);
+  const {
+    page,
+    loading,
+    error,
+    handleSavePage,
+    handleUploadThumbnail,
+  } = React.useContext(EditorContext)
   const navigate = useNavigate();
   const { leftWidth, rightWidth, startResize } = useResizablePanels();
   const shadowCanvasRef = React.useRef(null);
-  const { saveStatus, retrySave } = useAutosave(page, handleSavePage, shadowCanvasRef);
+  const { autosaveStatus, retryAutosave } = useAutosave(
+    page,
+    handleSavePage,
+    handleUploadThumbnail,
+    shadowCanvasRef
+  )
 
   if (loading) return <p>Loading page…</p>;
   if (error === "not_found") return <NotFound />;
@@ -61,8 +72,8 @@ function EditorContent() {
         />
 
         <PropertiesPanel
-          saveStatus={saveStatus}
-          onRetrySave={retrySave}
+          autosaveStatus={autosaveStatus}
+          onRetryAutosave={retryAutosave}
           onExport={handleExport}
         />
       </div>

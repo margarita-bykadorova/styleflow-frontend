@@ -1,6 +1,6 @@
 import React from "react"
 import { AuthContext } from "../../context/AuthContext"
-import { getPage, updatePage } from "../../api"
+import { getPage, updatePage, uploadThumbnail } from "../../api"
 import { insertNodeAt, getDropTarget, isDescendant } from "./utils/nodeDrag"
 import {
   updatePageChildren,
@@ -149,6 +149,14 @@ export default function EditorContextProvider({ children, pageId }) {
     return !result.error
   }
 
+  async function handleUploadThumbnail(file) {
+    if (!page?.id) {
+      return { data: null, error: { message: "Page is not loaded" } }
+    }
+
+    return authRequest((token) => uploadThumbnail(page.id, file, token))
+  }
+
   return (
     <EditorContext.Provider value={{
       page,
@@ -166,6 +174,7 @@ export default function EditorContextProvider({ children, pageId }) {
       handleUpdateNode,
       handleReorderNode,
       handleSavePage,
+      handleUploadThumbnail,
     }}
     >
       {children}

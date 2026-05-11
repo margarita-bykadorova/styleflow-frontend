@@ -1,33 +1,51 @@
 import React from "react"
 import { captureThumbnail } from "../utils/captureThumbnail"
 
-export default function useAutosave(page, saveFn, shadowCanvasRef, delay = 2000) {
-  const [saveStatus, setSaveStatus] = React.useState("idle")
+export default function useAutosave(
+  page,
+  saveFn,
+  uploadThumbnailFn,
+  shadowCanvasRef,
+  delay = 2000
+) {
+  console.log({ uploadThumbnailFn, shadowCanvasRef })
+  const [autosaveStatus, setAutosaveStatus] = React.useState("idle")
   const timerRef = React.useRef(null)
   const resetTimerRef = React.useRef(null)
   const lastPageIdRef = React.useRef(null)
   const saveFnRef = React.useRef(null)
 
-  // Always call the latest saveFn/page closure without re-subscribing the effect
+  // Always call the latest save/page closure without re-subscribing the effect
   saveFnRef.current = async () => {
-    setSaveStatus("saving")
+    setAutosaveStatus("saving")
 
-    let newThumbnail = null
+    let thumbnail = page?.thumbnail ?? null
 
     try {
-      newThumbnail = await captureThumbnail(shadowCanvasRef)
+      const thumbnailBlob = await captureThumbnail(shadowCanvasRef)
+
+      if (thumbnailBlob) {
+        const thumbnailFile = new File([thumbnailBlob], "thumbnail.png", {
+          type: "image/png",
+        })
+
+        const uploadResult = await uploadThumbnailFn(thumbnailFile)
+
+        if (!uploadResult.error && uploadResult.data?.url) {
+          thumbnail = uploadResult.data.url
+        }
+      }
     } catch (error) {
-      console.warn("Thumbnail capture failed:", error)
+      console.warn("Thumbnail upload failed:", error)
     }
 
-    const thumbnail = newThumbnail ?? page?.thumbnail ?? null
     const ok = await saveFn(thumbnail)
 
     if (ok) {
-      setSaveStatus("saved")
-      resetTimerRef.current = setTimeout(() => setSaveStatus("idle"), 2000)
+      setAutosaveStatus("saved")
+      resetTimerRef.current = setTimeout(() => setAutosaveStatus("idle"), 2000)
     } else {
-      setSaveStatus("error")
+      setAutosaveStatus("error")
     }
   }
 
@@ -41,7 +59,7 @@ export default function useAutosave(page, saveFn, shadowCanvasRef, delay = 2000)
     }
 
     clearTimeout(timerRef.current)
-    setSaveStatus("pending")
+    setAutosaveStatus("pending")
     timerRef.current = setTimeout(() => saveFnRef.current(), delay)
 
     return () => {
@@ -50,10 +68,10 @@ export default function useAutosave(page, saveFn, shadowCanvasRef, delay = 2000)
     }
   }, [page, delay])
 
-  function retrySave() {
+  function retryAutosave() {
     clearTimeout(timerRef.current)
     saveFnRef.current()
   }
 
-  return { saveStatus, retrySave }
+  return { autosaveStatus, retryAutosave }
 }

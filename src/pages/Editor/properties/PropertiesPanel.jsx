@@ -6,7 +6,7 @@ import PropertiesElement from "./PropertiesElement"
 import PropertiesPage from "./PropertiesPage"
 import { CHIP_LABEL } from "../editorConstants"
 
-export default function PropertiesPanel({ saveStatus, onRetrySave, onExport }) {
+export default function PropertiesPanel({ autosaveStatus, onRetryAutosave, onExport }) {
   const { selected } = React.useContext(EditorContext)
 
   return (
@@ -29,11 +29,11 @@ export default function PropertiesPanel({ saveStatus, onRetrySave, onExport }) {
         </div>
         <div className="properties-footer">
           <button
-            className={`properties-footer-btn autosave-chip autosave-chip--${saveStatus}`}
-            disabled={saveStatus !== "error"}
-            onClick={saveStatus === "error" ? onRetrySave : undefined}
+            className={`properties-footer-btn autosave-chip autosave-chip--${autosaveStatus}`}
+            disabled={autosaveStatus !== "error"}
+            onClick={autosaveStatus === "error" ? onRetryAutosave : undefined}
           >
-            {CHIP_LABEL[saveStatus] ?? "No changes to save"}
+            {CHIP_LABEL[autosaveStatus] ?? "No changes to save"}
           </button>
           <button className="btn-primary properties-footer-btn" onClick={onExport}>
             Export code

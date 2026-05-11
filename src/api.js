@@ -111,6 +111,16 @@ export function uploadImage(file, token) {
   }, token);
 }
 
+export function uploadThumbnail(pageId, file, token) {
+  const formData = new FormData()
+  formData.append("thumbnail", file)
+
+  return request(`${BASE_URL}/upload/thumbnail/${pageId}`, {
+    method: "POST",
+    body: formData,
+  }, token)
+}
+
 export async function downloadExport(id, mode, token) {
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
