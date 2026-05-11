@@ -15,7 +15,7 @@ export default function AuthContextProvider({ children }) {
     tokenRef.current = token;
   }, [token]);
 
-  async function login(email, password) {
+  const login = React.useCallback(async (email, password) => {
     const result = await loginRequest(email, password)
 
     if (!result.error && result.data?.accessToken) {
@@ -24,9 +24,9 @@ export default function AuthContextProvider({ children }) {
     }
 
     return result;
-  }
+  }, [setToken]);
 
-  async function signup(email, password) {
+  const signup = React.useCallback(async (email, password) => {
     const result = await signupRequest(email, password)
 
     if (!result.error && result.data?.accessToken) {
@@ -35,9 +35,9 @@ export default function AuthContextProvider({ children }) {
     }
 
     return result;
-  }
+  }, [setToken]);
 
-  async function logout() {
+  const logout = React.useCallback(async () => {
     const result = await logoutRequest()
 
     if (!result.error) {
@@ -46,9 +46,9 @@ export default function AuthContextProvider({ children }) {
     }
 
     return result
-  }
+  }, [removeToken]);
 
-  async function refresh() {
+  const refresh = React.useCallback(async () => {
     if (refreshPromiseRef.current) {
       return await refreshPromiseRef.current;
     }
@@ -72,9 +72,9 @@ export default function AuthContextProvider({ children }) {
     } finally {
       refreshPromiseRef.current = null;
     }
-  }
+  }, [setToken, removeToken]);
 
-  async function authRequest(requestFn) {
+  const authRequest = React.useCallback(async (requestFn) => {
     const tokenAtStart = tokenRef.current;
     let result = await requestFn(tokenAtStart);
 
@@ -93,7 +93,7 @@ export default function AuthContextProvider({ children }) {
     }
 
     return result;
-  }
+  }, [refresh]);
 
   return (
     <AuthContext.Provider

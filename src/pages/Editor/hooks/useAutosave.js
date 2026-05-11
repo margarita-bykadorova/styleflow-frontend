@@ -11,9 +11,18 @@ export default function useAutosave(page, saveFn, shadowCanvasRef, delay = 2000)
   // Always call the latest saveFn/page closure without re-subscribing the effect
   saveFnRef.current = async () => {
     setSaveStatus("saving")
-    const newThumbnail = await captureThumbnail(shadowCanvasRef)
+
+    let newThumbnail = null
+
+    try {
+      newThumbnail = await captureThumbnail(shadowCanvasRef)
+    } catch (error) {
+      console.warn("Thumbnail capture failed:", error)
+    }
+
     const thumbnail = newThumbnail ?? page?.thumbnail ?? null
     const ok = await saveFn(thumbnail)
+
     if (ok) {
       setSaveStatus("saved")
       resetTimerRef.current = setTimeout(() => setSaveStatus("idle"), 2000)

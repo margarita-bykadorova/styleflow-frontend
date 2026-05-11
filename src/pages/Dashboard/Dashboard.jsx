@@ -107,26 +107,28 @@ function Dashboard() {
 
   // --- Filtering and sorting ---
 
-  const visiblePages = [...pages]
-    .filter((page) => {
-      const query = filters.searchQuery.trim().toLowerCase()
-      if (!query) return true
+  const visiblePages = React.useMemo(() => {
+    return [...pages]
+      .filter((page) => {
+        const query = filters.searchQuery.trim().toLowerCase()
+        if (!query) return true
 
-      return page.name.toLowerCase().includes(query)
-    })
-    .sort((a, b) => {
-      if (filters.sortBy === "name") {
+        return page.name.toLowerCase().includes(query)
+      })
+      .sort((a, b) => {
+        if (filters.sortBy === "name") {
+          return filters.order === "asc"
+            ? a.name.localeCompare(b.name)
+            : b.name.localeCompare(a.name)
+        }
+
+        const dateKey = filters.sortBy === "created" ? "created_at" : "updated_at"
+
         return filters.order === "asc"
-          ? a.name.localeCompare(b.name)
-          : b.name.localeCompare(a.name)
-      }
-
-      const dateKey = filters.sortBy === "created" ? "created_at" : "updated_at"
-
-      return filters.order === "asc"
-        ? new Date(a[dateKey]) - new Date(b[dateKey])
-        : new Date(b[dateKey]) - new Date(a[dateKey])
-    })
+          ? new Date(a[dateKey]) - new Date(b[dateKey])
+          : new Date(b[dateKey]) - new Date(a[dateKey])
+      })
+  }, [pages, filters])
 
   // --- Render helpers ---
 
