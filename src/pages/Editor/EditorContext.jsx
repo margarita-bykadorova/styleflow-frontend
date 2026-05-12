@@ -25,37 +25,47 @@ export default function EditorContextProvider({ children, pageId }) {
 
   // --- Load page ---
 
-  async function loadPage(pageId) {
+  React.useEffect(() => {
     if (!pageId) return;
 
-    setLoading(true);
-    setError(null);
+    let cancelled = false;
 
-    const result = await authRequest((token) => getPage(pageId, token));
-
-    if (result.error) {
+    async function load() {
       setPage(null);
-      setError(result.error.status === 404 ? "not_found" : "failed");
+      setSelected(null);
+      setError(null);
+      setLoading(true);
+
+      const result = await authRequest((token) => getPage(pageId, token));
+
+      if (cancelled) return;
+
+      if (result.error) {
+        setPage(null);
+        setError(result.error.status === 404 ? "not_found" : "failed");
+        setLoading(false);
+        return;
+      }
+
+      const data = result.data;
+      data.data = data.data ?? {};
+      data.data.styles = data.data.styles ?? {};
+      data.data.children = data.data.children ?? [];
+
+      setPage(data);
       setLoading(false);
-      return;
     }
 
-    const data = result.data;
-    data.data = data.data ?? {};
-    data.data.styles = data.data.styles ?? {};
-    data.data.children = data.data.children ?? [];
+    load();
 
-    setPage(data);
-    setLoading(false);
-  }
-
-  React.useEffect(() => {
-    setPage(null);
-    setSelected(null);
-    setError(null)
-    setLoading(true);
-    loadPage(pageId);
-  }, [pageId, authRequest]);
+    return () => {
+      cancelled = true;
+    };
+    // Intentionally only depends on pageId.
+    // authRequest can change after token refresh, but that should not reload the editor
+    // and wipe unsaved local changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageId]);
 
   // --- Node actions ---
 
@@ -67,6 +77,8 @@ export default function EditorContextProvider({ children, pageId }) {
     const newNode = createNode(nodes, nodeType, tag)
 
     setPage((prev) => {
+      if (!prev) return prev;
+
       const currentChildren = prev.data.children ?? []
       const nextChildren = parentId
         ? addChild(currentChildren, parentId, newNode)
@@ -87,6 +99,8 @@ export default function EditorContextProvider({ children, pageId }) {
     if (!confirmed) return
 
     setPage((prev) => {
+      if (!prev) return prev;
+
       const nextChildren = removeNode(prev.data.children ?? [], nodeId)
 
       return updatePageChildren(prev, nextChildren)
@@ -97,6 +111,8 @@ export default function EditorContextProvider({ children, pageId }) {
 
   function handleUpdateNode(nodeId, patch) {
     setPage((prev) => {
+      if (!prev) return prev;
+
       const nextChildren = updateNode(prev.data.children ?? [], nodeId, patch)
 
       return updatePageChildren(prev, nextChildren)
@@ -107,6 +123,8 @@ export default function EditorContextProvider({ children, pageId }) {
     if (!activeId || !overId || activeId === overId) return
 
     setPage((prev) => {
+      if (!prev) return prev;
+
       const rootNodes = prev.data.children ?? []
 
       const dragged = findNodeById(rootNodes, activeId)
@@ -131,16 +149,20 @@ export default function EditorContextProvider({ children, pageId }) {
   // --- Page actions ---
 
   function handleUpdatePage(patch) {
-    setPage(prev => ({
-      ...prev,
-      data: {
-        ...(prev.data ?? {}),
-        ...patch
-      }
-    }))
+    setPage(prev => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        data: {
+          ...(prev.data ?? {}),
+          ...patch
+        }
+      };
+    });
   }
 
-  async function handleSavePage(thumbnail = page.thumbnail ?? null) {
+  async function handleSavePage(thumbnail = page?.thumbnail ?? null) {
     if (!page?.id) return false
 
     const pageToSave = { ...page, thumbnail }
