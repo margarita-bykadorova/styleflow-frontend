@@ -1,12 +1,16 @@
-import { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./HomePage.css";
+import { DARK_VIDEOS, LIGHT_VIDEOS } from "../../assets/videos";
+import { ThemeContext } from "../../context/ThemeContext";
 
 const TAB_LABELS = ["Build Structure", "Style Visually", "Export Code"];
 
 export default function Home() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState(1);
+  const { theme } = React.useContext(ThemeContext);
+  const videos = theme === "dark" ? DARK_VIDEOS : LIGHT_VIDEOS;
+  const [activeTab, setActiveTab] = React.useState(1);
 
   return (
     <section className="home">
@@ -44,7 +48,21 @@ export default function Home() {
               {TAB_LABELS[activeTab]}
             </span>
           </div>
-          <div className="home-preview-body" />
+          <div className="home-preview-body">
+            <video
+              key={`${theme}-${activeTab}`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="home-preview-video"
+              onLoadedMetadata={(e) => {
+                e.currentTarget.playbackRate = 2;
+              }}
+            >
+              <source src={videos[activeTab]} type="video/mp4" />
+            </video>
+          </div>
         </div>
       </div>
 

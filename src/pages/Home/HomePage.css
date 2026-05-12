@@ -118,6 +118,14 @@
       var(--surface) 60%);
 }
 
+.home-preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left;
+  display: block;
+}
+
 /* --- Bento grid --- */
 
 .home-bento {
