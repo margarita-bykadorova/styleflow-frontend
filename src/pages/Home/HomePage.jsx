@@ -57,7 +57,7 @@ export default function Home() {
               playsInline
               className="home-preview-video"
               onLoadedMetadata={(e) => {
-                e.currentTarget.playbackRate = 2;
+                e.currentTarget.playbackRate = 2.5;
               }}
             >
               <source src={videos[activeTab]} type="video/mp4" />
