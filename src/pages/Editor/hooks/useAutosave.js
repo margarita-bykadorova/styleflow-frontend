@@ -8,7 +8,6 @@ export default function useAutosave(
   shadowCanvasRef,
   delay = 2000
 ) {
-  console.log({ uploadThumbnailFn, shadowCanvasRef })
   const [autosaveStatus, setAutosaveStatus] = React.useState("idle")
   const timerRef = React.useRef(null)
   const resetTimerRef = React.useRef(null)
