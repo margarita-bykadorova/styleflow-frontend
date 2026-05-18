@@ -1,7 +1,6 @@
 import React from "react"
 import { EditorContext } from "../EditorContext"
 import StructureNode from "./StructureNode"
-import ImportHtmlModal from "../components/ImportHtmlModal"
 import { CREATABLE_ELEMENT_TAGS, CREATABLE_SECTION_TAGS } from "../editorConstants"
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import {
@@ -12,6 +11,8 @@ import {
   useSensors,
   DragOverlay
 } from "@dnd-kit/core"
+
+const ImportHtmlModal = React.lazy(() => import("../components/ImportHtmlModal"));
 
 export default function StructurePanel() {
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
@@ -203,7 +204,11 @@ export default function StructurePanel() {
           Import HTML
         </button>
 
-        <ImportHtmlModal isOpen={modalIsOpen} onClose={closeModal} />
+        {modalIsOpen && (
+          <React.Suspense fallback={null}>
+            <ImportHtmlModal isOpen={modalIsOpen} onClose={closeModal} />
+          </React.Suspense>
+        )}
       </div>
     </section>
   )
