@@ -168,6 +168,17 @@ export default function EditorContextProvider({ children, pageId }) {
     const pageToSave = { ...page, thumbnail }
     const result = await authRequest((token) => updatePage(page.id, pageToSave, token))
 
+    if (!result.error && thumbnail) {
+      setPage(prev => {
+        if (!prev) return prev
+
+        return {
+          ...prev,
+          thumbnail,
+        }
+      })
+    }
+
     return !result.error
   }
 
