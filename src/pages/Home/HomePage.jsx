@@ -55,6 +55,7 @@ export default function Home() {
               muted
               loop
               playsInline
+              preload="metadata"
               className="home-preview-video"
               onLoadedMetadata={(e) => {
                 e.currentTarget.playbackRate = 2.5;
