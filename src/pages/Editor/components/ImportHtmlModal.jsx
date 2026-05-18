@@ -1,9 +1,14 @@
 import React from "react";
 import Modal from "react-modal";
-import Editor from "@monaco-editor/react";
 import { scanHtml, cleanHtml, buildEditorData } from "../utils/htmlImport";
 import { EditorContext } from "../EditorContext";
 import { ThemeContext } from "../../../context/ThemeContext";
+
+function loadMonacoEditor() {
+  return import("@monaco-editor/react");
+}
+
+const MonacoEditor = React.lazy(loadMonacoEditor);
 
 function ImportHtmlModal({ isOpen, onClose }) {
   const { page, setPage } = React.useContext(EditorContext)
@@ -17,6 +22,12 @@ function ImportHtmlModal({ isOpen, onClose }) {
   const fileInputRef = React.useRef(null);
   const editorRef = React.useRef(null);
   const monacoRef = React.useRef(null);
+
+  React.useEffect(() => {
+    if (isOpen) {
+      loadMonacoEditor();
+    }
+  }, [isOpen]);
 
   function handleEditorMount(editor, monaco) {
     editorRef.current = editor;
@@ -193,67 +204,69 @@ function ImportHtmlModal({ isOpen, onClose }) {
         <div className="import-html-editor-body">
           <div className="html-editor-container">
             <div className="html-editor-body">
-              <Editor
-                defaultLanguage="html"
-                theme={theme === 'light' ? 'light' : 'vs-dark'}
-                value={html}
-                onMount={handleEditorMount}
-                onChange={(value) => setHtml(value ?? "")}
-                options={{
-                  minimap: { enabled: false },
-                  fontSize: 14,
-                  wordWrap: "on",
-                  automaticLayout: true,
-                }}
-              />
+              <React.Suspense fallback={<div className="html-editor-loading">Loading editor…</div>}>
+                <MonacoEditor
+                  defaultLanguage="html"
+                  theme={theme === "light" ? "light" : "vs-dark"}
+                  value={html}
+                  onMount={handleEditorMount}
+                  onChange={(value) => setHtml(value ?? "")}
+                  options={{
+                    minimap: { enabled: false },
+                    fontSize: 14,
+                    wordWrap: "on",
+                    automaticLayout: true,
+                  }}
+                />
+              </React.Suspense>
             </div>
 
-          <div className="import-html-warnings">
-            {!scanResult ? (
-              <p>No scan results yet.</p>
-            ) : (
-              <>
-                {scanResult.unsupported.length > 0 && (
-                  <div>
-                    <p className="warnings-title">Unsupported tags (will be removed)</p>
-                    <ul>
-                      {scanResult.unsupported.map(tag => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {scanResult.ignored.length > 0 && (
-                  <div>
-                    <p className="warnings-title">Inline tags (will be flattened)</p>
-                    <ul>
-                      {scanResult.ignored.map(tag => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {scanResult.structureWarnings.length > 0 && (
-                  <div>
-                    <p className="warnings-title">Structure issues</p>
-                    <ul>
-                      {scanResult.structureWarnings.map((msg, index) => (
-                        <li key={index}>{msg}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {scanResult.unsupported.length === 0 &&
-                  scanResult.ignored.length === 0 &&
-                  scanResult.structureWarnings.length === 0 && (
-                    <p>No issues found.</p>
+            <div className="import-html-warnings">
+              {!scanResult ? (
+                <p>No scan results yet.</p>
+              ) : (
+                <>
+                  {scanResult.unsupported.length > 0 && (
+                    <div>
+                      <p className="warnings-title">Unsupported tags (will be removed)</p>
+                      <ul>
+                        {scanResult.unsupported.map(tag => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
-              </>
-            )}
-          </div>
+
+                  {scanResult.ignored.length > 0 && (
+                    <div>
+                      <p className="warnings-title">Inline tags (will be flattened)</p>
+                      <ul>
+                        {scanResult.ignored.map(tag => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {scanResult.structureWarnings.length > 0 && (
+                    <div>
+                      <p className="warnings-title">Structure issues</p>
+                      <ul>
+                        {scanResult.structureWarnings.map((msg, index) => (
+                          <li key={index}>{msg}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {scanResult.unsupported.length === 0 &&
+                    scanResult.ignored.length === 0 &&
+                    scanResult.structureWarnings.length === 0 && (
+                      <p>No issues found.</p>
+                    )}
+                </>
+              )}
+            </div>
           </div>
 
           <div className="modal-actions">
