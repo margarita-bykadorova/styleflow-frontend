@@ -171,6 +171,7 @@ export default function EditorContextProvider({ children, pageId }) {
     if (!result.error && thumbnail) {
       setPage(prev => {
         if (!prev) return prev
+        if (prev.thumbnail === thumbnail) return prev;
 
         return {
           ...prev,
