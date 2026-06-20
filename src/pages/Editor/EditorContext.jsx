@@ -2,6 +2,7 @@ import React from "react"
 import { AuthContext } from "../../context/AuthContext"
 import { getPage, updatePage, uploadThumbnail } from "../../api"
 import { insertNodeAt, getDropTarget, isDescendant } from "./utils/nodeDrag"
+import { addClassStyle, updateClassStyle } from "./utils/classStyles"
 import {
   updatePageChildren,
   findNodeById,
@@ -50,6 +51,8 @@ export default function EditorContextProvider({ children, pageId }) {
       const data = result.data;
       data.data = data.data ?? {};
       data.data.styles = data.data.styles ?? {};
+      data.data.tw = data.data.tw ?? {};
+      data.data.classStyles = data.data.classStyles ?? {};
       data.data.children = data.data.children ?? [];
 
       setPage(data);
@@ -73,6 +76,14 @@ export default function EditorContextProvider({ children, pageId }) {
     setSelected(selection)
   }
 
+  function handleUpdateClassStyle(className, patch) {
+    setPage((prev) => {
+      if (!prev) return prev
+
+      return updateClassStyle(prev, className, patch)
+    })
+  }
+
   function handleAddNode(parentId = null, nodeType, tag) {
     const newNode = createNode(nodes, nodeType, tag)
 
@@ -84,7 +95,9 @@ export default function EditorContextProvider({ children, pageId }) {
         ? addChild(currentChildren, parentId, newNode)
         : [...currentChildren, newNode]
 
-      return updatePageChildren(prev, nextChildren)
+      const nextPage = updatePageChildren(prev, nextChildren)
+
+      return addClassStyle(nextPage, newNode.className)
     })
 
     setSelected({ type: nodeType, id: newNode.id })
@@ -202,6 +215,7 @@ export default function EditorContextProvider({ children, pageId }) {
       findNodeById,
       findParentNode,
       handleSelect,
+      handleUpdateClassStyle,
       handleAddNode,
       handleDeleteNode,
       handleUpdatePage,

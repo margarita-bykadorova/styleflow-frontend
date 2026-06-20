@@ -4,19 +4,39 @@ import * as Controls from "../controls"
 import PropGroup from "./PropGroup"
 
 export default function PropertiesElement() {
-  const { nodes, selected, handleUpdateNode, findNodeById, findParentNode } = React.useContext(EditorContext)
+  const {
+    page,
+    nodes,
+    selected,
+    handleUpdateNode,
+    handleUpdateClassStyle,
+    findNodeById,
+    findParentNode
+  } = React.useContext(EditorContext)
 
   const element = findNodeById(nodes, selected?.id)
   const parent = findParentNode(nodes, selected?.id)
   if (!element) return null
 
+  const classStyle = page?.data?.classStyles?.[element.className] ?? { styles: {}, tw: {} }
+  const parentClassStyle = page?.data?.classStyles?.[parent?.className] ?? { styles: {}, tw: {} }
   const attrs = element.attrs || {}
   const attrEntries = Object.entries(attrs)
   const tag = (element.tag || "").toLowerCase()
   const hasContent = !["img", "input"].includes(tag)
 
-  function handlePatch(patch) {
+  function handleNodePatch(patch) {
     handleUpdateNode(element.id, patch)
+  }
+
+  function handleStylePatch(patch) {
+    handleUpdateClassStyle(element.className, patch)
+  }
+
+  const styleControlProps = {
+    tw: classStyle.tw,
+    styles: classStyle.styles,
+    onPatch: handleStylePatch,
   }
 
   return (
@@ -26,13 +46,13 @@ export default function PropertiesElement() {
 
         <Controls.ClassNameControl
           className={element.className}
-          onPatch={handlePatch}
+          onPatch={handleNodePatch}
         />
 
         {tag === "img" &&
           <Controls.ImageUploadControl
             attrs={attrs}
-            onPatch={handlePatch}
+            onPatch={handleNodePatch}
           />
         }
 
@@ -43,7 +63,7 @@ export default function PropertiesElement() {
               type="text"
               value={value ?? ""}
               onChange={(e) => {
-                handleUpdateNode(element.id, {
+                handleNodePatch({
                   attrs: { ...attrs, [key]: e.target.value }
                 })
               }}
@@ -54,156 +74,62 @@ export default function PropertiesElement() {
         {hasContent &&
           <Controls.ContentControl
             content={element.content}
-            onPatch={handlePatch}
+            onPatch={handleNodePatch}
           />
         }
       </PropGroup>
 
       {tag !== "img" &&
         <PropGroup nodeId={element.id} groupName="typography" title="Typography">
-
-          <Controls.FontFamilyControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={handlePatch}
-          />
-
-          <Controls.FontSizeControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={handlePatch}
-          />
-
-          <Controls.FontWeightControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={handlePatch}
-          />
-
-          <Controls.TextAlignControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={handlePatch}
-          />
-
-          <Controls.TextColorControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={handlePatch}
-          />
+          <Controls.FontFamilyControl {...styleControlProps} />
+          <Controls.FontSizeControl {...styleControlProps} />
+          <Controls.FontWeightControl {...styleControlProps} />
+          <Controls.TextAlignControl {...styleControlProps} />
+          <Controls.TextColorControl {...styleControlProps} />
         </PropGroup>
       }
 
-      {(parent?.styles?.display === "flex") && (
+      {(parentClassStyle.styles?.display === "flex") && (
         <PropGroup nodeId={element.id} groupName="layout" title="Layout">
-          <Controls.FlexControl
-            tw={element.tw}
-            styles={element.styles}
-            onPatch={handlePatch}
-          />
+          <Controls.FlexControl {...styleControlProps} />
         </PropGroup>
       )}
 
       <PropGroup nodeId={element.id} groupName="sizing" title="Sizing">
-
-        <Controls.WidthControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
-
-        <Controls.HeightControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
+        <Controls.WidthControl {...styleControlProps} />
+        <Controls.HeightControl {...styleControlProps} />
 
         {tag === "img" &&
           <>
-            <Controls.AspectRatioControl
-              tw={element.tw}
-              styles={element.styles}
-              onPatch={handlePatch}
-            />
-
-            <Controls.ObjectFitControl
-              tw={element.tw}
-              styles={element.styles}
-              onPatch={handlePatch}
-            />
-
-            <Controls.ObjectPositionControl
-              tw={element.tw}
-              styles={element.styles}
-              onPatch={handlePatch}
-            />
+            <Controls.AspectRatioControl {...styleControlProps} />
+            <Controls.ObjectFitControl {...styleControlProps} />
+            <Controls.ObjectPositionControl {...styleControlProps} />
           </>
         }
       </PropGroup>
 
-
       <PropGroup nodeId={element.id} groupName="spacing" title="Spacing">
-
         <Controls.SpacingControl
           type="padding"
           key={`${selected?.id}-padding`}
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
+          {...styleControlProps}
         />
 
         <Controls.SpacingControl
           type="margin"
           key={`${selected?.id}-margin`}
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
+          {...styleControlProps}
         />
       </PropGroup>
 
       <PropGroup nodeId={element.id} groupName="box" title="Box styling">
-
-        <Controls.BackgroundControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
-
-        <Controls.OpacityControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
-
-        <Controls.BorderStyleControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
-
-        <Controls.BorderWidthControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
-
-        <Controls.BorderColorControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
-
-        <Controls.BorderRadiusControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
-
-        <Controls.BoxShadowControl
-          tw={element.tw}
-          styles={element.styles}
-          onPatch={handlePatch}
-        />
+        <Controls.BackgroundControl {...styleControlProps} />
+        <Controls.OpacityControl {...styleControlProps} />
+        <Controls.BorderStyleControl {...styleControlProps} />
+        <Controls.BorderWidthControl {...styleControlProps} />
+        <Controls.BorderColorControl {...styleControlProps} />
+        <Controls.BorderRadiusControl {...styleControlProps} />
+        <Controls.BoxShadowControl {...styleControlProps} />
       </PropGroup>
 
     </div>

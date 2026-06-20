@@ -75,7 +75,6 @@ export function createNode(nodes = [], nodeType, tag) {
       type: "section",
       tag,
       className: getNextClassName(nodes, "section-"),
-      styles: {},
       children: [],
     }
   }
@@ -86,7 +85,6 @@ export function createNode(nodes = [], nodeType, tag) {
     tag,
     className: getNextClassName(nodes, "element-"),
     content: "",
-    styles: {},
     attrs: getDefaultAttrs(tag),
   }
 }

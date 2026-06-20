@@ -4,10 +4,11 @@ import CanvasElement from "./CanvasElement"
 import { SUPPORTED_SECTION_TAGS } from "../editorConstants"
 
 export default function CanvasSection({ section, showHighlight }) {
-  const { selected, handleSelect } = React.useContext(EditorContext)
+  const { page, selected, handleSelect } = React.useContext(EditorContext)
 
   const tag = (section.tag || "").toLowerCase().trim()
   const Tag = SUPPORTED_SECTION_TAGS.includes(tag) ? tag : "div"
+  const classStyle = page?.data?.classStyles?.[section.className] ?? { styles: {}, tw: {} }
 
   const childEl = (section.children ?? []).map(node =>
     node.type === "section" ? (
@@ -35,7 +36,7 @@ export default function CanvasSection({ section, showHighlight }) {
   return (
     <Tag
       className={`canvas-section ${isSelected ? "is-selected" : ""}`}
-      style={section.styles}
+      style={classStyle.styles}
       onClick={onSelect}
     >
       {childEl}

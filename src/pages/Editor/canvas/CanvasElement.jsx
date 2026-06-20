@@ -3,7 +3,7 @@ import { EditorContext } from "../EditorContext"
 import { SUPPORTED_ELEMENT_TAGS } from "../editorConstants";
 
 export default function CanvasElement({ element, showHighlight }) {
-  const { selected, handleSelect } = React.useContext(EditorContext)
+  const { page, selected, handleSelect } = React.useContext(EditorContext)
 
   const tag = (element.tag || "").toLowerCase().trim();
   const Tag = SUPPORTED_ELEMENT_TAGS.includes(tag) ? tag : "div";
@@ -17,7 +17,7 @@ export default function CanvasElement({ element, showHighlight }) {
 
   const sharedElementProps = {
     className: `canvas-element ${isSelected ? "is-selected" : ""}`,
-    style: element.styles ?? {},
+    style: page?.data?.classStyles?.[element.className]?.styles ?? {},
     onClick: handleClick,
   };
 
