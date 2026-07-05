@@ -792,3 +792,79 @@
 .prop-chevron.open {
   transform: rotate(90deg);
 }
+
+
+/* =========================
+   AI Assistant modal
+========================= */
+
+.ai-modal {
+  position: fixed;
+  z-index: 40;
+
+  width: 26rem;
+  height: 32rem;
+
+  background: color-mix(in srgb, var(--surface-container) 92%, transparent);
+  backdrop-filter: blur(24px);
+  color: var(--on-surface);
+
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 25%, transparent);
+  border-radius: 0.375rem;
+  box-shadow: 0 0 32px -4px color-mix(in srgb, var(--on-surface) 10%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 20%, transparent);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  cursor: move;
+}
+
+.ai-modal-title {
+  text-align: left;
+}
+
+.ai-modal-header h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.ai-modal-header p {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--on-surface-variant) 75%, transparent);
+}
+
+.ai-modal-body {
+  flex: 1;
+  padding: 1.5rem;
+  overflow: auto;
+}
+
+.ai-empty-message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--on-surface-variant) 75%, transparent);
+}
+
+.ai-modal-input-row {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--outline-variant) 20%, transparent);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ai-modal-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+}
