@@ -1,15 +1,18 @@
 import React from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { ThemeContext } from "../context/ThemeContext";
 
 const THEME_ICONS = { light: 'light_mode', dark: 'dark_mode' }
 
-export default function Header({ variant = "default" }) {
+export default function Header({ variant = "default", onOpenAi }) {
   const navigate = useNavigate();
-  const location = useLocation();
   const { isLoggedIn, logout } = React.useContext(AuthContext)
   const { theme, cycleTheme } = React.useContext(ThemeContext)
+
+  const isHome = variant === "home";
+  const isEditor = variant === "editor";
+  const isDashboard = variant === "dashboard";
 
   async function handleLogout() {
     navigate("/", { replace: true });
@@ -24,18 +27,24 @@ export default function Header({ variant = "default" }) {
         </span>
 
         <div className="nav-actions">
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={cycleTheme}
-            title={`Theme: ${theme}`}
-          >
+          {isEditor && (
+            <button className="icon-btn" onClick={onOpenAi} title="AI Assistant" >
+              <span className="material-symbols-outlined">auto_awesome</span>
+            </button>
+          )}
+
+          <button className="icon-btn" onClick={cycleTheme} title={`Theme: ${theme}`} >
             <span className="material-symbols-outlined">{THEME_ICONS[theme]}</span>
           </button>
 
           {isLoggedIn ? (
             <>
-              {location.pathname !== '/pages' && <Link to="/pages" className="nav-link-button">My Pages</Link>}
+              {!isDashboard && (
+                <Link to="/pages" className="nav-link-button">
+                  My Pages
+                </Link>
+              )}
+
               <button type="button" className="icon-btn" onClick={handleLogout} title="Logout">
                 <span className="material-symbols-outlined">logout</span>
               </button>
@@ -46,7 +55,7 @@ export default function Header({ variant = "default" }) {
                 Login
               </button>
 
-              {variant === "home" ? (
+              {isHome ? (
                 <button className="btn-primary nav-cta" onClick={() => navigate("/signup")}>
                   Get Started
                 </button>
