@@ -802,9 +802,6 @@
   position: fixed;
   z-index: 40;
 
-  width: 26rem;
-  height: 32rem;
-
   background: color-mix(in srgb, var(--surface-container) 92%, transparent);
   backdrop-filter: blur(24px);
   color: var(--on-surface);
@@ -867,4 +864,84 @@
   flex: 1;
   min-width: 0;
   padding: 0.45rem 0.55rem;
+}
+
+.ai-modal-resize {
+  position: absolute;
+  z-index: 2;
+}
+
+.ai-modal-resize-top {
+  top: 0;
+  left: 0.5rem;
+  right: 0.5rem;
+  height: 0.4rem;
+  cursor: ns-resize;
+}
+
+.ai-modal-resize-right {
+  top: 0.5rem;
+  right: 0;
+  bottom: 0.5rem;
+  width: 0.4rem;
+  cursor: ew-resize;
+}
+
+.ai-modal-resize-bottom {
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 0.4rem;
+  cursor: ns-resize;
+}
+
+.ai-modal-resize-left {
+  top: 0.5rem;
+  left: 0;
+  bottom: 0.5rem;
+  width: 0.4rem;
+  cursor: ew-resize;
+}
+
+.ai-modal-resize-top-left,
+.ai-modal-resize-top-right,
+.ai-modal-resize-bottom-left,
+.ai-modal-resize-bottom-right {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.ai-modal-resize-top-left {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+.ai-modal-resize-top-right {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+.ai-modal-resize-bottom-left {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+
+.ai-modal-resize-bottom-right {
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
+}
+
+.ai-modal-resize-bottom-right::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1px solid color-mix(in srgb, var(--on-surface-variant) 50%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--on-surface-variant) 50%, transparent);
 }

@@ -14,6 +14,24 @@ export const PANEL = {
   DEFAULT_WIDTH: 256 // 16rem
 }
 
+export const FLOATING_MODAL = {
+  MIN_WIDTH: 320, // 20rem
+  MIN_HEIGHT: 360, // 22.5rem
+  DEFAULT_WIDTH: 416, // 26rem
+  DEFAULT_HEIGHT: 512 // 32rem
+}
+
+export const RESIZE_DIRECTIONS = [
+  "top",
+  "right",
+  "bottom",
+  "left",
+  "top-left",
+  "top-right",
+  "bottom-left",
+  "bottom-right",
+]
+
 // CSS helpers
 export const SIDES = ["Top", "Right", "Bottom", "Left"]
 

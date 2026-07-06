@@ -1,10 +1,15 @@
-import useDraggableModal from "../hooks/useDraggableModal";
+import useFloatingModal from "../hooks/useFloatingModal";
+import { RESIZE_DIRECTIONS } from "../editorConstants";
 
 export default function AiAssistantModal({ onClose }) {
-  const { modalRef, x, y, startDrag } = useDraggableModal();
+  const { modalRef, x, y, width, height, startDrag, startResize } = useFloatingModal();
 
   return (
-    <div ref={modalRef} className="ai-modal" style={{ left: x, top: y }}>
+    <div
+      ref={modalRef}
+      className="ai-modal"
+      style={{ left: x, top: y, width, height }}
+    >
       <div className="ai-modal-header" onMouseDown={startDrag}>
         <div className="ai-modal-title">
           <h2>AI Assistant</h2>
@@ -28,7 +33,7 @@ export default function AiAssistantModal({ onClose }) {
         </p>
       </div>
 
-      <form className="ai-modal-input-row">
+      <form className="ai-modal-input-row" onSubmit={(event) => event.preventDefault()}>
         <input
           type="text"
           placeholder="Ask AI to improve this design..."
@@ -38,6 +43,14 @@ export default function AiAssistantModal({ onClose }) {
           Send
         </button>
       </form>
+
+      {RESIZE_DIRECTIONS.map((direction) => (
+        <div
+          key={direction}
+          className={`ai-modal-resize ai-modal-resize-${direction}`}
+          onMouseDown={(event) => startResize(event, direction)}
+        />
+      ))}
     </div>
   );
 }
