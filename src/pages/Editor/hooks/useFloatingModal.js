@@ -9,8 +9,8 @@ function clamp(value, min, max) {
 export default function useFloatingModal() {
   const modalRef = React.useRef(null);
 
-  const [xRaw, setX] = useLocalStorage("aiModalX", 800);
-  const [yRaw, setY] = useLocalStorage("aiModalY", 200);
+  const [xRaw, setX] = useLocalStorage("aiModalX", FLOATING_MODAL.DEFAULT_X);
+  const [yRaw, setY] = useLocalStorage("aiModalY", FLOATING_MODAL.DEFAULT_Y);
   const [widthRaw, setWidth] = useLocalStorage("aiModalWidth", FLOATING_MODAL.DEFAULT_WIDTH);
   const [heightRaw, setHeight] = useLocalStorage("aiModalHeight", FLOATING_MODAL.DEFAULT_HEIGHT);
 

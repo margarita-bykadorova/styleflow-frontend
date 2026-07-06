@@ -18,7 +18,9 @@ export const FLOATING_MODAL = {
   MIN_WIDTH: 320, // 20rem
   MIN_HEIGHT: 360, // 22.5rem
   DEFAULT_WIDTH: 416, // 26rem
-  DEFAULT_HEIGHT: 512 // 32rem
+  DEFAULT_HEIGHT: 512, // 32rem
+  DEFAULT_X: 800,
+  DEFAULT_Y: 200,
 }
 
 export const RESIZE_DIRECTIONS = [
