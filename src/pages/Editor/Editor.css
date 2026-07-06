@@ -843,14 +843,54 @@
 
 .ai-modal-body {
   flex: 1;
-  padding: 1.5rem;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow-y: auto;
 }
 
 .ai-empty-message {
   margin: 0;
   font-size: 0.9rem;
   color: color-mix(in srgb, var(--on-surface-variant) 75%, transparent);
+}
+
+.ai-message-row {
+  display: flex;
+}
+
+.ai-message-row-user {
+  justify-content: flex-end;
+}
+
+.ai-message-row-assistant {
+  justify-content: flex-start;
+}
+
+.ai-message {
+  max-width: min(85%, 45rem);
+  padding: 0.75rem 0.9rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.ai-message-user {
+  background: var(--primary-container);
+  color: var(--on-primary);
+  border-bottom-right-radius: 0.3rem;
+}
+
+.ai-message-assistant {
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+  border: 1px solid color-mix(in srgb,
+      var(--outline-variant) 25%,
+      transparent);
+  border-bottom-left-radius: 0.3rem;
 }
 
 .ai-modal-input-row {

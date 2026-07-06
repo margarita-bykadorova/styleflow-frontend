@@ -192,3 +192,14 @@ export function logoutRequest() {
     method: "POST",
   });
 }
+
+
+// --- AI API ---
+
+export function getStyleSuggestion(prompt, token) {
+  return request(`${BASE_URL}/ai/style-suggestion`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt }),
+  }, token);
+}

@@ -1,8 +1,51 @@
+import React from "react";
 import useFloatingModal from "../hooks/useFloatingModal";
 import { RESIZE_DIRECTIONS } from "../editorConstants";
+import { getStyleSuggestion } from "../../../api";
 
 export default function AiAssistantModal({ onClose }) {
   const { modalRef, x, y, width, height, startDrag, startResize } = useFloatingModal();
+  const [messages, setMessages] = React.useState([]);
+  const [prompt, setPrompt] = React.useState("");
+  const [isLoading, setIsLoading] = React.useState(false);
+  const messagesEndRef = React.useRef(null);
+
+  React.useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }, [messages, isLoading]);
+
+  function addMessage(role, content) {
+    setMessages((prev) => [
+      ...prev,
+      { role, content },
+    ]);
+  }
+
+  async function handleSend(e) {
+    e.preventDefault();
+
+    const userMessage = prompt.trim();
+    if (!userMessage) return;
+
+    addMessage("user", userMessage);
+    setPrompt("");
+    setIsLoading(true);
+
+    try {
+      const { data, error } = await getStyleSuggestion(userMessage);
+
+      if (error) {
+        addMessage("assistant", "Something went wrong");
+        return;
+      }
+
+      addMessage("assistant", data.suggestion);
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   return (
     <div
@@ -28,18 +71,44 @@ export default function AiAssistantModal({ onClose }) {
       </div>
 
       <div className="ai-modal-body">
-        <p className="ai-empty-message">
-          Tell me what you want to improve on this page.
-        </p>
+        {messages.length === 0 && (
+          <p className="ai-empty-message">
+            Tell me what you want to improve on this page.
+          </p>
+        )}
+
+        {messages.map((message, index) => (
+          <div
+            key={index}
+            className={`ai-message-row ai-message-row-${message.role}`}
+          >
+            <div className={`ai-message ai-message-${message.role}`}>
+              {message.content}
+            </div>
+          </div>
+        ))}
+
+        {isLoading && (
+          <div className="ai-message-row ai-message-row-assistant">
+            <div className="ai-message ai-message-assistant">
+              Thinking...
+            </div>
+          </div>
+        )}
+
+        <div ref={messagesEndRef} />
       </div>
 
-      <form className="ai-modal-input-row" onSubmit={(event) => event.preventDefault()}>
+      <form className="ai-modal-input-row" onSubmit={handleSend}>
         <input
           type="text"
+          value={prompt}
+          onChange={(event) => setPrompt(event.target.value)}
           placeholder="Ask AI to improve this design..."
+          disabled={isLoading}
         />
 
-        <button type="submit" className="btn-secondary">
+        <button type="submit" className="btn-secondary" disabled={isLoading}>
           Send
         </button>
       </form>
