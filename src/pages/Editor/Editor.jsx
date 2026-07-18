@@ -1,6 +1,7 @@
 import "./Editor.css";
 import React from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useOutletContext } from "react-router-dom";
+import AiAssistantModal from "./components/AiAssistantModal";
 import StructurePanel from "./structure/StructurePanel";
 import CanvasPanel from "./canvas/CanvasPanel";
 import PropertiesPanel from "./properties/PropertiesPanel";
@@ -11,15 +12,19 @@ import useAutosave from "./hooks/useAutosave";
 
 export default function Editor() {
   const { id } = useParams();
+  const { showAi, closeAi } = useOutletContext();
 
   return (
     <EditorContextProvider pageId={id}>
-      <EditorContent />
+      <EditorContent
+        showAi={showAi}
+        closeAi={closeAi}
+      />
     </EditorContextProvider>
   );
 }
 
-function EditorContent() {
+function EditorContent({ showAi, closeAi }) {
   const {
     page,
     loading,
@@ -50,33 +55,37 @@ function EditorContent() {
   }
 
   return (
-    <div className="editor-page">
-      <div
-        className="editor-screen"
-        style={{ gridTemplateColumns: `${leftWidth}px 0.25rem 1fr 0.25rem ${rightWidth}px` }}
-      >
-        <StructurePanel />
-
+    <>
+      <div className="editor-page">
         <div
-          className="resize-handle"
-          onMouseDown={(event) => startResize(event, "left")}
-          aria-hidden="true"
-        />
+          className="editor-screen"
+          style={{ gridTemplateColumns: `${leftWidth}px 0.25rem 1fr 0.25rem ${rightWidth}px` }}
+        >
+          <StructurePanel />
 
-        <CanvasPanel shadowCanvasRef={shadowCanvasRef} />
+          <div
+            className="resize-handle"
+            onMouseDown={(event) => startResize(event, "left")}
+            aria-hidden="true"
+          />
 
-        <div
-          className="resize-handle"
-          onMouseDown={(event) => startResize(event, "right")}
-          aria-hidden="true"
-        />
+          <CanvasPanel shadowCanvasRef={shadowCanvasRef} />
 
-        <PropertiesPanel
-          autosaveStatus={autosaveStatus}
-          onRetryAutosave={retryAutosave}
-          onExport={handleExport}
-        />
+          <div
+            className="resize-handle"
+            onMouseDown={(event) => startResize(event, "right")}
+            aria-hidden="true"
+          />
+
+          <PropertiesPanel
+            autosaveStatus={autosaveStatus}
+            onRetryAutosave={retryAutosave}
+            onExport={handleExport}
+          />
+        </div>
       </div>
-    </div>
+
+      {showAi && <AiAssistantModal onClose={closeAi} />}
+    </>
   );
 }

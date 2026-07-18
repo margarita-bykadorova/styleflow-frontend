@@ -1,7 +1,6 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
 import Header from "../../components/Header";
-import AiAssistantModal from "./components/AiAssistantModal";
 
 export default function EditorLayout() {
   const [showAi, setShowAi] = React.useState(false);
@@ -14,14 +13,13 @@ export default function EditorLayout() {
       />
 
       <main className="app-main">
-        <Outlet />
-      </main>
-
-      {showAi && (
-        <AiAssistantModal
-          onClose={() => setShowAi(false)}
+        <Outlet
+          context={{
+            showAi,
+            closeAi: () => setShowAi(false),
+          }}
         />
-      )}
+      </main>
     </div>
   );
 }
