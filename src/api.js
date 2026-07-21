@@ -196,10 +196,10 @@ export function logoutRequest() {
 
 // --- AI API ---
 
-export function getStyleSuggestion(prompt, token) {
+export function getStyleSuggestion(messages, page, token) {
   return request(`${BASE_URL}/ai/style-suggestion`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt }),
+    body: JSON.stringify({ messages, page }),
   }, token);
 }

@@ -2,8 +2,10 @@ import React from "react";
 import useFloatingModal from "../hooks/useFloatingModal";
 import { RESIZE_DIRECTIONS } from "../editorConstants";
 import { getStyleSuggestion } from "../../../api";
+import { EditorContext } from "../EditorContext"
 
 export default function AiAssistantModal({ onClose }) {
+  const { page } = React.useContext(EditorContext);
   const { modalRef, x, y, width, height, startDrag, startResize } = useFloatingModal();
   const [messages, setMessages] = React.useState([]);
   const [prompt, setPrompt] = React.useState("");
@@ -16,11 +18,8 @@ export default function AiAssistantModal({ onClose }) {
     });
   }, [messages, isLoading]);
 
-  function addMessage(role, content) {
-    setMessages((prev) => [
-      ...prev,
-      { role, content },
-    ]);
+  function addMessage(message) {
+    setMessages((prev) => [...prev, message]);
   }
 
   async function handleSend(e) {
@@ -29,19 +28,44 @@ export default function AiAssistantModal({ onClose }) {
     const userMessage = prompt.trim();
     if (!userMessage) return;
 
-    addMessage("user", userMessage);
+    const conversationHistory = [
+      ...messages,
+      { role: "user", type: "message", message: userMessage },
+    ];
+
+    const apiMessages = conversationHistory.map((message) => ({
+      role: message.role,
+      content:
+        message.type === "message"
+          ? message.message
+          : JSON.stringify({
+            type: message.type,
+            summary: message.suggestion.summary,
+            followUp: message.suggestion.followUp,
+            patch: message.suggestion.patch,
+          }),
+    }));
+
+    setMessages(conversationHistory);
     setPrompt("");
     setIsLoading(true);
 
     try {
-      const { data, error } = await getStyleSuggestion(userMessage);
+      const { data, error } = await getStyleSuggestion(
+        apiMessages,
+        page.data
+      );
 
       if (error) {
-        addMessage("assistant", "Something went wrong");
+        addMessage({
+          role: "assistant",
+          type: "message",
+          message: "Something went wrong",
+        });
         return;
       }
 
-      addMessage("assistant", data.suggestion);
+      addMessage({ role: "assistant", ...data.response });
     } finally {
       setIsLoading(false);
     }
@@ -83,7 +107,21 @@ export default function AiAssistantModal({ onClose }) {
             className={`ai-message-row ai-message-row-${message.role}`}
           >
             <div className={`ai-message ai-message-${message.role}`}>
-              {message.content}
+              {message.type === "message" && message.message}
+
+              {message.type === "suggestion" && message.suggestion && (
+                <>
+                  <p>{message.suggestion.summary}</p>
+
+                  <pre className="ai-message-patch">
+                    {JSON.stringify(message.suggestion.patch, null, 2)}
+                  </pre>
+
+                  {message.suggestion.followUp && (
+                    <p>{message.suggestion.followUp}</p>
+                  )}
+                </>
+              )}
             </div>
           </div>
         ))}
