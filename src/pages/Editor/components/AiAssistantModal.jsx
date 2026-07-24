@@ -5,7 +5,7 @@ import { getStyleSuggestion } from "../../../api";
 import { EditorContext } from "../EditorContext"
 
 export default function AiAssistantModal({ onClose }) {
-  const { page } = React.useContext(EditorContext);
+  const { page, saveAiSession, discardAiSession } = React.useContext(EditorContext);
   const { modalRef, x, y, width, height, startDrag, startResize } = useFloatingModal();
   const [messages, setMessages] = React.useState([]);
   const [prompt, setPrompt] = React.useState("");
@@ -71,6 +71,16 @@ export default function AiAssistantModal({ onClose }) {
     }
   }
 
+  function handleSaveAndClose() {
+    saveAiSession()
+    onClose()
+  }
+
+  function handleDiscardAndClose() {
+    discardAiSession()
+    onClose()
+  }
+
   return (
     <div
       ref={modalRef}
@@ -96,9 +106,10 @@ export default function AiAssistantModal({ onClose }) {
 
       <div className="ai-modal-body">
         {messages.length === 0 && (
-          <p className="ai-empty-message">
-            Tell me what you want to improve on this page.
-          </p>
+          <div className="ai-empty-message">
+            <p>A temporary version of your page has been created.</p>
+            <p>AI suggestions and your manual edits won't affect the original page until you save them.</p>
+          </div>
         )}
 
         {messages.map((message, index) => (
@@ -150,6 +161,24 @@ export default function AiAssistantModal({ onClose }) {
           Send
         </button>
       </form>
+
+      <div className="ai-modal-actions">
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleDiscardAndClose}
+        >
+          Discard & close
+        </button>
+
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={handleSaveAndClose}
+        >
+          Save & close
+        </button>
+      </div>
 
       {RESIZE_DIRECTIONS.map((direction) => (
         <div

@@ -7,7 +7,7 @@ import PropertiesPage from "./PropertiesPage"
 import { CHIP_LABEL } from "../editorConstants"
 
 export default function PropertiesPanel({ autosaveStatus, onRetryAutosave, onExport }) {
-  const { selected } = React.useContext(EditorContext)
+  const { isAiSession, selected } = React.useContext(EditorContext)
 
   return (
     <PropertiesUIProvider>
@@ -35,7 +35,12 @@ export default function PropertiesPanel({ autosaveStatus, onRetryAutosave, onExp
           >
             {CHIP_LABEL[autosaveStatus] ?? "No changes to save"}
           </button>
-          <button className="btn-primary properties-footer-btn" onClick={onExport}>
+          <button
+            className={`properties-footer-btn ${isAiSession ? "btn-ghost" : "btn-primary"}`}
+            disabled={isAiSession}
+            title={isAiSession ? "Unavailable during an AI session" : undefined}
+            onClick={onExport}
+          >
             Export code
           </button>
         </div>

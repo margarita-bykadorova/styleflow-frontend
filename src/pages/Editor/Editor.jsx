@@ -26,21 +26,32 @@ export default function Editor() {
 
 function EditorContent({ showAi, closeAi }) {
   const {
+    originalPage,
     page,
+    isAiSession,
+    startAiSession,
     loading,
     error,
     handleSavePage,
     handleUploadThumbnail,
   } = React.useContext(EditorContext)
+
   const navigate = useNavigate();
   const { leftWidth, rightWidth, startResize } = useResizablePanels();
   const shadowCanvasRef = React.useRef(null);
+
   const { autosaveStatus, retryAutosave } = useAutosave(
-    page,
+    originalPage,
     handleSavePage,
     handleUploadThumbnail,
     shadowCanvasRef
   )
+
+  React.useEffect(() => {
+    if (showAi) {
+      startAiSession()
+    }
+  }, [showAi, startAiSession])
 
   if (loading) return <p>Loading page…</p>;
   if (error === "not_found") return <NotFound />;
@@ -85,7 +96,9 @@ function EditorContent({ showAi, closeAi }) {
         </div>
       </div>
 
-      {showAi && <AiAssistantModal onClose={closeAi} />}
+      {showAi && isAiSession && (
+        <AiAssistantModal onClose={closeAi} />
+      )}
     </>
   );
 }

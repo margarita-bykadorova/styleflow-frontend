@@ -816,12 +816,13 @@
 }
 
 .ai-modal-header {
-  padding: 1.5rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 20%, transparent);
+  padding: 1rem 1.5rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   cursor: move;
+  background: var(--surface-container);
 }
 
 .ai-modal-title {
@@ -895,7 +896,8 @@
 
 .ai-modal-input-row {
   padding: 1rem 1.5rem;
-  border-top: 1px solid color-mix(in srgb, var(--outline-variant) 20%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
   display: flex;
   gap: 0.5rem;
 }
@@ -904,6 +906,19 @@
   flex: 1;
   min-width: 0;
   padding: 0.45rem 0.55rem;
+}
+
+.ai-modal-actions {
+  padding: 0.75rem 1.5rem 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  background: var(--surface-container);
+}
+
+.ai-modal-actions button {
+  min-height: 2.25rem;
 }
 
 .ai-modal-resize {
