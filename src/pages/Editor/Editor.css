@@ -806,7 +806,7 @@
   backdrop-filter: blur(24px);
   color: var(--on-surface);
 
-  border: 1px solid color-mix(in srgb, var(--outline-variant) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
   border-radius: 0.375rem;
   box-shadow: 0 0 32px -4px color-mix(in srgb, var(--on-surface) 10%, transparent);
 
@@ -819,27 +819,55 @@
   padding: 1rem 1.5rem 0.75rem;
   border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  flex-direction: column;
   cursor: move;
   background: var(--surface-container);
 }
 
-.ai-modal-title {
-  text-align: left;
+.ai-modal-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .ai-modal-header h2 {
   margin: 0;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .ai-modal-header p {
   margin: 0.25rem 0 0;
   font-size: 0.85rem;
   color: color-mix(in srgb, var(--on-surface-variant) 75%, transparent);
+  text-align: left;
+}
+
+.ai-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  margin-right: -0.6rem;
+}
+
+.ai-modal-minimized .ai-modal-header {
+  padding: 1rem 1.5rem 0.75rem;
+  border-bottom: none;
+}
+
+.ai-modal-header-actions .icon-btn {
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  padding: 0.25rem;
+}
+
+.ai-modal-header-actions .material-symbols-outlined {
+  font-size: 1.25rem;
 }
 
 .ai-modal-body {

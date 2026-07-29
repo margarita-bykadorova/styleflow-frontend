@@ -3,6 +3,7 @@ import { AuthContext } from "../../context/AuthContext"
 import { getPage, updatePage, uploadThumbnail } from "../../api"
 import { insertNodeAt, getDropTarget, isDescendant } from "./utils/nodeDrag"
 import { addClassStyle, updateClassStyle } from "./utils/classStyles"
+import { applyAiPatch } from "./utils/aiPatch"
 import {
   updatePageChildren,
   findNodeById,
@@ -20,6 +21,7 @@ export default function EditorContextProvider({ children, pageId }) {
   const { authRequest } = React.useContext(AuthContext)
   const [originalPage, setOriginalPage] = React.useState(null)
   const [aiPage, setAiPage] = React.useState(null)
+  const [aiPageBeforePatch, setAiPageBeforePatch] = React.useState(null)
   const [selected, setSelected] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(null);
@@ -87,11 +89,13 @@ export default function EditorContextProvider({ children, pageId }) {
   function startAiSession() {
     if (!originalPage || aiPage) return
 
+    setAiPageBeforePatch(null)
     setAiPage(structuredClone(originalPage))
   }
 
   function discardAiSession() {
     setAiPage(null)
+    setAiPageBeforePatch(null)
   }
 
   function saveAiSession() {
@@ -99,6 +103,30 @@ export default function EditorContextProvider({ children, pageId }) {
 
     setOriginalPage(aiPage)
     setAiPage(null)
+    setAiPageBeforePatch(null)
+  }
+
+  function handlePreviewAiPatch(patch) {
+    if (!aiPage || !patch) return
+
+    setAiPageBeforePatch(aiPage)
+
+    setAiPage((prev) => {
+      if (!prev) return prev
+
+      return applyAiPatch(prev, patch)
+    })
+  }
+
+  function handleAcceptAiPatch() {
+    setAiPageBeforePatch(null)
+  }
+
+  function handleRejectAiPatch() {
+    if (!aiPageBeforePatch) return
+
+    setAiPage(aiPageBeforePatch)
+    setAiPageBeforePatch(null)
   }
 
   // --- Node actions ---
@@ -244,6 +272,9 @@ export default function EditorContextProvider({ children, pageId }) {
       startAiSession,
       discardAiSession,
       saveAiSession,
+      handlePreviewAiPatch,
+      handleAcceptAiPatch,
+      handleRejectAiPatch,
       loading,
       error,
       nodes,

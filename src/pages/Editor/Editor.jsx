@@ -12,19 +12,37 @@ import useAutosave from "./hooks/useAutosave";
 
 export default function Editor() {
   const { id } = useParams();
-  const { showAi, closeAi } = useOutletContext();
+  const {
+    showAi,
+    isAiMinimized,
+    focusAiRequest,
+    minimizeAi,
+    restoreAi,
+    closeAi,
+  } = useOutletContext();
 
   return (
     <EditorContextProvider pageId={id}>
       <EditorContent
         showAi={showAi}
+        isAiMinimized={isAiMinimized}
+        focusAiRequest={focusAiRequest}
+        minimizeAi={minimizeAi}
+        restoreAi={restoreAi}
         closeAi={closeAi}
       />
     </EditorContextProvider>
   );
 }
 
-function EditorContent({ showAi, closeAi }) {
+function EditorContent({
+  showAi,
+  isAiMinimized,
+  focusAiRequest,
+  minimizeAi,
+  restoreAi,
+  closeAi,
+}) {
   const {
     originalPage,
     page,
@@ -97,7 +115,13 @@ function EditorContent({ showAi, closeAi }) {
       </div>
 
       {showAi && isAiSession && (
-        <AiAssistantModal onClose={closeAi} />
+        <AiAssistantModal
+          isMinimized={isAiMinimized}
+          focusAiRequest={focusAiRequest}
+          onMinimize={minimizeAi}
+          onRestore={restoreAi}
+          onClose={closeAi}
+        />
       )}
     </>
   );

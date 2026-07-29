@@ -2,13 +2,29 @@ import React from "react";
 import useFloatingModal from "../hooks/useFloatingModal";
 import { RESIZE_DIRECTIONS } from "../editorConstants";
 import { getStyleSuggestion } from "../../../api";
-import { EditorContext } from "../EditorContext"
+import { EditorContext } from "../EditorContext";
+import { nanoid } from "nanoid";
 
-export default function AiAssistantModal({ onClose }) {
-  const { page, saveAiSession, discardAiSession } = React.useContext(EditorContext);
+export default function AiAssistantModal({
+  isMinimized,
+  focusAiRequest,
+  onMinimize,
+  onRestore,
+  onClose,
+}) {
+  const {
+    page,
+    handlePreviewAiPatch,
+    handleAcceptAiPatch,
+    handleRejectAiPatch,
+    saveAiSession,
+    discardAiSession,
+  } = React.useContext(EditorContext)
+
   const { modalRef, x, y, width, height, startDrag, startResize } = useFloatingModal();
   const [messages, setMessages] = React.useState([]);
   const [prompt, setPrompt] = React.useState("");
+  const [pendingSuggestionId, setPendingSuggestionId] = React.useState(null)
   const [isLoading, setIsLoading] = React.useState(false);
   const messagesEndRef = React.useRef(null);
 
@@ -18,8 +34,32 @@ export default function AiAssistantModal({ onClose }) {
     });
   }, [messages, isLoading]);
 
+  React.useEffect(() => {
+    if (!isMinimized) {
+      modalRef.current?.focus();
+    }
+  }, [focusAiRequest, isMinimized, modalRef]);
+
+  function handleRequestClose() {
+    const confirmed = window.confirm(
+      "Are you sure you want to close the assistant? Your page changes will not be saved."
+    );
+
+    if (!confirmed) return;
+
+    discardAiSession();
+    onClose();
+  }
+
   function addMessage(message) {
-    setMessages((prev) => [...prev, message]);
+    const newMessage = {
+      hidden: false,
+      ...message,
+      id: nanoid(),
+    }
+
+    setMessages((prev) => [...prev, newMessage])
+    return newMessage
   }
 
   async function handleSend(e) {
@@ -28,10 +68,18 @@ export default function AiAssistantModal({ onClose }) {
     const userMessage = prompt.trim();
     if (!userMessage) return;
 
+    const newUserMessage = {
+      id: nanoid(),
+      hidden: false,
+      role: "user",
+      type: "message",
+      message: userMessage,
+    }
+
     const conversationHistory = [
       ...messages,
-      { role: "user", type: "message", message: userMessage },
-    ];
+      newUserMessage,
+    ]
 
     const apiMessages = conversationHistory.map((message) => ({
       role: message.role,
@@ -39,6 +87,7 @@ export default function AiAssistantModal({ onClose }) {
         message.type === "message"
           ? message.message
           : JSON.stringify({
+            id: message.id,
             type: message.type,
             summary: message.suggestion.summary,
             followUp: message.suggestion.followUp,
@@ -65,10 +114,44 @@ export default function AiAssistantModal({ onClose }) {
         return;
       }
 
-      addMessage({ role: "assistant", ...data.response });
+      const response = data.response
+
+      const assistantMessage = addMessage({
+        role: "assistant",
+        ...response,
+      })
+
+      if (
+        assistantMessage.type === "suggestion" &&
+        assistantMessage.suggestion
+      ) {
+        handlePreviewAiPatch(assistantMessage.suggestion.patch)
+        setPendingSuggestionId(assistantMessage.id)
+      }
+
     } finally {
       setIsLoading(false);
     }
+  }
+
+  function handleAcceptSuggestion() {
+    handleAcceptAiPatch()
+    setPendingSuggestionId(null)
+  }
+
+  function handleRejectSuggestion() {
+    if (!pendingSuggestionId) return
+
+    handleRejectAiPatch()
+
+    addMessage({
+      role: "user",
+      type: "message",
+      message: `Suggestion "${pendingSuggestionId}" was rejected by the user. Avoid repeating the same changes unless the user asks for them.`,
+      hidden: true,
+    })
+
+    setPendingSuggestionId(null)
   }
 
   function handleSaveAndClose() {
@@ -84,109 +167,146 @@ export default function AiAssistantModal({ onClose }) {
   return (
     <div
       ref={modalRef}
-      className="ai-modal"
-      style={{ left: x, top: y, width, height }}
+      className={`ai-modal ${isMinimized ? "ai-modal-minimized" : ""}`}
+      style={{
+        left: x,
+        top: y,
+        width,
+        height: isMinimized ? "auto" : height,
+      }}
+      tabIndex={-1}
     >
       <div className="ai-modal-header" onMouseDown={startDrag}>
-        <div className="ai-modal-title">
+        <div className="ai-modal-header-top">
           <h2>AI Assistant</h2>
-          <p>Ask for layout and style suggestions</p>
+
+          <div className="ai-modal-header-actions">
+            <button
+              type="button"
+              className="icon-btn"
+              onMouseDown={(event) => event.stopPropagation()}
+              onClick={isMinimized ? onRestore : onMinimize}
+              title={isMinimized ? "Expand AI Assistant" : "Minimize AI Assistant"}
+            >
+              <span className="material-symbols-outlined">
+                {isMinimized ? "expand_content" : "minimize"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="icon-btn"
+              onMouseDown={(event) => event.stopPropagation()}
+              onClick={handleRequestClose}
+              title="Close AI Assistant"
+            >
+              <span className="material-symbols-outlined">close</span>
+            </button>
+          </div>
         </div>
 
-        <button
-          type="button"
-          className="icon-btn"
-          onMouseDown={(event) => event.stopPropagation()}
-          onClick={onClose}
-          title="Close AI Assistant"
-        >
-          <span className="material-symbols-outlined">close</span>
-        </button>
-      </div>
-
-      <div className="ai-modal-body">
-        {messages.length === 0 && (
-          <div className="ai-empty-message">
-            <p>A temporary version of your page has been created.</p>
-            <p>AI suggestions and your manual edits won't affect the original page until you save them.</p>
-          </div>
+        {!isMinimized && (
+          <p>Ask for layout and style suggestions</p>
         )}
-
-        {messages.map((message, index) => (
-          <div
-            key={index}
-            className={`ai-message-row ai-message-row-${message.role}`}
-          >
-            <div className={`ai-message ai-message-${message.role}`}>
-              {message.type === "message" && message.message}
-
-              {message.type === "suggestion" && message.suggestion && (
-                <>
-                  <p>{message.suggestion.summary}</p>
-
-                  <pre className="ai-message-patch">
-                    {JSON.stringify(message.suggestion.patch, null, 2)}
-                  </pre>
-
-                  {message.suggestion.followUp && (
-                    <p>{message.suggestion.followUp}</p>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-        ))}
-
-        {isLoading && (
-          <div className="ai-message-row ai-message-row-assistant">
-            <div className="ai-message ai-message-assistant">
-              Thinking...
-            </div>
-          </div>
-        )}
-
-        <div ref={messagesEndRef} />
       </div>
 
-      <form className="ai-modal-input-row" onSubmit={handleSend}>
-        <input
-          type="text"
-          value={prompt}
-          onChange={(event) => setPrompt(event.target.value)}
-          placeholder="Ask AI to improve this design..."
-          disabled={isLoading}
-        />
+      {!isMinimized && (
+        <>
+          <div className="ai-modal-body">
+            {messages.length === 0 && (
+              <div className="ai-empty-message">
+                <p>A temporary version of your page has been created.</p>
+                <p>AI suggestions and your manual edits won't affect the original page until you save them.</p>
+              </div>
+            )}
 
-        <button type="submit" className="btn-secondary" disabled={isLoading}>
-          Send
-        </button>
-      </form>
+            {messages
+              .filter((message) => !message.hidden)
+              .map((message) => (
+                <div
+                  key={message.id}
+                  className={`ai-message-row ai-message-row-${message.role}`}
+                >
+                  <div className={`ai-message ai-message-${message.role}`}>
+                    {message.type === "message" && message.message}
 
-      <div className="ai-modal-actions">
-        <button
-          type="button"
-          className="btn-secondary"
-          onClick={handleDiscardAndClose}
-        >
-          Discard & close
-        </button>
+                    {message.type === "suggestion" && message.suggestion && (
+                      <>
+                        <p>{message.suggestion.summary}</p>
 
-        <button
-          type="button"
-          className="btn-primary"
-          onClick={handleSaveAndClose}
-        >
-          Save & close
-        </button>
-      </div>
+                        {message.suggestion.followUp && (
+                          <p>{message.suggestion.followUp}</p>
+                        )}
 
-      {RESIZE_DIRECTIONS.map((direction) => (
-        <div
-          key={direction}
-          className={`ai-modal-resize ai-modal-resize-${direction}`}
-          onMouseDown={(event) => startResize(event, direction)}
-        />
-      ))}
+                        {message.id === pendingSuggestionId && (
+                          <div className="ai-message-actions">
+                            <button type="button" onClick={handleRejectSuggestion} >
+                              Reject
+                            </button>
+
+                            <button type="button" onClick={handleAcceptSuggestion} >
+                              Accept
+                            </button>
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+            {isLoading && (
+              <div className="ai-message-row ai-message-row-assistant">
+                <div className="ai-message ai-message-assistant">
+                  Thinking...
+                </div>
+              </div>
+            )}
+
+            <div ref={messagesEndRef} />
+          </div>
+
+          <form className="ai-modal-input-row" onSubmit={handleSend}>
+            <input
+              type="text"
+              value={prompt}
+              onChange={(event) => setPrompt(event.target.value)}
+              placeholder="Ask AI to improve this design..."
+              disabled={isLoading}
+            />
+
+            <button type="submit" className="btn-secondary" disabled={isLoading}>
+              Send
+            </button>
+          </form>
+
+          <div className="ai-modal-actions">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={handleDiscardAndClose}
+            >
+              Discard & close
+            </button>
+
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={handleSaveAndClose}
+            >
+              Save & close
+            </button>
+          </div>
+
+          {RESIZE_DIRECTIONS.map((direction) => (
+            <div
+              key={direction}
+              className={`ai-modal-resize ai-modal-resize-${direction}`}
+              onMouseDown={(event) => startResize(event, direction)}
+            />
+          ))}
+        </>
+      )}
     </div>
   );
 }
