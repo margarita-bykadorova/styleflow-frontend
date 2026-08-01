@@ -73,10 +73,6 @@ export const SUPPORTED_SECTION_TAGS = [
   "main",
   "article",
   "form",
-  "ul",
-  "ol",
-  "li",
-  "select"
 ];
 
 // supported leaf elements → type: "element"
@@ -90,7 +86,6 @@ export const SUPPORTED_ELEMENT_TAGS = [
   "input",
   "textarea",
   "label",
-  "option",
   "br"
 ];
 

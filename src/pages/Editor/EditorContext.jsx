@@ -3,7 +3,7 @@ import { AuthContext } from "../../context/AuthContext"
 import { getPage, updatePage, uploadThumbnail } from "../../api"
 import { insertNodeAt, getDropTarget, isDescendant } from "./utils/nodeDrag"
 import { addClassStyle, updateClassStyle } from "./utils/classStyles"
-import { applyAiPatch } from "./utils/aiPatch"
+import { applyAiStyleSuggestion, applyAiStructureSuggestion } from "./utils/aiSuggestions"
 import {
   updatePageChildren,
   findNodeById,
@@ -114,7 +114,19 @@ export default function EditorContextProvider({ children, pageId }) {
     setAiPage((prev) => {
       if (!prev) return prev
 
-      return applyAiPatch(prev, patch)
+      return applyAiStyleSuggestion(prev, patch)
+    })
+  }
+
+  function handlePreviewAiStructure(structurePage) {
+    if (!aiPage || !structurePage) return
+
+    setAiPageBeforePatch(aiPage)
+
+    setAiPage((prev) => {
+      if (!prev) return prev
+
+      return applyAiStructureSuggestion(prev, structurePage)
     })
   }
 
@@ -273,6 +285,7 @@ export default function EditorContextProvider({ children, pageId }) {
       discardAiSession,
       saveAiSession,
       handlePreviewAiPatch,
+      handlePreviewAiStructure,
       handleAcceptAiPatch,
       handleRejectAiPatch,
       loading,

@@ -15,6 +15,7 @@ export default function AiAssistantModal({
   const {
     page,
     handlePreviewAiPatch,
+    handlePreviewAiStructure,
     handleAcceptAiPatch,
     handleRejectAiPatch,
     saveAiSession,
@@ -27,6 +28,8 @@ export default function AiAssistantModal({
   const [pendingSuggestionId, setPendingSuggestionId] = React.useState(null)
   const [isLoading, setIsLoading] = React.useState(false);
   const messagesEndRef = React.useRef(null);
+
+  console.log(JSON.stringify(page, null, 2))
 
   React.useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -81,19 +84,36 @@ export default function AiAssistantModal({
       newUserMessage,
     ]
 
-    const apiMessages = conversationHistory.map((message) => ({
-      role: message.role,
-      content:
-        message.type === "message"
-          ? message.message
-          : JSON.stringify({
+    const apiMessages = conversationHistory.map((message) => {
+      if (message.type === "message") {
+        return {
+          role: message.role,
+          content: message.message,
+        };
+      }
+
+      if (message.type === "styleSuggestion") {
+        return {
+          role: message.role,
+          content: JSON.stringify({
             id: message.id,
             type: message.type,
-            summary: message.suggestion.summary,
-            followUp: message.suggestion.followUp,
-            patch: message.suggestion.patch,
+            summary: message.styleSuggestion.summary,
+            followUp: message.styleSuggestion.followUp,
           }),
-    }));
+        };
+      }
+
+      return {
+        role: message.role,
+        content: JSON.stringify({
+          id: message.id,
+          type: message.type,
+          summary: message.structureSuggestion.summary,
+          followUp: message.structureSuggestion.followUp,
+        }),
+      };
+    });
 
     setMessages(conversationHistory);
     setPrompt("");
@@ -122,11 +142,22 @@ export default function AiAssistantModal({
       })
 
       if (
-        assistantMessage.type === "suggestion" &&
-        assistantMessage.suggestion
+        assistantMessage.type === "styleSuggestion" &&
+        assistantMessage.styleSuggestion
       ) {
-        handlePreviewAiPatch(assistantMessage.suggestion.patch)
-        setPendingSuggestionId(assistantMessage.id)
+        handlePreviewAiPatch(assistantMessage.styleSuggestion.patch);
+        setPendingSuggestionId(assistantMessage.id);
+      }
+
+      if (
+        assistantMessage.type === "structureSuggestion" &&
+        assistantMessage.structureSuggestion
+      ) {
+        handlePreviewAiStructure(
+          assistantMessage.structureSuggestion.page
+        );
+
+        setPendingSuggestionId(assistantMessage.id);
       }
 
     } finally {
@@ -230,27 +261,63 @@ export default function AiAssistantModal({
                   <div className={`ai-message ai-message-${message.role}`}>
                     {message.type === "message" && message.message}
 
-                    {message.type === "suggestion" && message.suggestion && (
-                      <>
-                        <p>{message.suggestion.summary}</p>
+                    {message.type === "styleSuggestion" &&
+                      message.styleSuggestion && (
+                        <>
+                          <p>{message.styleSuggestion.summary}</p>
 
-                        {message.suggestion.followUp && (
-                          <p>{message.suggestion.followUp}</p>
-                        )}
+                          {message.styleSuggestion.followUp && (
+                            <p>{message.styleSuggestion.followUp}</p>
+                          )}
 
-                        {message.id === pendingSuggestionId && (
-                          <div className="ai-message-actions">
-                            <button type="button" onClick={handleRejectSuggestion} >
-                              Reject
-                            </button>
+                          {message.id === pendingSuggestionId && (
+                            <div className="ai-message-actions">
+                              <button
+                                type="button"
+                                onClick={handleRejectSuggestion}
+                              >
+                                Reject
+                              </button>
 
-                            <button type="button" onClick={handleAcceptSuggestion} >
-                              Accept
-                            </button>
-                          </div>
-                        )}
-                      </>
-                    )}
+                              <button
+                                type="button"
+                                onClick={handleAcceptSuggestion}
+                              >
+                                Accept
+                              </button>
+                            </div>
+                          )}
+                        </>
+                      )}
+
+                    {message.type === "structureSuggestion" &&
+                      message.structureSuggestion && (
+                        <>
+                          <p>{message.structureSuggestion.summary}</p>
+
+                          {message.structureSuggestion.followUp && (
+                            <p>{message.structureSuggestion.followUp}</p>
+                          )}
+
+                          {message.id === pendingSuggestionId && (
+                            <div className="ai-message-actions">
+                              <button
+                                type="button"
+                                onClick={handleRejectSuggestion}
+                              >
+                                Reject
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={handleAcceptSuggestion}
+                              >
+                                Accept
+                              </button>
+                            </div>
+                          )}
+                        </>
+                      )}
                   </div>
                 </div>
               ))}
