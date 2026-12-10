@@ -3,6 +3,7 @@ import useFloatingModal from "../hooks/useFloatingModal";
 import { RESIZE_DIRECTIONS } from "../editorConstants";
 import { getStyleSuggestion } from "../../../api";
 import { EditorContext } from "../EditorContext";
+import { AuthContext } from "../../../context/AuthContext";
 import { nanoid } from "nanoid";
 
 export default function AiAssistantModal({
@@ -21,6 +22,7 @@ export default function AiAssistantModal({
     saveAiSession,
     discardAiSession,
   } = React.useContext(EditorContext)
+  const { authRequest } = React.useContext(AuthContext)
 
   const { modalRef, x, y, width, height, startDrag, startResize } = useFloatingModal();
   const [messages, setMessages] = React.useState([]);
@@ -28,8 +30,6 @@ export default function AiAssistantModal({
   const [pendingSuggestionId, setPendingSuggestionId] = React.useState(null)
   const [isLoading, setIsLoading] = React.useState(false);
   const messagesEndRef = React.useRef(null);
-
-  console.log(JSON.stringify(page, null, 2))
 
   React.useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -120,9 +120,8 @@ export default function AiAssistantModal({
     setIsLoading(true);
 
     try {
-      const { data, error } = await getStyleSuggestion(
-        apiMessages,
-        page.data
+      const { data, error } = await authRequest((token) =>
+        getStyleSuggestion(apiMessages, page.data, token)
       );
 
       if (error) {
