@@ -187,10 +187,10 @@ export function refreshRequest() {
   });
 }
 
-export function logoutRequest() {
+export function logoutRequest(token) {
   return request(`${BASE_URL}/auth/logout`, {
     method: "POST",
-  });
+  }, token);
 }
 
 
