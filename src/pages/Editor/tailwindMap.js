@@ -14,10 +14,10 @@ export const FONT_SIZE = {
 };
 
 export const FONT_WEIGHT = {
-  "font-normal": 400,
-  "font-medium": 500,
-  "font-semibold": 600,
-  "font-bold": 700,
+  "font-normal": "400",
+  "font-medium": "500",
+  "font-semibold": "600",
+  "font-bold": "700",
 };
 
 export const TEXT_ALIGN = {

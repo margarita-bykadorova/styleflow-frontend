@@ -792,3 +792,239 @@
 .prop-chevron.open {
   transform: rotate(90deg);
 }
+
+
+/* =========================
+   AI Assistant modal
+========================= */
+
+.ai-modal {
+  position: fixed;
+  z-index: 40;
+
+  background: color-mix(in srgb, var(--surface-container) 92%, transparent);
+  backdrop-filter: blur(24px);
+  color: var(--on-surface);
+
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  border-radius: 0.375rem;
+  box-shadow: 0 0 32px -4px color-mix(in srgb, var(--on-surface) 10%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-modal-header {
+  padding: 1rem 1.5rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+  display: flex;
+  flex-direction: column;
+  cursor: move;
+  background: var(--surface-container);
+}
+
+.ai-modal-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ai-modal-header h2 {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ai-modal-header p {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--on-surface-variant) 75%, transparent);
+  text-align: left;
+}
+
+.ai-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  margin-right: -0.6rem;
+}
+
+.ai-modal-minimized .ai-modal-header {
+  padding: 1rem 1.5rem 0.75rem;
+  border-bottom: none;
+}
+
+.ai-modal-header-actions .icon-btn {
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  padding: 0.25rem;
+}
+
+.ai-modal-header-actions .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.ai-modal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.ai-empty-message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--on-surface-variant) 75%, transparent);
+}
+
+.ai-message-row {
+  display: flex;
+}
+
+.ai-message-row-user {
+  justify-content: flex-end;
+}
+
+.ai-message-row-assistant {
+  justify-content: flex-start;
+}
+
+.ai-message {
+  max-width: min(85%, 45rem);
+  padding: 0.75rem 0.9rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.ai-message-user {
+  background: var(--primary-container);
+  color: var(--on-primary);
+  border-bottom-right-radius: 0.3rem;
+}
+
+.ai-message-assistant {
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+  border: 1px solid color-mix(in srgb,
+      var(--outline-variant) 25%,
+      transparent);
+  border-bottom-left-radius: 0.3rem;
+}
+
+.ai-modal-input-row {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ai-modal-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+}
+
+.ai-modal-actions {
+  padding: 0.75rem 1.5rem 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  background: var(--surface-container);
+}
+
+.ai-modal-actions button {
+  min-height: 2.25rem;
+}
+
+.ai-modal-resize {
+  position: absolute;
+  z-index: 2;
+}
+
+.ai-modal-resize-top {
+  top: 0;
+  left: 0.5rem;
+  right: 0.5rem;
+  height: 0.4rem;
+  cursor: ns-resize;
+}
+
+.ai-modal-resize-right {
+  top: 0.5rem;
+  right: 0;
+  bottom: 0.5rem;
+  width: 0.4rem;
+  cursor: ew-resize;
+}
+
+.ai-modal-resize-bottom {
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 0.4rem;
+  cursor: ns-resize;
+}
+
+.ai-modal-resize-left {
+  top: 0.5rem;
+  left: 0;
+  bottom: 0.5rem;
+  width: 0.4rem;
+  cursor: ew-resize;
+}
+
+.ai-modal-resize-top-left,
+.ai-modal-resize-top-right,
+.ai-modal-resize-bottom-left,
+.ai-modal-resize-bottom-right {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.ai-modal-resize-top-left {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+.ai-modal-resize-top-right {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+.ai-modal-resize-bottom-left {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+
+.ai-modal-resize-bottom-right {
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
+}
+
+.ai-modal-resize-bottom-right::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1px solid color-mix(in srgb, var(--on-surface-variant) 50%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--on-surface-variant) 50%, transparent);
+}

@@ -38,7 +38,7 @@ export default function AuthContextProvider({ children }) {
   }, [setToken]);
 
   const logout = React.useCallback(async () => {
-    const result = await logoutRequest()
+    const result = await logoutRequest(tokenRef.current)
 
     if (!result.error) {
       tokenRef.current = "";

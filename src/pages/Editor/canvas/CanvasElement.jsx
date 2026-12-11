@@ -46,5 +46,16 @@ export default function CanvasElement({ element, showHighlight }) {
     );
   }
 
+  if (Tag === "textarea") {
+    return (
+      <textarea
+        {...sharedElementProps}
+        {...attrs}
+        defaultValue={element.content || ""}
+        disabled
+      />
+    );
+  }
+
   return <Tag {...sharedElementProps} {...attrs}>{element.content}</Tag>;
 }

@@ -3,6 +3,7 @@ import { AuthContext } from "../../context/AuthContext"
 import { getPage, updatePage, uploadThumbnail } from "../../api"
 import { insertNodeAt, getDropTarget, isDescendant } from "./utils/nodeDrag"
 import { addClassStyle, updateClassStyle } from "./utils/classStyles"
+import { applyAiStyleSuggestion, applyAiStructureSuggestion } from "./utils/aiSuggestions"
 import {
   updatePageChildren,
   findNodeById,
@@ -18,11 +19,16 @@ export { EditorContext }
 
 export default function EditorContextProvider({ children, pageId }) {
   const { authRequest } = React.useContext(AuthContext)
-  const [page, setPage] = React.useState(null);
+  const [originalPage, setOriginalPage] = React.useState(null)
+  const [aiPage, setAiPage] = React.useState(null)
+  const [aiPageBeforePatch, setAiPageBeforePatch] = React.useState(null)
   const [selected, setSelected] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(null);
+
+  const page = aiPage ?? originalPage
   const nodes = page?.data?.children ?? [];
+  const isAiSession = aiPage !== null
 
   // --- Load page ---
 
@@ -32,7 +38,7 @@ export default function EditorContextProvider({ children, pageId }) {
     let cancelled = false;
 
     async function load() {
-      setPage(null);
+      setOriginalPage(null);
       setSelected(null);
       setError(null);
       setLoading(true);
@@ -42,7 +48,7 @@ export default function EditorContextProvider({ children, pageId }) {
       if (cancelled) return;
 
       if (result.error) {
-        setPage(null);
+        setOriginalPage(null);
         setError(result.error.status === 404 ? "not_found" : "failed");
         setLoading(false);
         return;
@@ -55,7 +61,7 @@ export default function EditorContextProvider({ children, pageId }) {
       data.data.classStyles = data.data.classStyles ?? {};
       data.data.children = data.data.children ?? [];
 
-      setPage(data);
+      setOriginalPage(data);
       setLoading(false);
     }
 
@@ -70,6 +76,71 @@ export default function EditorContextProvider({ children, pageId }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pageId]);
 
+  function setActivePage(value) {
+    if (isAiSession) {
+      setAiPage(value)
+    } else {
+      setOriginalPage(value)
+    }
+  }
+
+  // --- AI session helpers ---
+
+  function startAiSession() {
+    if (!originalPage || aiPage) return
+
+    setAiPageBeforePatch(null)
+    setAiPage(structuredClone(originalPage))
+  }
+
+  function discardAiSession() {
+    setAiPage(null)
+    setAiPageBeforePatch(null)
+  }
+
+  function saveAiSession() {
+    if (!aiPage) return
+
+    setOriginalPage(aiPage)
+    setAiPage(null)
+    setAiPageBeforePatch(null)
+  }
+
+  function handlePreviewAiPatch(patch) {
+    if (!aiPage || !patch) return
+
+    setAiPageBeforePatch(aiPage)
+
+    setAiPage((prev) => {
+      if (!prev) return prev
+
+      return applyAiStyleSuggestion(prev, patch)
+    })
+  }
+
+  function handlePreviewAiStructure(structurePage) {
+    if (!aiPage || !structurePage) return
+
+    setAiPageBeforePatch(aiPage)
+
+    setAiPage((prev) => {
+      if (!prev) return prev
+
+      return applyAiStructureSuggestion(prev, structurePage)
+    })
+  }
+
+  function handleAcceptAiPatch() {
+    setAiPageBeforePatch(null)
+  }
+
+  function handleRejectAiPatch() {
+    if (!aiPageBeforePatch) return
+
+    setAiPage(aiPageBeforePatch)
+    setAiPageBeforePatch(null)
+  }
+
   // --- Node actions ---
 
   function handleSelect(selection) {
@@ -77,7 +148,7 @@ export default function EditorContextProvider({ children, pageId }) {
   }
 
   function handleUpdateClassStyle(className, patch) {
-    setPage((prev) => {
+    setActivePage((prev) => {
       if (!prev) return prev
 
       return updateClassStyle(prev, className, patch)
@@ -87,7 +158,7 @@ export default function EditorContextProvider({ children, pageId }) {
   function handleAddNode(parentId = null, nodeType, tag) {
     const newNode = createNode(nodes, nodeType, tag)
 
-    setPage((prev) => {
+    setActivePage((prev) => {
       if (!prev) return prev;
 
       const currentChildren = prev.data.children ?? []
@@ -111,7 +182,7 @@ export default function EditorContextProvider({ children, pageId }) {
     )
     if (!confirmed) return
 
-    setPage((prev) => {
+    setActivePage((prev) => {
       if (!prev) return prev;
 
       const nextChildren = removeNode(prev.data.children ?? [], nodeId)
@@ -123,7 +194,7 @@ export default function EditorContextProvider({ children, pageId }) {
   }
 
   function handleUpdateNode(nodeId, patch) {
-    setPage((prev) => {
+    setActivePage((prev) => {
       if (!prev) return prev;
 
       const nextChildren = updateNode(prev.data.children ?? [], nodeId, patch)
@@ -135,7 +206,7 @@ export default function EditorContextProvider({ children, pageId }) {
   function handleReorderNode(activeId, overId, dropPosition = "before") {
     if (!activeId || !overId || activeId === overId) return
 
-    setPage((prev) => {
+    setActivePage((prev) => {
       if (!prev) return prev;
 
       const rootNodes = prev.data.children ?? []
@@ -162,7 +233,7 @@ export default function EditorContextProvider({ children, pageId }) {
   // --- Page actions ---
 
   function handleUpdatePage(patch) {
-    setPage(prev => {
+    setActivePage(prev => {
       if (!prev) return prev;
 
       return {
@@ -175,14 +246,14 @@ export default function EditorContextProvider({ children, pageId }) {
     });
   }
 
-  async function handleSavePage(thumbnail = page?.thumbnail ?? null) {
-    if (!page?.id) return false
+  async function handleSavePage(thumbnail = originalPage?.thumbnail ?? null) {
+    if (!originalPage?.id) return false
 
-    const pageToSave = { ...page, thumbnail }
-    const result = await authRequest((token) => updatePage(page.id, pageToSave, token))
+    const pageToSave = { ...originalPage, thumbnail }
+    const result = await authRequest((token) => updatePage(originalPage.id, pageToSave, token))
 
     if (!result.error && thumbnail) {
-      setPage(prev => {
+      setOriginalPage(prev => {
         if (!prev) return prev
         if (prev.thumbnail === thumbnail) return prev;
 
@@ -197,17 +268,26 @@ export default function EditorContextProvider({ children, pageId }) {
   }
 
   async function handleUploadThumbnail(file) {
-    if (!page?.id) {
+    if (!originalPage?.id) {
       return { data: null, error: { message: "Page is not loaded" } }
     }
 
-    return authRequest((token) => uploadThumbnail(page.id, file, token))
+    return authRequest((token) => uploadThumbnail(originalPage.id, file, token))
   }
 
   return (
     <EditorContext.Provider value={{
+      originalPage,
       page,
-      setPage,
+      setPage: setActivePage,
+      isAiSession,
+      startAiSession,
+      discardAiSession,
+      saveAiSession,
+      handlePreviewAiPatch,
+      handlePreviewAiStructure,
+      handleAcceptAiPatch,
+      handleRejectAiPatch,
       loading,
       error,
       nodes,

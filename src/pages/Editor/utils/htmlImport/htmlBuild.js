@@ -154,7 +154,6 @@ function buildEditorNode(node, getClassName) {
       type: "section",
       tag,
       className: getClassName(node, "section"),
-      styles: {},
       children: buildEditorChildren(node.childNodes ?? [], getClassName),
     };
   }
@@ -165,7 +164,6 @@ function buildEditorNode(node, getClassName) {
       type: "element",
       tag,
       className: getClassName(node, "element"),
-      styles: {},
       attrs: getNodeAttrs(node),
       content: SELF_CLOSING_TAGS.includes(tag) ? "" : getTextContent(node),
     };
@@ -185,6 +183,8 @@ export function buildEditorData(html, options = {}) {
   return {
     version: 2,
     styles: {},
+    tw: {},
+    classStyles: {},
     children: buildEditorChildren(fragment.childNodes ?? [], getClassName),
   };
 }

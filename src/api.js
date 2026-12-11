@@ -187,8 +187,19 @@ export function refreshRequest() {
   });
 }
 
-export function logoutRequest() {
+export function logoutRequest(token) {
   return request(`${BASE_URL}/auth/logout`, {
     method: "POST",
-  });
+  }, token);
+}
+
+
+// --- AI API ---
+
+export function getStyleSuggestion(messages, page, token) {
+  return request(`${BASE_URL}/ai/suggestion`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages, page }),
+  }, token);
 }

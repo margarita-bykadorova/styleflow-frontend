@@ -14,6 +14,26 @@ export const PANEL = {
   DEFAULT_WIDTH: 256 // 16rem
 }
 
+export const FLOATING_MODAL = {
+  MIN_WIDTH: 320, // 20rem
+  MIN_HEIGHT: 360, // 22.5rem
+  DEFAULT_WIDTH: 416, // 26rem
+  DEFAULT_HEIGHT: 512, // 32rem
+  DEFAULT_X: 800,
+  DEFAULT_Y: 200,
+}
+
+export const RESIZE_DIRECTIONS = [
+  "top",
+  "right",
+  "bottom",
+  "left",
+  "top-left",
+  "top-right",
+  "bottom-left",
+  "bottom-right",
+]
+
 // CSS helpers
 export const SIDES = ["Top", "Right", "Bottom", "Left"]
 
@@ -53,10 +73,6 @@ export const SUPPORTED_SECTION_TAGS = [
   "main",
   "article",
   "form",
-  "ul",
-  "ol",
-  "li",
-  "select"
 ];
 
 // supported leaf elements → type: "element"
@@ -70,7 +86,6 @@ export const SUPPORTED_ELEMENT_TAGS = [
   "input",
   "textarea",
   "label",
-  "option",
   "br"
 ];
 
