@@ -78,6 +78,18 @@
   filter: brightness(0.9);
 }
 
+/* Demo button */
+.auth-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.auth-demo .btn-secondary {
+  width: 100%;
+  padding: 0.65rem 1rem;
+}
+
 /* Footer */
 .auth-footer {
   text-align: center;

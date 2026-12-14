@@ -7,7 +7,7 @@ const THEME_ICONS = { light: 'light_mode', dark: 'dark_mode' }
 
 export default function Header({ variant = "default", onOpenAi }) {
   const navigate = useNavigate();
-  const { isLoggedIn, logout } = React.useContext(AuthContext)
+  const { isLoggedIn, isDemo, logout } = React.useContext(AuthContext)
   const { theme, cycleTheme } = React.useContext(ThemeContext)
 
   const isHome = variant === "home";
@@ -25,6 +25,8 @@ export default function Header({ variant = "default", onOpenAi }) {
         <span className="logo" onClick={() => navigate("/")}>
           <span className="logo-style">Style</span><span className="logo-flow">Flow</span>
         </span>
+
+        {isDemo && <span className="demo-chip">Demo</span>}
 
         <div className="nav-actions">
           {isEditor && (
@@ -45,9 +47,15 @@ export default function Header({ variant = "default", onOpenAi }) {
                 </Link>
               )}
 
-              <button type="button" className="icon-btn" onClick={handleLogout} title="Logout">
-                <span className="material-symbols-outlined">logout</span>
-              </button>
+              {isDemo ? (
+                <button type="button" className="nav-link-button" onClick={handleLogout}>
+                  Exit demo
+                </button>
+              ) : (
+                <button type="button" className="icon-btn" onClick={handleLogout} title="Logout">
+                  <span className="material-symbols-outlined">logout</span>
+                </button>
+              )}
             </>
           ) : (
             <>

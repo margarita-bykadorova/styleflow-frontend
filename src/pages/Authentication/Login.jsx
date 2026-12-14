@@ -2,6 +2,7 @@ import "./Auth.css";
 import React from "react"
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
+import DemoButton from "./DemoButton";
 
 export default function Login() {
   const [form, setForm] = React.useState({ email: "", password: "" });
@@ -85,6 +86,8 @@ export default function Login() {
           </button>
 
         </form>
+
+        <DemoButton />
 
         <div className="auth-footer">
           <p> Don't have an account? <Link to="/signup"> Sign up </Link></p>

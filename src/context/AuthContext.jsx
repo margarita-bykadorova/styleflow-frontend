@@ -1,6 +1,6 @@
 import React from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
-import { loginRequest, signupRequest, logoutRequest, refreshRequest } from "../api";
+import { loginRequest, signupRequest, logoutRequest, refreshRequest, demoRequest } from "../api";
 
 const AuthContext = React.createContext()
 export { AuthContext }
@@ -8,12 +8,18 @@ export { AuthContext }
 export default function AuthContextProvider({ children }) {
   const refreshPromiseRef = React.useRef(null);
   const [token, setToken, removeToken] = useLocalStorage("token", "");
+  const [demoFlag, setDemoFlag, removeDemoFlag] = useLocalStorage("isDemo", "");
   const tokenRef = React.useRef(token);
   const isLoggedIn = Boolean(token);
+  const isDemo = demoFlag === "true";
 
   React.useEffect(() => {
     tokenRef.current = token;
   }, [token]);
+
+  const saveDemoFlag = React.useCallback((data) => {
+    data.isDemo ? setDemoFlag("true") : removeDemoFlag();
+  }, [setDemoFlag, removeDemoFlag]);
 
   const login = React.useCallback(async (email, password) => {
     const result = await loginRequest(email, password)
@@ -21,10 +27,11 @@ export default function AuthContextProvider({ children }) {
     if (!result.error && result.data?.accessToken) {
       tokenRef.current = result.data.accessToken;
       setToken(result.data.accessToken);
+      saveDemoFlag(result.data);
     }
 
     return result;
-  }, [setToken]);
+  }, [setToken, saveDemoFlag]);
 
   const signup = React.useCallback(async (email, password) => {
     const result = await signupRequest(email, password)
@@ -32,10 +39,23 @@ export default function AuthContextProvider({ children }) {
     if (!result.error && result.data?.accessToken) {
       tokenRef.current = result.data.accessToken;
       setToken(result.data.accessToken);
+      saveDemoFlag(result.data);
     }
 
     return result;
-  }, [setToken]);
+  }, [setToken, saveDemoFlag]);
+
+  const demoLogin = React.useCallback(async () => {
+    const result = await demoRequest()
+
+    if (!result.error && result.data?.accessToken) {
+      tokenRef.current = result.data.accessToken;
+      setToken(result.data.accessToken);
+      saveDemoFlag(result.data);
+    }
+
+    return result;
+  }, [setToken, saveDemoFlag]);
 
   const logout = React.useCallback(async () => {
     const result = await logoutRequest(tokenRef.current)
@@ -43,10 +63,11 @@ export default function AuthContextProvider({ children }) {
     if (!result.error) {
       tokenRef.current = "";
       removeToken();
+      removeDemoFlag();
     }
 
     return result
-  }, [removeToken]);
+  }, [removeToken, removeDemoFlag]);
 
   const refresh = React.useCallback(async () => {
     if (refreshPromiseRef.current) {
@@ -59,11 +80,13 @@ export default function AuthContextProvider({ children }) {
       if (!result.error && result.data?.accessToken) {
         tokenRef.current = result.data.accessToken;
         setToken(result.data.accessToken);
+        saveDemoFlag(result.data);
         return result.data.accessToken;
       }
 
       tokenRef.current = "";
       removeToken();
+      removeDemoFlag();
       return null;
     })();
 
@@ -72,7 +95,7 @@ export default function AuthContextProvider({ children }) {
     } finally {
       refreshPromiseRef.current = null;
     }
-  }, [setToken, removeToken]);
+  }, [setToken, removeToken, saveDemoFlag, removeDemoFlag]);
 
   const authRequest = React.useCallback(async (requestFn) => {
     const tokenAtStart = tokenRef.current;
@@ -100,8 +123,10 @@ export default function AuthContextProvider({ children }) {
       value={{
         token,
         isLoggedIn,
+        isDemo,
         login,
         signup,
+        demoLogin,
         logout,
         authRequest
       }}

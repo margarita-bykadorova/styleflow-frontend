@@ -210,7 +210,9 @@ button.btn-delete:focus {
 .nav-link-button {
   background: transparent;
   border: none;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem;
+  font-size: 0.9rem;
+  opacity: 1;
   color: color-mix(in srgb, var(--on-surface) 65%, transparent);
   font-weight: 600;
   cursor: pointer;

@@ -181,6 +181,12 @@ export function signupRequest(email, password) {
   });
 }
 
+export function demoRequest() {
+  return request(`${BASE_URL}/auth/demo`, {
+    method: "POST",
+  });
+}
+
 export function refreshRequest() {
   return request(`${BASE_URL}/auth/refresh`, {
     method: "POST",
