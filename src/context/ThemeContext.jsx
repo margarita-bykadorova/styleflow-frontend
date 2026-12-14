@@ -6,11 +6,7 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = React.useState(() => {
     const stored = localStorage.getItem('theme')
 
-    return stored === 'light' || stored === 'dark'
-      ? stored
-      : window.matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark'
+    return stored === 'light' ? 'light' : 'dark'
   })
 
   React.useLayoutEffect(() => {
