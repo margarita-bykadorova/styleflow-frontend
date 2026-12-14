@@ -128,7 +128,7 @@ export default function AiAssistantModal({
         addMessage({
           role: "assistant",
           type: "message",
-          message: "Something went wrong",
+          message: error.status === 429 ? error.message : "Something went wrong",
         });
         return;
       }
