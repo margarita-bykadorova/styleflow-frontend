@@ -1,41 +1,119 @@
-# CSS Visual Page Designer — Frontend
+# StyleFlow — Frontend
 
-The frontend for **CSS Visual Page Designer**, a web-based tool for visually designing HTML page layouts and generating reusable CSS.
+A visual page editor for developers. Build an HTML layout as a tree or import existing HTML, style it with visual controls or an AI assistant, preview every change live on the canvas, and export clean CSS, HTML or Tailwind HTML.
 
-This application provides the user interface for managing pages and, in later stages, for editing structure, styling, and exporting results.
+**Live demo:** https://styleflow-ai.vercel.app
 
----
+This repo is the React client. The API lives in **[StyleFlow — Backend](https://github.com/margarita-bykadorova/styleflow-backend)**.
 
-## Project Overview
-
-CSS Visual Page Designer is designed to simplify styling for backend-driven applications by allowing developers to design pages visually and integrate the generated CSS into their existing projects.
-
-The frontend communicates with a backend API that stores and serves page data.
+![StyleFlow editor](screenshots/editor.webp)
 
 ---
 
-## Responsibilities
+## Features
 
-This frontend is responsible for:
+- **Demo mode** — *Try demo* starts a private, temporary session with example pages, no sign-up required. A *Demo* chip in the header marks the session, and *Exit demo* ends it.
+- **Page dashboard** — create, delete, search and sort pages (by name, created or last edited), with auto-generated thumbnails.
+- **Three-panel editor** — structure tree, live canvas and properties panel; resizable panels and desktop / tablet / mobile preview.
+- **Drag-and-drop structure** — reorder and nest sections and elements; nesting rules are enforced (e.g. a section can't be dropped into its own descendants).
+- **Visual style controls** — layout and flex, spacing, size, typography, colors, borders, radius, shadow, opacity, aspect ratio, object-fit / position, image upload.
+- **HTML import** — paste HTML into a Monaco editor; unsupported tags and invalid nesting are flagged inline before import. Replace the page or add to it.
+- **AI assistant** — chat-based style and layout suggestions, previewed live on the canvas, each accepted or rejected individually, all in a sandbox copy of the page until it's saved or discarded.
+- **Autosave** — debounced save with status indicator and retry on failure.
+- **Export** — CSS, HTML or Tailwind HTML with syntax highlighting; copy to clipboard or download.
+- **Dark (default) and light theme.**
 
-* Page management UI
-* Visual editor interface
-* Interactive layout and styling controls
-* Save and export workflows
+| Dashboard | HTML import | AI assistant |
+|---|---|---|
+| ![Page dashboard](screenshots/dashboard.webp) | ![HTML import with inline markers](screenshots/html-import.webp) | ![AI assistant previewing a suggestion](screenshots/ai-assistant.webp) |
 
-At its current stage, the application focuses on page management and editor foundations. More advanced editing and styling features are added incrementally.
+## Technical highlights
 
----
+- **One JSON tree drives everything** — canvas, export, HTML import and AI context all read and write the same node model.
+- **Shadow DOM canvas** — the live preview renders through a React portal into a shadow root, so the editor's own CSS never leaks into the page being designed.
+- **Sandboxed AI sessions** — AI edits apply to a cloned page with a pre-suggestion snapshot, so every suggestion can be previewed live and rejected without touching the saved page.
+- **Three-stage HTML import** — parse5-based scan → clean → build pipeline that reports exact line/column markers in Monaco before converting HTML into the editor's node model.
 
-## Tech Stack
+## Tech stack
 
-* React (Vite)
-* JavaScript
-* Fetch API for backend communication
+| Area | Tools |
+|---|---|
+| Framework | React 19, Vite 7, React Router 7 |
+| Editor | @dnd-kit (drag and drop), Monaco Editor (HTML import), parse5 (HTML parsing) |
+| Export & preview | Prism.js (syntax highlighting), html-to-image (thumbnails) |
+| Styling | Plain CSS, no CSS framework |
+| Tooling | ESLint |
+| Hosting | Vercel |
 
----
+## Architecture
 
-## Status
+```
+src/
+├── api.js                 # fetch wrapper returning { data, error }, all API calls
+├── components/            # Header, Layout, CreatePageModal
+├── context/               # AuthContext (tokens, refresh), ThemeContext
+├── hooks/                 # useLocalStorage
+├── routes/                # ProtectedRoute / PublicRoute
+├── utils/                 # relative time formatting
+└── pages/
+    ├── Home/              # landing page
+    ├── Authentication/    # login, signup, demo button
+    ├── Dashboard/         # page list, search, sort
+    ├── Editor/
+    │   ├── EditorContext.jsx   # page state, selection, node CRUD, AI session
+    │   ├── structure/          # tree view + drag and drop
+    │   ├── canvas/             # Shadow DOM live preview
+    │   ├── properties/         # properties panel
+    │   ├── controls/           # individual CSS controls
+    │   ├── components/         # AI assistant, HTML import modals
+    │   ├── hooks/              # autosave, resizable panels, floating modal
+    │   └── utils/              # tree ops, drag logic, nesting rules, HTML import, AI patches
+    ├── Export/            # code preview + download
+    └── NotFound/
+```
 
-🚧 In active development
-The frontend is built incrementally on top of an existing backend and evolves alongside the editor capabilities.
+**Data model.** A page is a JSON tree in `page.data.children`. *Sections* are containers (`div`, `section`, `nav`, `header`, …) with `children`; *elements* are leaves (`h1`–`h6`, `p`, `a`, `img`, `button`, `input`, …) with `content` and `attrs`. Styles are stored per class name in `page.data.classStyles`, and each property is stored twice — as a CSS value and as a Tailwind token — so the same design can be exported as plain CSS or Tailwind HTML.
+
+**Key decisions**
+
+- **Immutable tree helpers.** All tree changes go through pure functions (`findNodeById`, `insertNodeAt`, `removeNode`, `updateNode`); state lives in a single `EditorContext`.
+- **One edit path for normal and AI mode.** `setActivePage` routes edits to either the saved page or the AI sandbox, so style controls don't need to know which one is active.
+- **AI session details.** The sandbox is a `structuredClone` of the page. *Reject* restores the pre-suggestion snapshot and adds a hidden message telling the model not to repeat the change. Nothing is persisted until *Save & close*.
+- **Autosave.** Debounced (2 s) effect that always calls the latest save function through a ref, skips the initial page load, and uploads a fresh canvas thumbnail before each save. It only watches the saved page, so AI sandbox edits are never autosaved.
+- **Token refresh.** `authRequest` retries a request after a 401, sharing a single in-flight refresh across concurrent requests.
+- **Demo state from the server.** The demo flag comes back with every login, signup and token refresh and is saved next to the token, so the header stays correct after a reload and clears when the session ends.
+
+## Local setup
+
+Requires Node.js and a running instance of the [backend](https://github.com/margarita-bykadorova/styleflow-backend).
+
+```bash
+git clone https://github.com/margarita-bykadorova/styleflow-frontend.git
+cd styleflow-frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+### Environment variables
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Base URL of the backend API, e.g. `http://localhost:3000` |
+
+### Scripts
+
+```bash
+npm run dev       # start Vite dev server
+npm run build     # production build
+npm run preview   # preview production build
+npm run lint      # ESLint
+```
+
+## Related
+
+- **Backend:** https://github.com/margarita-bykadorova/styleflow-backend
+
+## Author
+
+Margarita Bykadorova — [GitHub](https://github.com/margarita-bykadorova) · [LinkedIn](https://www.linkedin.com/in/margarita-bykadorova/)
