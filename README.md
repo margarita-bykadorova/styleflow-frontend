@@ -2,7 +2,7 @@
 
 A visual page editor for developers. Build an HTML layout as a tree or import existing HTML, style it with visual controls or an AI assistant, preview every change live on the canvas, and export clean CSS, HTML or Tailwind HTML.
 
-**Live demo:** https://styleflow-ai.vercel.app
+**Live demo:** https://styleflow-ai.vercel.app (click *Try demo*, no sign-up needed)
 
 This repo is the React client. The API lives in **[StyleFlow — Backend](https://github.com/margarita-bykadorova/styleflow-backend)**.
 
@@ -12,7 +12,6 @@ This repo is the React client. The API lives in **[StyleFlow — Backend](https:
 
 ## Features
 
-- **Demo mode** — *Try demo* starts a private, temporary session with example pages, no sign-up required. A *Demo* chip in the header marks the session, and *Exit demo* ends it.
 - **Page dashboard** — create, delete, search and sort pages (by name, created or last edited), with auto-generated thumbnails.
 - **Three-panel editor** — structure tree, live canvas and properties panel; resizable panels and desktop / tablet / mobile preview.
 - **Drag-and-drop structure** — reorder and nest sections and elements; nesting rules are enforced (e.g. a section can't be dropped into its own descendants).
@@ -21,11 +20,21 @@ This repo is the React client. The API lives in **[StyleFlow — Backend](https:
 - **AI assistant** — chat-based style and layout suggestions, previewed live on the canvas, each accepted or rejected individually, all in a sandbox copy of the page until it's saved or discarded.
 - **Autosave** — debounced save with status indicator and retry on failure.
 - **Export** — CSS, HTML or Tailwind HTML with syntax highlighting; copy to clipboard or download.
+- **Demo mode** — *Try demo* starts a private, temporary session with example pages, no sign-up required. A *Demo* chip in the header marks the session, and *Exit demo* ends it.
 - **Dark (default) and light theme.**
 
-| Dashboard | HTML import | AI assistant |
-|---|---|---|
-| ![Page dashboard](screenshots/dashboard.webp) | ![HTML import with inline markers](screenshots/html-import.webp) | ![AI assistant previewing a suggestion](screenshots/ai-assistant.webp) |
+<table>
+  <tr>
+    <th width="33%">Dashboard</th>
+    <th width="33%">HTML import</th>
+    <th width="33%">AI assistant</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/dashboard.webp" alt="Page dashboard" width="100%"></td>
+    <td><img src="screenshots/html-import.webp" alt="HTML import with inline markers" width="100%"></td>
+    <td><img src="screenshots/ai-assistant.webp" alt="AI assistant previewing a suggestion" width="100%"></td>
+  </tr>
+</table>
 
 ## Technical highlights
 
@@ -72,20 +81,25 @@ src/
     └── NotFound/
 ```
 
-**Data model.** A page is a JSON tree in `page.data.children`. *Sections* are containers (`div`, `section`, `nav`, `header`, …) with `children`; *elements* are leaves (`h1`–`h6`, `p`, `a`, `img`, `button`, `input`, …) with `content` and `attrs`. Styles are stored per class name in `page.data.classStyles`, and each property is stored twice — as a CSS value and as a Tailwind token — so the same design can be exported as plain CSS or Tailwind HTML.
+**Data model**
+
+- **Page:** a JSON tree in `page.data.children`.
+- **Sections:** containers (`div`, `section`, `nav`, `header`, …) with `children`.
+- **Elements:** leaves (`h1`–`h6`, `p`, `a`, `img`, `button`, `input`, …) with `content` and `attrs`.
+- **Styles:** stored per class name in `page.data.classStyles`, each property twice (as a CSS value and a Tailwind token), so the same design exports as plain CSS or Tailwind HTML.
 
 **Key decisions**
 
 - **Immutable tree helpers.** All tree changes go through pure functions (`findNodeById`, `insertNodeAt`, `removeNode`, `updateNode`); state lives in a single `EditorContext`.
 - **One edit path for normal and AI mode.** `setActivePage` routes edits to either the saved page or the AI sandbox, so style controls don't need to know which one is active.
 - **AI session details.** The sandbox is a `structuredClone` of the page. *Reject* restores the pre-suggestion snapshot and adds a hidden message telling the model not to repeat the change. Nothing is persisted until *Save & close*.
-- **Autosave.** Debounced (2 s) effect that always calls the latest save function through a ref, skips the initial page load, and uploads a fresh canvas thumbnail before each save. It only watches the saved page, so AI sandbox edits are never autosaved.
+- **Autosave.** Saves 2 s after the last change, uploading a fresh canvas thumbnail first. It skips the initial page load and only watches the saved page, so AI sandbox edits are never autosaved. A ref always points to the latest save function, so the timer never saves stale data.
 - **Token refresh.** `authRequest` retries a request after a 401, sharing a single in-flight refresh across concurrent requests.
 - **Demo state from the server.** The demo flag comes back with every login, signup and token refresh and is saved next to the token, so the header stays correct after a reload and clears when the session ends.
 
 ## Local setup
 
-Requires Node.js and a running instance of the [backend](https://github.com/margarita-bykadorova/styleflow-backend).
+Requires Node.js 20+ and a running instance of the [backend](https://github.com/margarita-bykadorova/styleflow-backend).
 
 ```bash
 git clone https://github.com/margarita-bykadorova/styleflow-frontend.git
