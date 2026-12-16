@@ -38,9 +38,9 @@ This repo is the React client. The API lives in **[StyleFlow — Backend](https:
 
 ## Technical highlights
 
-- **One JSON tree drives everything** — canvas, export, HTML import and AI context all read and write the same node model.
-- **Shadow DOM canvas** — the live preview renders through a React portal into a shadow root, so the editor's own CSS never leaks into the page being designed.
-- **Sandboxed AI sessions** — AI edits apply to a cloned page with a pre-suggestion snapshot, so every suggestion can be previewed live and rejected without touching the saved page.
+- **One JSON tree drives everything** — the canvas and export read from a shared node model, while visual editing, HTML import and AI suggestions update it.
+- **Shadow DOM canvas** — the live preview renders through a React portal into a shadow root, isolating the page being designed from the editor's own CSS.
+- **Isolated AI sessions** — AI edits apply to a cloned page with a pre-suggestion snapshot, so every suggestion can be previewed live and rejected without touching the original page.
 - **Three-stage HTML import** — parse5-based scan → clean → build pipeline that reports exact line/column markers in Monaco before converting HTML into the editor's node model.
 
 ## Tech stack
@@ -86,26 +86,26 @@ src/
 - **Page:** a JSON tree in `page.data.children`.
 - **Sections:** containers (`div`, `section`, `nav`, `header`, …) with `children`.
 - **Elements:** leaves (`h1`–`h6`, `p`, `a`, `img`, `button`, `input`, …) with `content` and `attrs`.
-- **Styles:** stored per class name in `page.data.classStyles`, each property twice (as a CSS value and a Tailwind token), so the same design exports as plain CSS or Tailwind HTML.
+- **Styles:** stored per class name in `page.data.classStyles`, not on individual nodes, so elements sharing a class share its styles. Each property is stored twice (as a CSS value and a Tailwind token), so the same design exports as plain CSS or Tailwind HTML.
 
 **Key decisions**
 
-- **Immutable tree helpers.** All tree changes go through pure functions (`findNodeById`, `insertNodeAt`, `removeNode`, `updateNode`); state lives in a single `EditorContext`.
-- **One edit path for normal and AI mode.** `setActivePage` routes edits to either the saved page or the AI sandbox, so style controls don't need to know which one is active.
+- **Immutable tree helpers.** All tree changes go through pure functions (`insertNodeAt`, `removeNode`, `updateNode`); state lives in a single `EditorContext`.
+- **One edit path for normal and AI mode.** `setActivePage` routes edits to either the original page or the AI sandbox, so style controls don't need to know which one is active.
 - **AI session details.** The sandbox is a `structuredClone` of the page. *Reject* restores the pre-suggestion snapshot and adds a hidden message telling the model not to repeat the change. Nothing is persisted until *Save & close*.
-- **Autosave.** Saves 2 s after the last change, uploading a fresh canvas thumbnail first. It skips the initial page load and only watches the saved page, so AI sandbox edits are never autosaved. A ref always points to the latest save function, so the timer never saves stale data.
+- **Autosave.** Saves 2 s after the last change, uploading a fresh canvas thumbnail first. It skips the initial page load and only watches the original page, so AI sandbox edits are never autosaved. A ref holds the latest save function, so the debounce timer never uses a stale closure.
 - **Token refresh.** `authRequest` retries a request after a 401, sharing a single in-flight refresh across concurrent requests.
 - **Demo state from the server.** The demo flag comes back with every login, signup and token refresh and is saved next to the token, so the header stays correct after a reload and clears when the session ends.
 
 ## Local setup
 
-Requires Node.js 20+ and a running instance of the [backend](https://github.com/margarita-bykadorova/styleflow-backend).
+Requires Node.js 20.19+ and a running instance of the [backend](https://github.com/margarita-bykadorova/styleflow-backend).
 
 ```bash
 git clone https://github.com/margarita-bykadorova/styleflow-frontend.git
 cd styleflow-frontend
 npm install
-cp .env.example .env
+cp .env.example .env   # set VITE_API_URL
 npm run dev
 ```
 
