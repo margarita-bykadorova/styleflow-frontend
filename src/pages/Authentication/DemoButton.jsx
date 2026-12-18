@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 
 // Starts a throwaway demo session with copies of the example pages
-export default function DemoButton() {
+export default function DemoButton({ className = "btn-secondary" }) {
   const [error, setError] = React.useState("");
   const [isLoading, setIsLoading] = React.useState(false)
   const { demoLogin } = React.useContext(AuthContext)
@@ -29,7 +29,7 @@ export default function DemoButton() {
 
   return (
     <div className="auth-demo">
-      <button type="button" className="btn-secondary" onClick={handleClick} disabled={isLoading}>
+      <button type="button" className={className} onClick={handleClick} disabled={isLoading}>
         {isLoading ? "Starting demo…" : "Try demo"}
       </button>
 

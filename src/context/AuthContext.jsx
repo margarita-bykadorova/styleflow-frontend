@@ -45,16 +45,27 @@ export default function AuthContextProvider({ children }) {
     return result;
   }, [setToken, saveDemoFlag]);
 
+  const demoPromiseRef = React.useRef(null);
+
   const demoLogin = React.useCallback(async () => {
-    const result = await demoRequest()
+    // Hero and bottom CTA both have a demo button; share one request
+    if (demoPromiseRef.current) return demoPromiseRef.current;
 
-    if (!result.error && result.data?.accessToken) {
-      tokenRef.current = result.data.accessToken;
-      setToken(result.data.accessToken);
-      saveDemoFlag(result.data);
-    }
+    demoPromiseRef.current = (async () => {
+      const result = await demoRequest()
 
-    return result;
+      if (!result.error && result.data?.accessToken) {
+        tokenRef.current = result.data.accessToken;
+        setToken(result.data.accessToken);
+        saveDemoFlag(result.data);
+      }
+
+      return result;
+    })().finally(() => {
+      demoPromiseRef.current = null;
+    });
+
+    return demoPromiseRef.current;
   }, [setToken, saveDemoFlag]);
 
   const logout = React.useCallback(async () => {
