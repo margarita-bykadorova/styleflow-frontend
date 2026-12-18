@@ -1,0 +1,50 @@
+.small-screen-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 24rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.small-screen-note h3 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.small-screen-note p {
+  margin: 0;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+.small-screen-note-url {
+  user-select: all;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.25rem;
+  background: var(--surface-container-lowest);
+  font-size: 0.8rem;
+  word-break: break-all;
+}
+
+/* Light-mode CTA sits on --primary */
+html[data-theme="light"] .small-screen-note--on-primary p,
+html[data-theme="light"] .small-screen-note--on-primary .btn-secondary {
+  color: var(--on-primary);
+}
+
+html[data-theme="light"] .small-screen-note--on-primary .btn-secondary {
+  border-color: color-mix(in srgb, var(--on-primary) 60%, transparent);
+}
+
+/* After .small-screen-note so these win over its display: flex.
+   1023/1024 must match APP_MIN_WIDTH in DesktopOnlyRoute. */
+@media (max-width: 1023px) {
+  .only-desktop { display: none; }
+}
+
+@media (min-width: 1024px) {
+  .only-small { display: none; }
+}
