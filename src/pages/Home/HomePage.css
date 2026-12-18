@@ -126,6 +126,97 @@
   display: block;
 }
 
+/* --- Demo video player --- */
+
+.demo-video {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.demo-video-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--on-surface);
+  cursor: pointer;
+}
+
+.demo-video-card:hover {
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+}
+
+/* Play button stays centred; heading sits above it */
+.demo-video-heading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(50% + 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+}
+
+.demo-video-label {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2vw + 0.75rem, 1.75rem);
+  font-weight: 700;
+}
+
+.demo-video-text {
+  max-width: 26rem;
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+}
+
+.demo-video-icon {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.375rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+  color: var(--on-primary);
+  font-size: 1.75rem;
+}
+
+.demo-video-card:hover .demo-video-icon {
+  filter: brightness(1.08);
+}
+
+.demo-video-toggle {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--surface-container) 80%, transparent);
+  backdrop-filter: blur(24px);
+  color: var(--on-surface);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 150ms ease;
+}
+
+.demo-video:hover .demo-video-toggle,
+.demo-video-toggle:focus-visible {
+  opacity: 1;
+}
+
 /* --- Bento grid --- */
 
 .home-bento {

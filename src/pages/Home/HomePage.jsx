@@ -1,15 +1,22 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./HomePage.css";
-import { DARK_VIDEOS, LIGHT_VIDEOS } from "../../assets/videos";
+import { DARK_VIDEOS, LIGHT_VIDEOS, DARK_POSTERS, LIGHT_POSTERS } from "../../assets/videos";
 import { ThemeContext } from "../../context/ThemeContext";
+import DemoVideo from "./DemoVideo";
 
 const TAB_LABELS = ["Build Structure", "Style Visually", "Export Code"];
+const TAB_TEXT = [
+  "Build the layout or import your own HTML.",
+  "Adjust styles and see the canvas update live.",
+  "Copy or download CSS, HTML or Tailwind.",
+];
 
 export default function Home() {
   const navigate = useNavigate();
   const { theme } = React.useContext(ThemeContext);
   const videos = theme === "dark" ? DARK_VIDEOS : LIGHT_VIDEOS;
+  const posters = theme === "dark" ? DARK_POSTERS : LIGHT_POSTERS;
   const [activeTab, setActiveTab] = React.useState(1);
 
   return (
@@ -49,17 +56,13 @@ export default function Home() {
             </span>
           </div>
           <div className="home-preview-body">
-            <video
+            <DemoVideo
               key={`${theme}-${activeTab}`}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="home-preview-video"
-            >
-              <source src={videos[activeTab]} type="video/mp4" />
-            </video>
+              src={videos[activeTab]}
+              poster={posters[activeTab]}
+              label={TAB_LABELS[activeTab]}
+              text={TAB_TEXT[activeTab]}
+            />
           </div>
         </div>
       </div>
