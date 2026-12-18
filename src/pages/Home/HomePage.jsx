@@ -2,7 +2,9 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./HomePage.css";
 import { DARK_VIDEOS, LIGHT_VIDEOS, DARK_POSTERS, LIGHT_POSTERS } from "../../assets/videos";
+import { AuthContext } from "../../context/AuthContext";
 import { ThemeContext } from "../../context/ThemeContext";
+import DemoButton from "../Authentication/DemoButton";
 import DemoVideo from "./DemoVideo";
 
 const TAB_LABELS = ["Build Structure", "Style Visually", "Export Code"];
@@ -12,8 +14,31 @@ const TAB_TEXT = [
   "Copy or download CSS, HTML or Tailwind.",
 ];
 
-export default function Home() {
+function HomeActions() {
   const navigate = useNavigate();
+  const { isLoggedIn } = React.useContext(AuthContext);
+
+  if (isLoggedIn) {
+    return (
+      <div className="home-actions">
+        <button className="btn-primary home-action-btn" onClick={() => navigate("/pages")}>
+          Open dashboard
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="home-actions">
+      <DemoButton className="btn-primary home-action-btn" />
+      <button className="btn-secondary home-action-btn" onClick={() => navigate("/signup")}>
+        Sign up
+      </button>
+    </div>
+  );
+}
+
+export default function Home() {
   const { theme } = React.useContext(ThemeContext);
   const videos = theme === "dark" ? DARK_VIDEOS : LIGHT_VIDEOS;
   const posters = theme === "dark" ? DARK_POSTERS : LIGHT_POSTERS;
@@ -33,6 +58,8 @@ export default function Home() {
           Build layouts, style them in real time, and export
           production-ready CSS and HTML for your projects.
         </p>
+
+        <HomeActions />
 
         <div className="home-hero-tabs">
           {TAB_LABELS.map((label, i) => (
@@ -147,9 +174,7 @@ export default function Home() {
       {/* --- CTA --- */}
       <section className="home-cta">
         <h2>Start building today.</h2>
-        <button className="btn-primary home-cta-btn" onClick={() => navigate("/signup")}>
-          Get Started
-        </button>
+        <HomeActions />
       </section>
 
       {/* --- Footer --- */}
