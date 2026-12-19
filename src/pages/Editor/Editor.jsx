@@ -1,12 +1,11 @@
 import "./Editor.css";
 import React from "react";
-import { useParams, useNavigate, useOutletContext } from "react-router-dom";
+import { Navigate, useParams, useNavigate, useOutletContext } from "react-router-dom";
 import AiAssistantModal from "./components/AiAssistantModal";
 import StructurePanel from "./structure/StructurePanel";
 import CanvasPanel from "./canvas/CanvasPanel";
 import PropertiesPanel from "./properties/PropertiesPanel";
 import EditorContextProvider, { EditorContext } from "./EditorContext";
-import NotFound from "../NotFound/NotFound";
 import useResizablePanels from "./hooks/useResizablePanels";
 import useAutosave from "./hooks/useAutosave";
 
@@ -72,9 +71,9 @@ function EditorContent({
   }, [showAi, startAiSession])
 
   if (loading) return <p>Loading page…</p>;
-  if (error === "not_found") return <NotFound />;
+  if (error === "not_found") return <Navigate to="/404" replace />;
   if (error) return <p>Error: {error}</p>;
-  if (!page) return <NotFound />;
+  if (!page) return <Navigate to="/404" replace />;
 
   async function handleExport() {
     const ok = await handleSavePage();
