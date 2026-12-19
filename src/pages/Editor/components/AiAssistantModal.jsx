@@ -90,7 +90,7 @@ export default function AiAssistantModal({
       newUserMessage,
     ]
 
-    const apiMessages = conversationHistory.map((message) => {
+    const apiMessages = conversationHistory.filter((message) => !message.isError).map((message) => {
       if (message.type === "message") {
         return {
           role: message.role,
@@ -134,6 +134,7 @@ export default function AiAssistantModal({
         addMessage({
           role: "assistant",
           type: "message",
+          isError: true,
           message: error.status === 429
             ? error.message
             : AI_ERROR_MESSAGES[error.status] ?? "Something went wrong",
