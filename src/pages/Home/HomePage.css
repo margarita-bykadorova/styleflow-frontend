@@ -18,7 +18,7 @@
 
 .home-hero h1 {
   font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 3rem;
+  font-size: clamp(2rem, 5vw + 1rem, 3rem);
   font-weight: 700;
   line-height: 1.15;
   margin-bottom: 1rem;
@@ -48,9 +48,65 @@
   margin-bottom: 0;
 }
 
+/* .home-hero prefix beats .small-screen-note's margin: 0 auto */
+.home-hero .home-note {
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--surface-container);
+}
+
 .home-action-btn {
   padding: 0.65rem 1.75rem;
   font-size: 0.95rem;
+}
+
+/* --- How it works --- */
+
+.home-how {
+  scroll-margin-top: 5rem; /* clears the 4rem sticky header */
+}
+
+.home-section-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3vw + 1rem, 2rem);
+  font-weight: 700;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.home-scroll-hint {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-scroll-hint:hover {
+  color: var(--primary);
+}
+
+/* Fades out over the first 150px of scroll. Browsers without support just keep it visible */
+@supports (animation-timeline: scroll()) {
+  .home-scroll-hint {
+    animation: home-hint-fade linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 150px;
+  }
+}
+
+@keyframes home-hint-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 /* --- Tabs --- */
@@ -446,7 +502,7 @@ html[data-theme="light"] .home-cta {
 
 .home-cta h2 {
   font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 3vw + 1rem, 2rem);
   font-weight: 700;
   margin: 0 0 1.25rem;
   color: light-dark(var(--on-primary), var(--on-surface));
@@ -489,4 +545,99 @@ html[data-theme="light"] .home-cta .btn-secondary:hover {
   font-size: 0.75rem;
   color: color-mix(in srgb, var(--on-surface-variant) 40%, transparent);
   letter-spacing: 0.06em;
+}
+
+/* --- Tablet --- */
+
+@media (max-width: 1023px) {
+  /* First screen shows only hero + note; tabs and video start below the fold.
+     4rem = header height, 1.5rem = .home top padding */
+  .home-intro {
+    position: relative;
+    padding-bottom: 3.5rem; /* room for the scroll hint */
+    min-height: calc(100vh - 5.5rem);
+    min-height: calc(100svh - 5.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin-bottom: 2rem;
+  }
+
+  /* Gap to the note comes from space-evenly */
+  .home-heading .home-subtext {
+    margin-bottom: 0;
+  }
+
+  .home {
+    padding: 1.5rem 1.5rem 3rem;
+  }
+
+  .home-bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Phone --- */
+
+@media (max-width: 640px) {
+  .home {
+    padding: 1rem 1rem 2rem;
+  }
+
+  .home-hero {
+    margin-bottom: 4rem;
+  }
+
+  .home-intro {
+    min-height: calc(100vh - 5rem);
+    min-height: calc(100svh - 5rem);
+  }
+
+  .home-hero-tabs {
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .home-bento {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 4rem;
+  }
+
+  .home-bento-card,
+  .home-bento-card--wide {
+    grid-column: auto;
+    padding: 1.5rem;
+  }
+
+  .home-bento-card--split,
+  .home-output-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .home-cta {
+    padding: 3rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Short 16:9 video: smaller title card so it fits */
+  .demo-video-heading {
+    bottom: calc(50% + 2rem);
+    gap: 0.25rem;
+  }
+
+  .demo-video-label {
+    font-size: 1.1rem;
+  }
+
+  .demo-video-text {
+    font-size: 0.85rem;
+  }
+
+  .demo-video-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.5rem;
+  }
 }

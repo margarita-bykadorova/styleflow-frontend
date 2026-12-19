@@ -8,6 +8,11 @@
   text-align: center;
 }
 
+.small-screen-note-icon {
+  color: var(--primary);
+  font-size: 1.75rem;
+}
+
 .small-screen-note h3 {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   font-size: 1.25rem;

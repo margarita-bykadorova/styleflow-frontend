@@ -6,6 +6,7 @@ import { AuthContext } from "../../context/AuthContext";
 import { ThemeContext } from "../../context/ThemeContext";
 import DemoButton from "../Authentication/DemoButton";
 import DemoVideo from "./DemoVideo";
+import SmallScreenNote from "../../components/SmallScreenNote";
 
 const TAB_LABELS = ["Build Structure", "Style Visually", "Export Code"];
 const TAB_TEXT = [
@@ -20,7 +21,7 @@ function HomeActions() {
 
   if (isLoggedIn) {
     return (
-      <div className="home-actions">
+      <div className="home-actions only-desktop">
         <button className="btn-primary home-action-btn" onClick={() => navigate("/pages")}>
           Open dashboard
         </button>
@@ -29,13 +30,18 @@ function HomeActions() {
   }
 
   return (
-    <div className="home-actions">
+    <div className="home-actions only-desktop">
       <DemoButton className="btn-primary home-action-btn" />
       <button className="btn-secondary home-action-btn" onClick={() => navigate("/signup")}>
         Sign up
       </button>
     </div>
   );
+}
+
+function scrollToHowItWorks(e) {
+  e.preventDefault();
+  document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" });
 }
 
 export default function Home() {
@@ -49,52 +55,72 @@ export default function Home() {
 
       {/* --- Hero --- */}
       <div className="home-hero">
-        <h1>
-          Design pages visually.<br />
-          <span className="home-hero-accent">Export clean code.</span>
-        </h1>
+        <div className="home-intro">
+          <div className="home-heading">
+            <h1>
+              Design pages visually.<br />
+              <span className="home-hero-accent">Export clean code.</span>
+            </h1>
 
-        <p className="home-subtext">
-          Build layouts, style them in real time, and export
-          production-ready CSS and HTML for your projects.
-        </p>
+            <p className="home-subtext">
+              Build layouts, style them in real time, and export
+              production-ready CSS and HTML for your projects.
+            </p>
+          </div>
 
-        <HomeActions />
+          <HomeActions />
+          <SmallScreenNote
+            className="only-small home-note"
+            icon="desktop_windows"
+            title="Creativity needs space."
+            text="StyleFlow is designed for larger screens. Open it on your computer to start building."
+          />
 
-        <div className="home-hero-tabs">
-          {TAB_LABELS.map((label, i) => (
-            <button
-              key={i}
-              className={"home-hero-tab" + (activeTab === i ? " active" : "")}
-              onClick={() => setActiveTab(i)}
-            >
-              {label}
-            </button>
-          ))}
+          <a href="#how-it-works" className="home-scroll-hint only-small" onClick={scrollToHowItWorks}>
+            See how it works
+            <span className="material-symbols-outlined">expand_more</span>
+          </a>
         </div>
 
-        <div className="home-preview">
-          <div className="home-preview-chrome">
-            <div className="home-preview-dots">
-              <span /><span /><span />
+        <section id="how-it-works" className="home-how">
+          <h2 className="home-section-title">How it works</h2>
+
+          <div className="home-hero-tabs">
+            {TAB_LABELS.map((label, i) => (
+              <button
+                key={i}
+                className={"home-hero-tab" + (activeTab === i ? " active" : "")}
+                onClick={() => setActiveTab(i)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="home-preview">
+            <div className="home-preview-chrome">
+              <div className="home-preview-dots">
+                <span /><span /><span />
+              </div>
+              <span className="home-preview-chrome-title">
+                {TAB_LABELS[activeTab]}
+              </span>
             </div>
-            <span className="home-preview-chrome-title">
-              {TAB_LABELS[activeTab]}
-            </span>
+            <div className="home-preview-body">
+              <DemoVideo
+                key={`${theme}-${activeTab}`}
+                src={videos[activeTab]}
+                poster={posters[activeTab]}
+                label={TAB_LABELS[activeTab]}
+                text={TAB_TEXT[activeTab]}
+              />
+            </div>
           </div>
-          <div className="home-preview-body">
-            <DemoVideo
-              key={`${theme}-${activeTab}`}
-              src={videos[activeTab]}
-              poster={posters[activeTab]}
-              label={TAB_LABELS[activeTab]}
-              text={TAB_TEXT[activeTab]}
-            />
-          </div>
-        </div>
+        </section>
       </div>
 
       {/* --- Bento grid --- */}
+      <h2 className="home-section-title">Built for developers</h2>
       <div className="home-bento">
 
         <article className="home-bento-card home-bento-card--wide home-bento-card--split">
@@ -175,6 +201,10 @@ export default function Home() {
       <section className="home-cta">
         <h2>Start building today.</h2>
         <HomeActions />
+        <SmallScreenNote
+          className="only-small small-screen-note--on-primary"
+          text="Copy the link and open it on your computer."
+        />
       </section>
 
       {/* --- Footer --- */}
