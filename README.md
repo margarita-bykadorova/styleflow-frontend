@@ -21,6 +21,7 @@ This repo is the React client. The API lives in **[StyleFlow — Backend](https:
 - **Autosave** — debounced save with status indicator and retry on failure.
 - **Export** — CSS, HTML or Tailwind HTML with syntax highlighting; copy to clipboard or download.
 - **Demo mode** — *Try demo* starts a private, temporary session with example pages, no sign-up required. A *Demo* chip in the header marks the session, and *Exit demo* ends it.
+- **Desktop only** — the editor needs a large screen; smaller screens get a note to open StyleFlow on a computer.
 - **Dark (default) and light theme.**
 
 <table>
@@ -59,13 +60,13 @@ This repo is the React client. The API lives in **[StyleFlow — Backend](https:
 ```
 src/
 ├── api.js                 # fetch wrapper returning { data, error }, all API calls
-├── components/            # Header, Layout, CreatePageModal
+├── components/            # Header, Layout, CreatePageModal, SmallScreenNote
 ├── context/               # AuthContext (tokens, refresh), ThemeContext
 ├── hooks/                 # useLocalStorage
-├── routes/                # ProtectedRoute / PublicRoute
+├── routes/                # ProtectedRoute / PublicRoute / DesktopOnlyRoute
 ├── utils/                 # relative time formatting
 └── pages/
-    ├── Home/              # landing page
+    ├── Home/              # landing page, click-to-play demo videos
     ├── Authentication/    # login, signup, demo button
     ├── Dashboard/         # page list, search, sort
     ├── Editor/
@@ -96,6 +97,7 @@ src/
 - **Autosave.** Saves 2 s after the last change, uploading a fresh canvas thumbnail first. It skips the initial page load and only watches the original page, so AI sandbox edits are never autosaved. A ref holds the latest save function, so the debounce timer never uses a stale closure.
 - **Token refresh.** `authRequest` retries a request after a 401, sharing a single in-flight refresh across concurrent requests.
 - **Demo state from the server.** The demo flag comes back with every login, signup and token refresh and is saved next to the token, so the header stays correct after a reload and clears when the session ends.
+- **Desktop-only guard.** `DesktopOnlyRoute` checks the screen width when an app page is entered, before any auth redirect or data fetch. If the window is widened, it mounts the app without a reload; if it's narrowed later, the app stays mounted, so a pending autosave or an open AI session is never lost.
 
 ## Local setup
 
