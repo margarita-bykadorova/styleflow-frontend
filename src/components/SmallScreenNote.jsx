@@ -9,7 +9,7 @@ export default function SmallScreenNote({ title, text, desktopText, icon, classN
   const url = window.location.origin;
 
   React.useEffect(() => {
-    if (status !== "copied") return;
+    if (status === "idle") return;
     const timer = setTimeout(() => setStatus("idle"), 2000);
     return () => clearTimeout(timer);
   }, [status]);
@@ -30,10 +30,9 @@ export default function SmallScreenNote({ title, text, desktopText, icon, classN
       <p>{IS_DESKTOP_POINTER && desktopText ? desktopText : text}</p>
       {!(IS_DESKTOP_POINTER && desktopText) && (
         <button type="button" className="btn-secondary" onClick={handleCopy}>
-          {status === "copied" ? "Link copied" : "Copy link"}
+          {status === "copied" ? "Link copied" : status === "failed" ? "Copy failed" : "Copy link"}
         </button>
       )}
-      {status === "failed" && <code className="small-screen-note-url">{url}</code>}
     </div>
   );
 }

@@ -53,6 +53,21 @@
   margin: 0 auto;
 }
 
+/* Demo error sits under the button without widening it or shifting Sign up */
+.home-actions .auth-demo {
+  position: relative;
+}
+
+.home-actions .auth-error {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 20rem;
+  text-align: center;
+}
+
 .home-action-btn {
   padding: 0.65rem 1.75rem;
   font-size: 0.95rem;
