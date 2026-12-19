@@ -2,6 +2,11 @@
    Editor layout
 ========================= */
 
+/* Narrow windows scroll the editor sideways here, not the whole page, so the header stays put */
+.editor-main {
+  overflow-x: auto;
+}
+
 .editor-page {
   min-width: 1024px;
   height: calc(100vh - 4rem);

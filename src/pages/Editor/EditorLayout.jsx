@@ -25,7 +25,7 @@ export default function EditorLayout() {
         onOpenAi={handleOpenAi}
       />
 
-      <main className="app-main">
+      <main className="app-main editor-main">
         <Outlet
           context={{
             showAi,

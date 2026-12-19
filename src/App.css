@@ -57,6 +57,14 @@
   border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
 }
 
+/* Centred chip would overlap the nav icons in narrow windows; let it flow between them instead */
+@media (max-width: 767.98px) {
+  .demo-chip {
+    position: static;
+    transform: none;
+  }
+}
+
 .nav-cta {
   padding: 0.5rem 1.25rem;
   font-size: 0.85rem;
