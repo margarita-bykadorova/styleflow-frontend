@@ -7,7 +7,9 @@ export default function DemoVideo({ src, poster, label, text }) {
   function play() {
     const video = videoRef.current;
     if (video.ended) video.currentTime = 0;
-    video.play().catch(() => setStatus("idle"));
+    video.play().catch((err) => {
+      if (err.name !== "AbortError") setStatus("idle"); // pause during loading isn't a failure
+    });
   }
 
   function toggle() {

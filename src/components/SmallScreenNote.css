@@ -70,8 +70,8 @@ html[data-theme="light"] .small-screen-note--on-primary .btn-secondary {
 }
 
 /* After .small-screen-note so these win over its display: flex.
-   1023/1024 must match APP_MIN_WIDTH in DesktopOnlyRoute. */
-@media (max-width: 1023px) {
+   1023.98/1024 must match APP_MIN_WIDTH in DesktopOnlyRoute. */
+@media (max-width: 1023.98px) {
   .only-desktop { display: none !important; }
 }
 

@@ -3,7 +3,7 @@ import { Link, Outlet } from "react-router-dom";
 import Header from "../components/Header";
 import SmallScreenNote from "../components/SmallScreenNote";
 
-// Must match the 1023/1024px breakpoint in SmallScreenNote.css
+// Must match the 1023.98/1024px breakpoint in SmallScreenNote.css
 const APP_MIN_WIDTH = 1024;
 const QUERY = `(min-width: ${APP_MIN_WIDTH}px)`;
 

@@ -528,6 +528,10 @@ html[data-theme="light"] .home-cta .btn-secondary:hover {
   border-color: var(--on-primary);
 }
 
+html[data-theme="light"] .home-cta .auth-error {
+  color: var(--on-primary);
+}
+
 /* --- Footer --- */
 
 .home-footer {
@@ -546,7 +550,7 @@ html[data-theme="light"] .home-cta .btn-secondary:hover {
 
 /* --- Tablet --- */
 
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   /* First screen shows only hero + note; tabs and video start below the fold.
      4rem = header height, 1.5rem = .home top padding */
   .home-intro {
