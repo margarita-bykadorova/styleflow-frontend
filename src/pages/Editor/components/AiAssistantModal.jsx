@@ -171,6 +171,14 @@ export default function AiAssistantModal({
     }
   }
 
+  // Enter adds a new line, Cmd/Ctrl+Enter sends
+  function handlePromptKeyDown(event) {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      event.currentTarget.form.requestSubmit();
+    }
+  }
+
   function handleAcceptSuggestion() {
     handleAcceptAiPatch()
     setPendingSuggestionId(null)
@@ -340,12 +348,13 @@ export default function AiAssistantModal({
           </div>
 
           <form className="ai-modal-input-row" onSubmit={handleSend}>
-            <input
-              type="text"
+            <textarea
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
+              onKeyDown={handlePromptKeyDown}
               placeholder="Ask AI to improve this design..."
               disabled={isLoading}
+              rows={1}
             />
 
             <button type="submit" className="btn-secondary" disabled={isLoading}>

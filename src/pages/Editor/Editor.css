@@ -933,13 +933,24 @@
   border-top: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
   display: flex;
+  align-items: flex-end;
   gap: 0.5rem;
 }
 
-.ai-modal-input-row input {
+.ai-modal-input-row textarea {
   flex: 1;
   min-width: 0;
+  /* 2 lines + padding + border, then scroll */
+  max-height: calc(2 * 1.25em + 0.9rem + 2px);
   padding: 0.45rem 0.55rem;
+  line-height: 1.25;
+  resize: none;
+  overflow-x: hidden;
+  field-sizing: content;
+}
+
+.ai-modal-input-row textarea::placeholder {
+  white-space: nowrap;
 }
 
 .ai-modal-actions {
