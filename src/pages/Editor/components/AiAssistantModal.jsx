@@ -6,6 +6,11 @@ import { EditorContext } from "../EditorContext";
 import { AuthContext } from "../../../context/AuthContext";
 import { nanoid } from "nanoid";
 
+const AI_ERROR_MESSAGES = {
+  502: "The assistant couldn't respond. Please try again.",
+  504: "The assistant took too long to respond. Please try again.",
+};
+
 export default function AiAssistantModal({
   isMinimized,
   focusAiRequest,
@@ -128,7 +133,9 @@ export default function AiAssistantModal({
         addMessage({
           role: "assistant",
           type: "message",
-          message: error.status === 429 ? error.message : "Something went wrong",
+          message: error.status === 429
+            ? error.message
+            : AI_ERROR_MESSAGES[error.status] ?? "Something went wrong",
         });
         return;
       }
