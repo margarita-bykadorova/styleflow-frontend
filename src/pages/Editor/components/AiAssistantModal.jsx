@@ -31,6 +31,7 @@ export default function AiAssistantModal({
 
   const { modalRef, x, y, width, height, startDrag, startResize } = useFloatingModal();
   const [messages, setMessages] = React.useState([]);
+  const [sessionId] = React.useState(() => nanoid());
   const [prompt, setPrompt] = React.useState("");
   const [pendingSuggestionId, setPendingSuggestionId] = React.useState(null)
   const [isLoading, setIsLoading] = React.useState(false);
@@ -126,7 +127,7 @@ export default function AiAssistantModal({
 
     try {
       const { data, error } = await authRequest((token) =>
-        getStyleSuggestion(apiMessages, page.data, token)
+        getStyleSuggestion(apiMessages, page.data, sessionId, token)
       );
 
       if (error) {
