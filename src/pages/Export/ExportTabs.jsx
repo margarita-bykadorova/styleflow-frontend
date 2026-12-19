@@ -1,4 +1,4 @@
-export const MODES = ["css", "html", "tw"];
+const MODES = ["css", "html", "tw"];
 
 export default function ExportTabs({ mode, setMode }) {
   return (

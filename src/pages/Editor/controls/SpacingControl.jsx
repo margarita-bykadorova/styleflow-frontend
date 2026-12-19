@@ -3,8 +3,8 @@ import { SPACING, SPACING_OPTIONS } from "../tailwindMap";
 import { SIDES } from "../editorConstants";
 
 export default function SpacingControl({ type, tw = {}, styles = {}, onPatch }) {
-  if (type !== "margin" && type !== "padding") return null
   const [spacingMode, setSpacingMode] = React.useState("")
+  if (type !== "margin" && type !== "padding") return null
 
   const twPrefix = type === "margin" ? "m" : "p"
   const label = type[0].toUpperCase() + type.slice(1)

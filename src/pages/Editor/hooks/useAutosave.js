@@ -15,38 +15,40 @@ export default function useAutosave(
   const saveFnRef = React.useRef(null)
 
   // Always call the latest save/page closure without re-subscribing the effect
-  saveFnRef.current = async () => {
-    setAutosaveStatus("saving")
+  React.useLayoutEffect(() => {
+    saveFnRef.current = async () => {
+      setAutosaveStatus("saving")
 
-    let thumbnail = page?.thumbnail ?? null
+      let thumbnail = page?.thumbnail ?? null
 
-    try {
-      const thumbnailBlob = await captureThumbnail(shadowCanvasRef)
+      try {
+        const thumbnailBlob = await captureThumbnail(shadowCanvasRef)
 
-      if (thumbnailBlob) {
-        const thumbnailFile = new File([thumbnailBlob], "thumbnail.png", {
-          type: "image/png",
-        })
+        if (thumbnailBlob) {
+          const thumbnailFile = new File([thumbnailBlob], "thumbnail.png", {
+            type: "image/png",
+          })
 
-        const uploadResult = await uploadThumbnailFn(thumbnailFile)
+          const uploadResult = await uploadThumbnailFn(thumbnailFile)
 
-        if (!uploadResult.error && uploadResult.data?.url) {
-          thumbnail = uploadResult.data.url
+          if (!uploadResult.error && uploadResult.data?.url) {
+            thumbnail = uploadResult.data.url
+          }
         }
+      } catch (error) {
+        console.warn("Thumbnail upload failed:", error)
       }
-    } catch (error) {
-      console.warn("Thumbnail upload failed:", error)
-    }
 
-    const ok = await saveFn(thumbnail)
+      const ok = await saveFn(thumbnail)
 
-    if (ok) {
-      setAutosaveStatus("saved")
-      resetTimerRef.current = setTimeout(() => setAutosaveStatus("idle"), 2000)
-    } else {
-      setAutosaveStatus("error")
+      if (ok) {
+        setAutosaveStatus("saved")
+        resetTimerRef.current = setTimeout(() => setAutosaveStatus("idle"), 2000)
+      } else {
+        setAutosaveStatus("error")
+      }
     }
-  }
+  })
 
   React.useEffect(() => {
     if (!page) return

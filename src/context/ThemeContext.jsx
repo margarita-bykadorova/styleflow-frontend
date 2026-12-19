@@ -1,6 +1,7 @@
 import React from 'react'
 
-export const ThemeContext = React.createContext(null)
+const ThemeContext = React.createContext(null)
+export { ThemeContext }
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = React.useState(() => {

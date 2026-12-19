@@ -57,5 +57,6 @@ export default function CanvasElement({ element, showHighlight }) {
     );
   }
 
+  // eslint-disable-next-line react-hooks/static-components -- Tag is a tag-name string, not a component
   return <Tag {...sharedElementProps} {...attrs}>{element.content}</Tag>;
 }

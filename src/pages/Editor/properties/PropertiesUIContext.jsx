@@ -1,6 +1,7 @@
 import React from "react"
 
-export const PropertiesUIContext = React.createContext()
+const PropertiesUIContext = React.createContext()
+export { PropertiesUIContext }
 
 export function PropertiesUIProvider({ children }) {
   const [openGroups, setOpenGroups] = React.useState({});

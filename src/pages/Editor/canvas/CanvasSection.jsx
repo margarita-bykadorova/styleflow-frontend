@@ -34,6 +34,7 @@ export default function CanvasSection({ section, showHighlight }) {
   }
 
   return (
+    // eslint-disable-next-line react-hooks/static-components -- Tag is a tag-name string, not a component
     <Tag
       className={`canvas-section ${isSelected ? "is-selected" : ""}`}
       style={classStyle.styles}
