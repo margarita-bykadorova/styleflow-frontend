@@ -42,7 +42,7 @@ export default function Header({ variant = "default", onOpenAi }) {
           {isLoggedIn ? (
             <>
               {!isDashboard && (
-                <Link to="/pages" className="icon-btn only-desktop" title="Dashboard" aria-label="Dashboard">
+                <Link to="/pages" className="icon-btn" title="Dashboard" aria-label="Dashboard">
                   <span className="material-symbols-outlined">grid_view</span>
                 </Link>
               )}

@@ -35,7 +35,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
 
-        <Route element={<DesktopOnlyRoute withHeader />}>
+        <Route element={<DesktopOnlyRoute editor withHeader />}>
           <Route element={<ProtectedRoute />}>
             <Route element={<EditorLayout />}>
               <Route path="pages/:id" element={<Editor />} />

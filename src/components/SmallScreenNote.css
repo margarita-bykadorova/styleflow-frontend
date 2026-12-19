@@ -69,12 +69,13 @@ html[data-theme="light"] .small-screen-note--on-primary .btn-secondary {
   border-color: color-mix(in srgb, var(--on-primary) 60%, transparent);
 }
 
-/* After .small-screen-note so these win over its display: flex.
-   1023.98/1024 must match APP_MIN_WIDTH in DesktopOnlyRoute. */
-@media (max-width: 1023.98px) {
+/* "Small" = a touch device too narrow for the editor; narrowed desktop windows keep the app.
+   After .small-screen-note so these win over its display: flex.
+   1023.98/1024 must match DesktopOnlyRoute. */
+@media (max-width: 1023.98px) and (pointer: coarse) {
   .only-desktop { display: none !important; }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (pointer: fine) {
   .only-small { display: none !important; }
 }

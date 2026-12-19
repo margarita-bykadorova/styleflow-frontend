@@ -97,7 +97,7 @@ src/
 - **Autosave.** Saves 2 s after the last change, uploading a fresh canvas thumbnail first. It skips the initial page load and only watches the original page, so AI sandbox edits are never autosaved. A ref holds the latest save function, so the debounce timer never uses a stale closure.
 - **Token refresh.** `authRequest` retries a request after a 401, sharing a single in-flight refresh across concurrent requests.
 - **Demo state from the server.** The demo flag comes back with every login, signup and token refresh and is saved next to the token, so the header stays correct after a reload and clears when the session ends.
-- **Desktop-only guard.** `DesktopOnlyRoute` checks the screen width when an app page is entered, before any auth redirect or data fetch. If the window is widened, it mounts the app without a reload; if it's narrowed later, the app stays mounted, so a pending autosave or an open AI session is never lost.
+- **Desktop-only guard.** `DesktopOnlyRoute` checks the screen when an app page is entered, before any auth redirect or data fetch. The editor needs a 1024px-wide window; other pages are blocked only on smaller touch devices, so a narrowed desktop window can still use the dashboard and export. If the window is widened, it mounts the app without a reload; if it's narrowed later, the app stays mounted, so a pending autosave or an open AI session is never lost.
 
 ## Local setup
 
