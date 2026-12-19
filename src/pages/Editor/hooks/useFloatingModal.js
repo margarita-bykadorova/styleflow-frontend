@@ -8,16 +8,25 @@ function clamp(value, min, max) {
 
 export default function useFloatingModal() {
   const modalRef = React.useRef(null);
+  const [viewport, setViewport] = React.useState(() => ({ w: window.innerWidth, h: window.innerHeight }));
+
+  React.useEffect(() => {
+    const handleResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const [xRaw, setX] = useLocalStorage("aiModalX", FLOATING_MODAL.DEFAULT_X);
   const [yRaw, setY] = useLocalStorage("aiModalY", FLOATING_MODAL.DEFAULT_Y);
   const [widthRaw, setWidth] = useLocalStorage("aiModalWidth", FLOATING_MODAL.DEFAULT_WIDTH);
   const [heightRaw, setHeight] = useLocalStorage("aiModalHeight", FLOATING_MODAL.DEFAULT_HEIGHT);
 
-  const x = Number(xRaw);
-  const y = Number(yRaw);
-  const width = Number(widthRaw);
-  const height = Number(heightRaw);
+  // Saved values stay as the user left them; what's shown is clamped to the current window
+  // so the panel can't end up off-screen after a resize
+  const width = Math.min(Number(widthRaw), viewport.w);
+  const height = Math.min(Number(heightRaw), viewport.h);
+  const x = clamp(Number(xRaw), 0, Math.max(0, viewport.w - width));
+  const y = clamp(Number(yRaw), 0, Math.max(0, viewport.h - height));
 
   const startDrag = (event) => {
     event.preventDefault();
