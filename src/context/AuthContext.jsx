@@ -95,9 +95,11 @@ export default function AuthContextProvider({ children }) {
         return result.data.accessToken;
       }
 
-      tokenRef.current = "";
-      removeToken();
-      removeDemoFlag();
+      if (result.error?.status === 401) {
+        tokenRef.current = "";
+        removeToken();
+        removeDemoFlag();
+      }
       return null;
     })();
 
