@@ -16,7 +16,7 @@ export default function NotFound() {
         <div className="not-found-actions">
           {isLoggedIn && (
             <button className="btn-primary only-desktop" onClick={() => navigate("/pages")}>
-              Go to My Pages
+              Go to Dashboard
             </button>
           )}
           <button className="btn-secondary" onClick={() => navigate("/")}>

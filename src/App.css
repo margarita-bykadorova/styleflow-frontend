@@ -72,6 +72,8 @@
   justify-content: center;
   cursor: pointer;
   border-radius: 0.25rem;
+  text-decoration: none;
+  opacity: 1;
   transition: color 150ms ease, background 150ms ease;
 }
 
