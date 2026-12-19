@@ -70,10 +70,11 @@ export default function Home() {
 
           <HomeActions />
           <SmallScreenNote
-            className="only-small home-note"
+            className="only-small home-note small-screen-note--card"
             icon="desktop_windows"
             title="Creativity needs space."
             text="StyleFlow is designed for larger screens. Open it on your computer to start building."
+            desktopText="StyleFlow is designed for larger screens. Make your browser window wider to start building."
           />
 
           <a href="#how-it-works" className="home-scroll-hint only-small" onClick={scrollToHowItWorks}>
@@ -204,6 +205,7 @@ export default function Home() {
         <SmallScreenNote
           className="only-small small-screen-note--on-primary"
           text="Copy the link and open it on your computer."
+          desktopText="Make your browser window wider to get started."
         />
       </section>
 

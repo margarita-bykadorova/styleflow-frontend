@@ -42,7 +42,7 @@ export default function Header({ variant = "default", onOpenAi }) {
           {isLoggedIn ? (
             <>
               {!isDashboard && (
-                <Link to="/pages" className="nav-link-button">
+                <Link to="/pages" className="nav-link-button only-desktop">
                   My Pages
                 </Link>
               )}
@@ -59,16 +59,16 @@ export default function Header({ variant = "default", onOpenAi }) {
             </>
           ) : (
             <>
-              <button className="nav-link-button" onClick={() => navigate("/login")}>
+              <button className="nav-link-button only-desktop" onClick={() => navigate("/login")}>
                 Login
               </button>
 
               {isHome ? (
-                <button className="btn-primary nav-cta" onClick={() => navigate("/signup")}>
+                <button className="btn-primary nav-cta only-desktop" onClick={() => navigate("/signup")}>
                   Get Started
                 </button>
               ) : (
-                <button className="nav-link-button" onClick={() => navigate("/signup")}>
+                <button className="nav-link-button only-desktop" onClick={() => navigate("/signup")}>
                   Sign up
                 </button>
               )}

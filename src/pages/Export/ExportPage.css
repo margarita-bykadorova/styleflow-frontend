@@ -3,6 +3,7 @@
 ========================= */
 
 .export-page {
+  min-width: 1024px;
   height: calc(100vh - 4rem);
   min-height: 0;
   display: grid;

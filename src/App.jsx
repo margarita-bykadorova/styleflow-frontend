@@ -11,6 +11,7 @@ import HomePage from "./pages/Home/HomePage"
 import ProtectedRoute from "./routes/ProtectedRoute"
 import PublicRoute from "./routes/PublicRoute"
 import NotFound from "./pages/NotFound/NotFound"
+import DesktopOnlyRoute from "./routes/DesktopOnlyRoute"
 
 function App() {
   return (
@@ -19,22 +20,26 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
 
-          <Route element={<PublicRoute />}>
-            <Route path="login" element={<Login />} />
-            <Route path="signup" element={<Signup />} />
-          </Route>
+          <Route element={<DesktopOnlyRoute />}>
+            <Route element={<PublicRoute />}>
+              <Route path="login" element={<Login />} />
+              <Route path="signup" element={<Signup />} />
+            </Route>
 
-          <Route element={<ProtectedRoute />}>
-            <Route path="pages" element={<Dashboard />} />
-            <Route path="pages/:id/export" element={<ExportPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="pages" element={<Dashboard />} />
+              <Route path="pages/:id/export" element={<ExportPage />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<NotFound />} />
         </Route>
 
-        <Route element={<ProtectedRoute />}>
-          <Route element={<EditorLayout />}>
-            <Route path="pages/:id" element={<Editor />} />
+        <Route element={<DesktopOnlyRoute withHeader />}>
+          <Route element={<ProtectedRoute />}>
+            <Route element={<EditorLayout />}>
+              <Route path="pages/:id" element={<Editor />} />
+            </Route>
           </Route>
         </Route>
       </Routes>
